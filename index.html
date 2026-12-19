@@ -231,6 +231,74 @@
       <figcaption lang="en">Six modules post double-entry lines to the General Ledger. Dimensions (dashed) post nothing themselves; they tag lines so you can report by project, department or branch.</figcaption>
       <figcaption lang="bn">ছয়টি মডিউল জেনারেল লেজারে দ্বৈত-দাখিলা এন্ট্রি পোস্ট করে। ডাইমেনশন (ড্যাশ লাইন) নিজে কিছু পোস্ট করে না; এটি এন্ট্রিগুলোকে প্রজেক্ট, বিভাগ বা শাখা অনুযায়ী ট্যাগ করে, যাতে আলাদা রিপোর্ট পাওয়া যায়।</figcaption>
     </figure>
+    <p class="lead" lang="en">Click a module to see the entries it makes. Account names are the roles FA asks for in its item and GL setup screens; your chart of accounts decides which account fills each role.</p>
+    <p class="lead" lang="bn">কোন মডিউল কী এন্ট্রি করে দেখতে সেটিতে ক্লিক করুন। হিসাবের নামগুলো সেই ভূমিকা, যা FA পণ্য ও জিএল সেটআপ স্ক্রিনে জানতে চায়; কোন হিসাব কোন ভূমিকায় বসবে তা ঠিক করে আপনার হিসাব তালিকা।</p>
+    <div class="grid">
+    <details class="card xcard">
+      <summary><h4><span lang="en">Sales</span><span lang="bn">বিক্রয়</span></h4><p lang="en">Invoices, receipts, credit notes.</p><p lang="bn">ইনভয়েস, প্রাপ্তি, ক্রেডিট নোট।</p><span class="more"><span lang="en">Show the entries</span><span lang="bn">এন্ট্রিগুলো দেখুন</span></span></summary>
+      <h5><span lang="en">What Sales posts</span><span lang="bn">বিক্রয় যা পোস্ট করে</span></h5>
+      <ol class="flow">
+        <li><b><span lang="en">Delivery</span><span lang="bn">ডেলিভারি</span></b><span lang="en">Debit Cost of Goods Sold · Credit Inventory</span><span lang="bn">ডেবিট Cost of Goods Sold · ক্রেডিট Inventory</span></li>
+        <li><b><span lang="en">Sales invoice</span><span lang="bn">বিক্রয় ইনভয়েস</span></b><span lang="en">Debit Accounts Receivable · Credit Sales and Sales Tax</span><span lang="bn">ডেবিট Accounts Receivable · ক্রেডিট Sales and Sales Tax</span></li>
+        <li><b><span lang="en">Customer payment</span><span lang="bn">গ্রাহকের পেমেন্ট</span></b><span lang="en">Debit Bank · Credit Accounts Receivable</span><span lang="bn">ডেবিট Bank · ক্রেডিট Accounts Receivable</span></li>
+        <li><b><span lang="en">Credit note</span><span lang="bn">ক্রেডিট নোট</span></b><span lang="en">Reverses the invoice lines; returned goods go back to Inventory.</span><span lang="bn">ইনভয়েসের লাইন উল্টে দেয়; ফেরত পণ্য আবার Inventory-তে যায়।</span></li>
+      </ol>
+    </details>
+    <details class="card xcard">
+      <summary><h4><span lang="en">Purchases</span><span lang="bn">ক্রয়</span></h4><p lang="en">GRNs, supplier invoices, payments.</p><p lang="bn">GRN, সরবরাহকারীর বিল, পরিশোধ।</p><span class="more"><span lang="en">Show the entries</span><span lang="bn">এন্ট্রিগুলো দেখুন</span></span></summary>
+      <h5><span lang="en">What Purchases posts</span><span lang="bn">ক্রয় যা পোস্ট করে</span></h5>
+      <ol class="flow">
+        <li><b><span lang="en">Goods received (GRN)</span><span lang="bn">মাল গ্রহণ (GRN)</span></b><span lang="en">Debit Inventory · Credit GRN Clearing</span><span lang="bn">ডেবিট Inventory · ক্রেডিট GRN Clearing</span></li>
+        <li><b><span lang="en">Supplier invoice</span><span lang="bn">সরবরাহকারীর বিল</span></b><span lang="en">Debit GRN Clearing and Purchase Tax · Credit Accounts Payable</span><span lang="bn">ডেবিট GRN Clearing and Purchase Tax · ক্রেডিট Accounts Payable</span></li>
+        <li><b><span lang="en">Supplier payment</span><span lang="bn">সরবরাহকারীকে পরিশোধ</span></b><span lang="en">Debit Accounts Payable · Credit Bank</span><span lang="bn">ডেবিট Accounts Payable · ক্রেডিট Bank</span></li>
+      </ol>
+    </details>
+    <details class="card xcard">
+      <summary><h4><span lang="en">Items and Inventory</span><span lang="bn">পণ্য ও মজুদ</span></h4><p lang="en">Adjustments, cost updates.</p><p lang="bn">সমন্বয়, খরচ হালনাগাদ।</p><span class="more"><span lang="en">Show the entries</span><span lang="bn">এন্ট্রিগুলো দেখুন</span></span></summary>
+      <h5><span lang="en">What Items and Inventory posts</span><span lang="bn">পণ্য ও মজুদ যা পোস্ট করে</span></h5>
+      <ol class="flow">
+        <li><b><span lang="en">Adjustment, stock found</span><span lang="bn">সমন্বয়, মজুদ বেশি পাওয়া গেলে</span></b><span lang="en">Debit Inventory · Credit Inventory Adjustments</span><span lang="bn">ডেবিট Inventory · ক্রেডিট Inventory Adjustments</span></li>
+        <li><b><span lang="en">Adjustment, stock lost</span><span lang="bn">সমন্বয়, মজুদ কম পাওয়া গেলে</span></b><span lang="en">Debit Inventory Adjustments · Credit Inventory</span><span lang="bn">ডেবিট Inventory Adjustments · ক্রেডিট Inventory</span></li>
+        <li><b><span lang="en">Location transfer</span><span lang="bn">গুদাম স্থানান্তর</span></b><span lang="en">No GL entry: the stock moves, but its value stays in the same Inventory account.</span><span lang="bn">কোনো জিএল এন্ট্রি নেই: মাল সরে, কিন্তু মূল্য একই Inventory হিসাবে থাকে।</span></li>
+      </ol>
+    </details>
+    <details class="card xcard">
+      <summary><h4><span lang="en">Manufacturing</span><span lang="bn">উৎপাদন</span></h4><p lang="en">Materials issued, goods produced.</p><p lang="bn">উপকরণ খরচ, পণ্য উৎপাদন।</p><span class="more"><span lang="en">Show the entries</span><span lang="bn">এন্ট্রিগুলো দেখুন</span></span></summary>
+      <h5><span lang="en">What Manufacturing posts</span><span lang="bn">উৎপাদন যা পোস্ট করে</span></h5>
+      <ol class="flow">
+        <li><b><span lang="en">Materials issued</span><span lang="bn">উপকরণ খরচ</span></b><span lang="en">Debit Work in Progress (WIP) · Credit component Inventory</span><span lang="bn">ডেবিট Work in Progress (WIP) · ক্রেডিট component Inventory</span></li>
+        <li><b><span lang="en">Labour and overhead</span><span lang="bn">শ্রম ও উপরিখরচ</span></b><span lang="en">Debit Work in Progress (WIP) · Credit the account you choose, such as Bank</span><span lang="bn">ডেবিট Work in Progress (WIP) · ক্রেডিট the account you choose, such as Bank</span></li>
+        <li><b><span lang="en">Goods produced</span><span lang="bn">পণ্য উৎপাদন</span></b><span lang="en">Debit finished-goods Inventory · Credit Work in Progress (WIP)</span><span lang="bn">ডেবিট finished-goods Inventory · ক্রেডিট Work in Progress (WIP)</span></li>
+      </ol>
+    </details>
+    <details class="card xcard">
+      <summary><h4><span lang="en">Fixed Assets</span><span lang="bn">স্থায়ী সম্পদ</span></h4><p lang="en">Purchase, depreciation, disposal.</p><p lang="bn">ক্রয়, অবচয়, বিক্রি বা বাতিল।</p><span class="more"><span lang="en">Show the entries</span><span lang="bn">এন্ট্রিগুলো দেখুন</span></span></summary>
+      <h5><span lang="en">What Fixed Assets posts</span><span lang="bn">স্থায়ী সম্পদ যা পোস্ট করে</span></h5>
+      <ol class="flow">
+        <li><b><span lang="en">Purchase</span><span lang="bn">ক্রয়</span></b><span lang="en">Posted like any purchase: the asset account is debited through the GRN, and Accounts Payable credited by the supplier invoice.</span><span lang="bn">সাধারণ ক্রয়ের মতোই: GRN-এর মাধ্যমে সম্পদ হিসাব ডেবিট, আর সরবরাহকারীর বিলে Accounts Payable ক্রেডিট।</span></li>
+        <li><b><span lang="en">Process Depreciation</span><span lang="bn">অবচয় প্রক্রিয়া</span></b><span lang="en">Debit the depreciation cost account · Credit the depreciation/disposal account (accumulated depreciation)</span><span lang="bn">ডেবিট the depreciation cost account · ক্রেডিট the depreciation/disposal account (accumulated depreciation)</span></li>
+        <li><b><span lang="en">Disposal or sale</span><span lang="bn">বাতিল বা বিক্রি</span></b><span lang="en">Removes the asset's remaining value from the books.</span><span lang="bn">সম্পদের অবশিষ্ট মূল্য হিসাব থেকে সরিয়ে দেয়।</span></li>
+      </ol>
+    </details>
+    <details class="card xcard">
+      <summary><h4><span lang="en">Banking</span><span lang="bn">ব্যাংকিং</span></h4><p lang="en">Payments, deposits, journals.</p><p lang="bn">পেমেন্ট, জমা, জাবেদা।</p><span class="more"><span lang="en">Show the entries</span><span lang="bn">এন্ট্রিগুলো দেখুন</span></span></summary>
+      <h5><span lang="en">What Banking posts</span><span lang="bn">ব্যাংকিং যা পোস্ট করে</span></h5>
+      <ol class="flow">
+        <li><b><span lang="en">Bank payment</span><span lang="bn">ব্যাংক পেমেন্ট</span></b><span lang="en">Debit an expense, such as Rent · Credit Bank</span><span lang="bn">ডেবিট an expense, such as Rent · ক্রেডিট Bank</span></li>
+        <li><b><span lang="en">Bank deposit</span><span lang="bn">ব্যাংক জমা</span></b><span lang="en">Debit Bank · Credit an income account</span><span lang="bn">ডেবিট Bank · ক্রেডিট an income account</span></li>
+        <li><b><span lang="en">Bank transfer</span><span lang="bn">ব্যাংক স্থানান্তর</span></b><span lang="en">Debit the receiving account · Credit the sending account</span><span lang="bn">ডেবিট the receiving account · ক্রেডিট the sending account</span></li>
+        <li><b><span lang="en">Journal entry</span><span lang="bn">জাবেদা এন্ট্রি</span></b><span lang="en">Any accounts you choose, as long as debits equal credits.</span><span lang="bn">যেকোনো হিসাব, যতক্ষণ ডেবিট ও ক্রেডিট সমান।</span></li>
+      </ol>
+    </details>
+    <details class="card xcard">
+      <summary><h4><span lang="en">Dimensions</span><span lang="bn">ডাইমেনশন</span></h4><p lang="en">Tags lines by project or branch.</p><p lang="bn">প্রকল্প বা শাখা অনুযায়ী লাইন চিহ্নিত করে।</p><span class="more"><span lang="en">Show the entries</span><span lang="bn">এন্ট্রিগুলো দেখুন</span></span></summary>
+      <h5><span lang="en">What Dimensions posts</span><span lang="bn">ডাইমেনশন যা পোস্ট করে</span></h5>
+      <ol class="flow">
+        <li><b><span lang="en">No entries of their own</span><span lang="bn">নিজস্ব কোনো এন্ট্রি নেই</span></b><span lang="en">A dimension tags the lines other modules post. Each line can carry up to two.</span><span lang="bn">অন্য মডিউলের পোস্ট করা লাইনে ডাইমেনশন ট্যাগ লাগায়। প্রতিটি লাইনে সর্বোচ্চ দুটি।</span></li>
+        <li><b><span lang="en">Reporting</span><span lang="bn">রিপোর্টিং</span></b><span lang="en">Run the Profit and Loss or Trial Balance for one dimension to see a project's or branch's own result.</span><span lang="bn">একটি ডাইমেনশনের জন্য লাভ-ক্ষতি বা রেওয়ামিল চালালে সেই প্রকল্প বা শাখার আলাদা ফলাফল দেখা যায়।</span></li>
+      </ol>
+    </details>
+    </div>
   </div>
 </section>
 
