@@ -15,6 +15,7 @@ FrontAccounting-এর জন্য ইংরেজি ও বাংলায়
 ## Features
 
 - **Language switch** (English / বাংলা) on every page; the choice is remembered in the browser.
+- **Colour themes**: Plum (dark, default), Teal (dark), Green (light) and Indigo (light), picked from the swatches in the header and remembered in the browser. Diagrams follow the chosen theme.
 - Hand-drawn **SVG diagrams** (accounting equation, accounting cycle, sales and purchase cycles with journal entries, manufacturing, architecture, request lifecycle) that also switch language.
 - Sidebar chapter navigation with current-chapter highlight, reading progress bar, copy buttons on code.
 - Plain HTML, CSS and JavaScript: no build step, no dependencies except Google Fonts.

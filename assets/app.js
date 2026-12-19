@@ -17,7 +17,22 @@
     document.querySelectorAll('.copy').forEach(b => { b.textContent = T[l].copy; });
     const t = root.dataset[l === 'bn' ? 'titleBn' : 'titleEn'];
     if (t) document.title = t;
+    document.querySelectorAll('button[data-skin]').forEach(b => {
+      const name = l === 'bn' ? b.dataset.tBn : b.dataset.tEn;
+      b.title = name;
+      b.setAttribute('aria-label', name);
+    });
   }
+
+  // Colour themes
+  const SKIN_KEY = 'fa-tut-skin';
+  function setSkin(s) {
+    if (s === 'plum') delete root.dataset.skin; else root.dataset.skin = s;
+    try { localStorage.setItem(SKIN_KEY, s); } catch (e) {}
+    document.querySelectorAll('button[data-skin]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.skin === s)));
+  }
+  document.querySelectorAll('button[data-skin]').forEach(b => b.addEventListener('click', () => setSkin(b.dataset.skin)));
+  setSkin(root.dataset.skin || 'plum');
 
   document.querySelectorAll('[data-setlang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setlang)));
 
