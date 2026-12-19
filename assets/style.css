@@ -266,3 +266,9 @@ figure.shot{margin:22px 0 32px}
 .xall[hidden]{display:none}
 .xall[aria-expanded="true"] .ex,.xall[aria-expanded="false"] .co{display:none}
 .xall-bar.end{justify-content:flex-end}
+/* "More" notes inside the home page resource cards */
+.rmore{margin:10px 0 0}
+.rmore summary{font-size:14px}
+.rmore dl{margin:8px 0 0;font-size:14.5px}
+.rmore dt{font-weight:600;color:var(--ink);margin-top:8px}
+.rmore dd{margin:2px 0 0;color:var(--soft)}
