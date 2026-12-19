@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-title-en="FrontAccounting developer guide" data-title-bn="FrontAccounting ডেভেলপার গাইড">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrontAccounting developer guide</title>
+<meta name="claude:search" content="A bilingual English and Bangla developer guide for FrontAccounting, the PHP and MySQL accounting system. It covers architecture, folder structure, request lifecycle, the general ledger database schema, the UI and forms library, security areas, building an extension module step by step, hooks, custom PDF reports, translation and themes. Documentation page with code samples, copy buttons, architecture diagrams and a language switch.">
+<meta name="description" content="FrontAccounting developer guide in English and Bangla: architecture, database, extensions, hooks, reports, translation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff8fa3'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h10' stroke='%231a0f1f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{var l=localStorage.getItem('fa-tut-lang');if(l==='en'||l==='bn')document.documentElement.dataset.lang=l}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@300;600&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="progress"></div>
+<header class="top">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff8fa3"/><path d="M8 10h16M8 16h16M8 22h10" stroke="#1a0f1f" stroke-width="3" stroke-linecap="round"/></svg>FA Tutorial</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html"><span lang="en">Home</span><span lang="bn">হোম</span></a>
+    <a href="user-guide.html"><span lang="en">User guide</span><span lang="bn">ইউজার গাইড</span></a>
+    <a href="developer-guide.html" aria-current="page"><span lang="en">Developer guide</span><span lang="bn">ডেভেলপার গাইড</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / ভাষা">
+    <button type="button" data-setlang="en" aria-pressed="true">English</button>
+    <button type="button" data-setlang="bn" aria-pressed="false">বাংলা</button>
+  </div>
+</header>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap ghead">
+    <div>
+      <p class="kicker"><span lang="en">Developer guide</span><span lang="bn">ডেভেলপার গাইড</span></p>
+      <h1><span lang="en">Extend FrontAccounting without touching its core</span><span lang="bn">কোর কোড না বদলেই FrontAccounting বাড়ান</span></h1>
+      <p class="lead" lang="en">Learn how a page is built, how every transaction lands in <code>gl_trans</code>, and how to ship your own screens, reports and translations as an extension that survives upgrades.</p>
+      <p class="lead" lang="bn">শিখুন একটি পেজ কীভাবে তৈরি হয়, প্রতিটি লেনদেন কীভাবে <code>gl_trans</code>-এ পৌঁছায়, এবং কীভাবে নিজের স্ক্রিন, রিপোর্ট ও অনুবাদ এমন এক্সটেনশন হিসেবে বানাবেন যা আপগ্রেডের পরও টিকে থাকে।</p>
+      <p class="small" lang="en">Based on FrontAccounting 2.4 (PHP, MySQL/MariaDB). Function signatures can differ slightly between releases; check the source of your version.</p>
+      <p class="small" lang="bn">FrontAccounting 2.4 (PHP, MySQL/MariaDB) অনুযায়ী। রিলিজভেদে ফাংশনের সিগনেচার সামান্য ভিন্ন হতে পারে; আপনার ভার্সনের সোর্স কোড দেখে নিন।</p>
+    </div>
+    <svg viewBox="0 0 600 380" role="img" aria-label="FrontAccounting architecture: browser, web server with PHP, page scripts per module, core includes with hooks to extension modules, and a MySQL database with one table prefix per company">
+      <defs><marker id="d0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d9cbe1"/></marker></defs>
+      <ellipse cx="300" cy="366" rx="270" ry="10" fill="#0d0710" opacity=".7"/>
+      <!-- browser -->
+      <rect x="150" y="6" width="300" height="44" rx="10" fill="#f7f0f9"/>
+      <rect x="150" y="6" width="300" height="12" rx="6" fill="#e4d6ec"/>
+      <text x="300" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1b33" lang="en">Browser (HTML + Ajax)</text>
+      <text x="300" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#2a1b33" lang="bn">ব্রাউজার (HTML + Ajax)</text>
+      <path d="M300 50 V70" stroke="#d9cbe1" stroke-width="1.5" marker-end="url(#d0)"/>
+      <!-- web server -->
+      <rect x="90" y="72" width="420" height="44" rx="10" fill="#3d2b48"/>
+      <rect x="90" y="72" width="420" height="6" rx="3" fill="#5a4366"/>
+      <text x="300" y="100" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Apache / Nginx + PHP</text>
+      <path d="M300 116 V136" stroke="#d9cbe1" stroke-width="1.5" marker-end="url(#d0)"/>
+      <!-- page scripts -->
+      <g fill="#ff8fa3"><rect x="20" y="138" width="86" height="40" rx="8"/><rect x="114" y="138" width="86" height="40" rx="8"/><rect x="208" y="138" width="86" height="40" rx="8"/><rect x="302" y="138" width="86" height="40" rx="8"/><rect x="396" y="138" width="86" height="40" rx="8"/><rect x="490" y="138" width="90" height="40" rx="8"/></g>
+      <g font-size="12" font-weight="600" fill="#1a0f1f" text-anchor="middle"><text x="63" y="163">sales/</text><text x="157" y="163">purchasing/</text><text x="251" y="163">inventory/</text><text x="345" y="163">gl/</text><text x="439" y="163">admin/</text><text x="535" y="163">reporting/</text></g>
+      <text x="300" y="196" text-anchor="middle" font-size="11" fill="#b9a6c6" lang="en">one PHP script per screen</text>
+      <text x="300" y="196" text-anchor="middle" font-size="11" fill="#b9a6c6" lang="bn">প্রতিটি স্ক্রিনে একটি PHP স্ক্রিপ্ট</text>
+      <path d="M300 202 V220" stroke="#d9cbe1" stroke-width="1.5" marker-end="url(#d0)"/>
+      <!-- core -->
+      <rect x="20" y="222" width="400" height="56" rx="10" fill="#2a1b33" stroke="#8f7aa8"/>
+      <text x="36" y="244" font-size="13" font-weight="700" fill="#fff" lang="en">Core: includes/</text>
+      <text x="36" y="244" font-size="13" font-weight="700" fill="#fff" lang="bn">কোর: includes/</text>
+      <text x="36" y="264" font-size="11" fill="#d9cbe1">session · ui · db · ajax · access_levels · hooks</text>
+      <rect x="450" y="222" width="130" height="56" rx="10" fill="#8fe0bd"/>
+      <text x="515" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#10301f">modules/</text>
+      <text x="515" y="264" text-anchor="middle" font-size="11" fill="#10301f" lang="en">your extensions</text>
+      <text x="515" y="264" text-anchor="middle" font-size="11" fill="#10301f" lang="bn">আপনার এক্সটেনশন</text>
+      <path d="M420 250 H448" stroke="#d9cbe1" stroke-width="1.5" marker-end="url(#d0)"/>
+      <text x="434" y="240" text-anchor="middle" font-size="10" fill="#b9a6c6">hooks</text>
+      <path d="M220 278 V298" stroke="#d9cbe1" stroke-width="1.5" marker-end="url(#d0)"/>
+      <!-- db -->
+      <ellipse cx="220" cy="306" rx="150" ry="10" fill="#5a4366"/>
+      <path d="M70 306 V344 A150 10 0 0 0 370 344 V306" fill="#3d2b48"/>
+      <ellipse cx="220" cy="306" rx="150" ry="10" fill="#6d5479"/>
+      <text x="220" y="334" text-anchor="middle" font-size="12.5" font-weight="600" fill="#fff" lang="en">MySQL: 0_gl_trans, 1_gl_trans …</text>
+      <text x="220" y="334" text-anchor="middle" font-size="12.5" font-weight="600" fill="#fff" lang="bn">MySQL: 0_gl_trans, 1_gl_trans …</text>
+      <text x="460" y="330" font-size="11" fill="#b9a6c6" lang="en">one table prefix</text><text x="460" y="330" font-size="11" fill="#b9a6c6" lang="bn">প্রতি কোম্পানির</text>
+      <text x="460" y="346" font-size="11" fill="#b9a6c6" lang="en">per company</text><text x="460" y="346" font-size="11" fill="#b9a6c6" lang="bn">আলাদা টেবিল প্রিফিক্স</text>
+    </svg>
+  </div>
+</section>
+
+<div class="doc">
+<nav class="toc" aria-label="Chapters">
+  <p><span lang="en">Chapters</span><span lang="bn">অধ্যায়সমূহ</span></p>
+  <a href="#architecture"><span lang="en">Architecture</span><span lang="bn">আর্কিটেকচার</span></a>
+  <a href="#devenv"><span lang="en">Dev environment</span><span lang="bn">ডেভেলপমেন্ট পরিবেশ</span></a>
+  <a href="#structure"><span lang="en">Folder structure</span><span lang="bn">ফোল্ডার কাঠামো</span></a>
+  <a href="#lifecycle"><span lang="en">Request lifecycle</span><span lang="bn">রিকোয়েস্ট লাইফসাইকেল</span></a>
+  <a href="#database"><span lang="en">Database and GL schema</span><span lang="bn">ডেটাবেস ও জিএল স্কিমা</span></a>
+  <a href="#ui"><span lang="en">UI and forms library</span><span lang="bn">UI ও ফর্ম লাইব্রেরি</span></a>
+  <a href="#security"><span lang="en">Security and access</span><span lang="bn">নিরাপত্তা ও অ্যাক্সেস</span></a>
+  <a href="#module"><span lang="en">Your first extension</span><span lang="bn">প্রথম এক্সটেনশন</span></a>
+  <a href="#hooks"><span lang="en">Hooks reference</span><span lang="bn">হুকস রেফারেন্স</span></a>
+  <a href="#reports"><span lang="en">Custom reports</span><span lang="bn">কাস্টম রিপোর্ট</span></a>
+  <a href="#i18n"><span lang="en">Translation and Bangla</span><span lang="bn">অনুবাদ ও বাংলা</span></a>
+  <a href="#themes"><span lang="en">Themes</span><span lang="bn">থিম</span></a>
+  <a href="#practice"><span lang="en">Debugging and best practice</span><span lang="bn">ডিবাগিং ও ভালো অভ্যাস</span></a>
+</nav>
+
+<article>
+
+<!-- ============ ARCHITECTURE ============ -->
+<section class="ch" id="architecture">
+  <h2><span lang="en">Architecture at a glance</span><span lang="bn">এক নজরে আর্কিটেকচার</span></h2>
+  <div lang="en">
+    <p>FrontAccounting is a classic server-rendered PHP application. It uses no external framework:</p>
+    <ul>
+      <li><strong>One script per screen.</strong> <code>sales/sales_order_entry.php</code> is the Sales Order screen; it both draws the form and handles its submit.</li>
+      <li><strong>Procedural helper libraries</strong> in <code>includes/</code> and in each module's <code>includes/db</code> and <code>includes/ui</code> folders.</li>
+      <li><strong>Its own Ajax layer</strong>: a page can be re-requested in the background, and only the <code>div</code>s marked for update are replaced.</li>
+      <li><strong>MySQL through mysqli</strong>, with every table name prefixed per company (<code>0_</code>, <code>1_</code> …).</li>
+      <li><strong>Extensions</strong> in <code>modules/</code> plug in through a <code>hooks</code> class: menu entries, new tabs, security areas, SQL on activation and transaction events.</li>
+      <li><strong>Reports</strong> are PHP scripts that draw a PDF (with a TCPDF-based class) or write Excel.</li>
+      <li><strong>Translation</strong> uses gettext: <code>_("text")</code> everywhere.</li>
+    </ul>
+  </div>
+  <div lang="bn">
+    <p>FrontAccounting একটি প্রচলিত সার্ভার-রেন্ডারড PHP অ্যাপ্লিকেশন। এতে কোনো বাইরের ফ্রেমওয়ার্ক নেই:</p>
+    <ul>
+      <li><strong>প্রতিটি স্ক্রিনে একটি স্ক্রিপ্ট।</strong> <code>sales/sales_order_entry.php</code> হলো সেলস অর্ডার স্ক্রিন; এটি ফর্মও আঁকে, সাবমিটও সামলায়।</li>
+      <li><strong>প্রসিডিউরাল হেল্পার লাইব্রেরি</strong> থাকে <code>includes/</code>-এ এবং প্রতিটি মডিউলের <code>includes/db</code> ও <code>includes/ui</code> ফোল্ডারে।</li>
+      <li><strong>নিজস্ব Ajax লেয়ার</strong>: পেজটি ব্যাকগ্রাউন্ডে আবার রিকোয়েস্ট হয়, আর শুধু আপডেটের জন্য চিহ্নিত <code>div</code>গুলো বদলায়।</li>
+      <li><strong>mysqli দিয়ে MySQL</strong>; প্রতিটি টেবিলের নামের আগে কোম্পানিভিত্তিক প্রিফিক্স (<code>0_</code>, <code>1_</code> …)।</li>
+      <li><strong>এক্সটেনশন</strong> থাকে <code>modules/</code>-এ এবং একটি <code>hooks</code> ক্লাস দিয়ে যুক্ত হয়: মেনু এন্ট্রি, নতুন ট্যাব, সিকিউরিটি এরিয়া, অ্যাক্টিভেশনে SQL এবং লেনদেন ইভেন্ট।</li>
+      <li><strong>রিপোর্ট</strong> হলো PHP স্ক্রিপ্ট, যা PDF আঁকে (TCPDF-ভিত্তিক ক্লাস দিয়ে) বা Excel লেখে।</li>
+      <li><strong>অনুবাদে</strong> gettext ব্যবহার হয়: সব জায়গায় <code>_("text")</code>।</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ DEV ENV ============ -->
+<section class="ch" id="devenv">
+  <h2><span lang="en">Set up a development environment</span><span lang="bn">ডেভেলপমেন্ট পরিবেশ তৈরি</span></h2>
+  <ol class="steps" lang="en">
+    <li>Install PHP, MySQL/MariaDB and a web server (XAMPP on Windows, or <code>apache2 php php-mysql php-mbstring php-xml php-gd</code> on Ubuntu).</li>
+    <li>Get the source into your web root and check out the release you target.</li>
+    <li>Run the web installer with the <strong>demo data</strong> chart, so you have transactions to test against.</li>
+    <li>Turn on debugging in <code>config.php</code> (never on a live server).</li>
+    <li>Use Git for your own module folder, kept separate from the FA core.</li>
+  </ol>
+  <ol class="steps" lang="bn">
+    <li>PHP, MySQL/MariaDB ও একটি ওয়েব সার্ভার ইনস্টল করুন (উইন্ডোজে XAMPP, উবুন্টুতে <code>apache2 php php-mysql php-mbstring php-xml php-gd</code>)।</li>
+    <li>সোর্স কোড ওয়েব রুটে আনুন এবং যে রিলিজের জন্য কাজ করবেন সেটি চেকআউট করুন।</li>
+    <li><strong>ডেমো ডেটা</strong> চার্ট দিয়ে ওয়েব ইনস্টলার চালান, যাতে পরীক্ষার জন্য লেনদেন থাকে।</li>
+    <li><code>config.php</code>-এ ডিবাগিং চালু করুন (লাইভ সার্ভারে কখনো নয়)।</li>
+    <li>নিজের মডিউল ফোল্ডারের জন্য আলাদা Git রিপোজিটরি রাখুন, FA কোর থেকে আলাদা।</li>
+  </ol>
+  <pre><code>cd /var/www/html
+git clone https://github.com/FrontAccountingERP/FA.git frontaccounting
+cd frontaccounting
+git branch -a          # list branches, then check out the one matching your target release</code></pre>
+  <pre data-fn="config.php"><code><span class="c">// config.php: development settings</span>
+$debug      = 1;   <span class="c">// show extra error detail</span>
+$show_sql   = 0;   <span class="c">// 1 = print every SQL query at the bottom of the page</span>
+$go_debug   = 1;   <span class="c">// 1 = PHP notices, 2 = also a backtrace</span>
+$error_logfile = dirname(__FILE__).'/tmp/errors.log';</code></pre>
+</section>
+
+<!-- ============ STRUCTURE ============ -->
+<section class="ch" id="structure">
+  <h2><span lang="en">Folder structure</span><span lang="bn">ফোল্ডার কাঠামো</span></h2>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th><span lang="en">Path</span><span lang="bn">পাথ</span></th><th><span lang="en">Contents</span><span lang="bn">বিষয়বস্তু</span></th></tr></thead>
+    <tbody>
+      <tr><td><code>applications/</code></td><td><span lang="en">Tab definitions: the menu entries of each tab (<code>customers.php</code>, <code>generalledger.php</code> …)</span><span lang="bn">ট্যাবের সংজ্ঞা: প্রতিটি ট্যাবের মেনু এন্ট্রি (<code>customers.php</code>, <code>generalledger.php</code> …)</span></td></tr>
+      <tr><td><code>sales/ purchasing/ inventory/ manufacturing/ fixed_assets/ dimensions/ gl/</code></td><td><span lang="en">Screens of each module. Each has <code>includes/db/*.inc</code> (data access) and <code>includes/ui/*.inc</code> (widgets) and an <code>inquiry/</code> folder</span><span lang="bn">প্রতিটি মডিউলের স্ক্রিন। প্রতিটিতে <code>includes/db/*.inc</code> (ডেটা অ্যাক্সেস), <code>includes/ui/*.inc</code> (উইজেট) ও <code>inquiry/</code> ফোল্ডার আছে</span></td></tr>
+      <tr><td><code>admin/</code></td><td><span lang="en">Setup tab: company, users, roles, fiscal years, backups, extensions</span><span lang="bn">সেটআপ ট্যাব: কোম্পানি, ইউজার, রোল, আর্থিক বছর, ব্যাকআপ, এক্সটেনশন</span></td></tr>
+      <tr><td><code>includes/</code></td><td><span lang="en">Core: <code>session.inc</code>, <code>main.inc</code>, <code>ui/</code>, <code>db/</code>, <code>ajax.inc</code>, <code>types.inc</code>, <code>access_levels.inc</code>, <code>hooks.inc</code>, <code>date_functions.inc</code></span><span lang="bn">কোর: <code>session.inc</code>, <code>main.inc</code>, <code>ui/</code>, <code>db/</code>, <code>ajax.inc</code>, <code>types.inc</code>, <code>access_levels.inc</code>, <code>hooks.inc</code>, <code>date_functions.inc</code></span></td></tr>
+      <tr><td><code>reporting/</code></td><td><span lang="en"><code>reports_main.php</code> (report list), <code>rep*.php</code> (one per report), <code>includes/pdf_report.inc</code></span><span lang="bn"><code>reports_main.php</code> (রিপোর্টের তালিকা), <code>rep*.php</code> (প্রতিটি রিপোর্ট), <code>includes/pdf_report.inc</code></span></td></tr>
+      <tr><td><code>modules/</code></td><td><span lang="en">Installed extensions, one folder each</span><span lang="bn">ইনস্টল করা এক্সটেনশন, প্রতিটির আলাদা ফোল্ডার</span></td></tr>
+      <tr><td><code>themes/</code> · <code>lang/</code> · <code>sql/</code></td><td><span lang="en">Look and feel · translations · install and upgrade SQL</span><span lang="bn">ডিজাইন · অনুবাদ · ইনস্টল ও আপগ্রেড SQL</span></td></tr>
+      <tr><td><code>company/0/</code></td><td><span lang="en">Per-company files: attachments, backups, logo, custom reports, <code>installed_extensions.php</code></span><span lang="bn">কোম্পানিভিত্তিক ফাইল: সংযুক্তি, ব্যাকআপ, লোগো, কাস্টম রিপোর্ট, <code>installed_extensions.php</code></span></td></tr>
+      <tr><td><code>config.php</code> · <code>config_db.php</code></td><td><span lang="en">Global settings · database connections per company</span><span lang="bn">সাধারণ সেটিংস · কোম্পানিভিত্তিক ডেটাবেস সংযোগ</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============ LIFECYCLE ============ -->
+<section class="ch" id="lifecycle">
+  <h2><span lang="en">Request lifecycle and page anatomy</span><span lang="bn">রিকোয়েস্ট লাইফসাইকেল ও পেজের গঠন</span></h2>
+  <figure class="fig">
+    <div class="scroll">
+    <svg viewBox="0 0 800 190" role="img" aria-label="Request lifecycle: page sets security area, session.inc logs in and connects to the company database, page() checks access and draws the menu, the script handles the POST, draws the form and end_page closes it; Ajax requests repeat this but return only marked divs">
+      <defs><marker id="d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g fill="var(--panel)" stroke="var(--line)"><rect x="6" y="20" width="118" height="64" rx="10"/><rect x="150" y="20" width="130" height="64" rx="10"/><rect x="306" y="20" width="130" height="64" rx="10"/><rect x="462" y="20" width="160" height="64" rx="10" fill="#ff8fa3" stroke="none"/><rect x="648" y="20" width="146" height="64" rx="10"/></g>
+      <g stroke="currentColor" stroke-width="1.5" marker-end="url(#d1)"><path d="M124 52h24"/><path d="M280 52h24"/><path d="M436 52h24"/><path d="M622 52h24"/></g>
+      <g font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">
+        <text x="65" y="46">$page_security</text><text x="215" y="46">session.inc</text><text x="371" y="46">page()</text>
+        <text x="542" y="46" fill="#1a0f1f" lang="en">your logic</text><text x="542" y="46" fill="#1a0f1f" lang="bn">আপনার লজিক</text>
+        <text x="721" y="46">end_page()</text>
+      </g>
+      <g font-size="11" fill="var(--soft)" text-anchor="middle">
+        <text x="65" y="68" lang="en">+ $path_to_root</text><text x="65" y="68" lang="bn">+ $path_to_root</text>
+        <text x="215" y="68" lang="en">login, company DB, lang</text><text x="215" y="68" lang="bn">লগইন, কোম্পানি DB, ভাষা</text>
+        <text x="371" y="68" lang="en">access check, menu</text><text x="371" y="68" lang="bn">অ্যাক্সেস যাচাই, মেনু</text>
+        <text x="542" y="68" fill="#1a0f1f" lang="en">handle POST, draw form</text><text x="542" y="68" fill="#1a0f1f" lang="bn">POST সামলানো, ফর্ম আঁকা</text>
+        <text x="721" y="68" lang="en">footer, Ajax reply</text><text x="721" y="68" lang="bn">ফুটার, Ajax উত্তর</text>
+      </g>
+      <path d="M720 84 V130 H542 V88" fill="none" stroke="#8fe0bd" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d1)"/>
+      <text x="631" y="150" text-anchor="middle" font-size="11.5" fill="#8fe0bd" lang="en">Ajax: same script, only $Ajax->activate()d divs return</text>
+      <text x="631" y="150" text-anchor="middle" font-size="11.5" fill="#8fe0bd" lang="bn">Ajax: একই স্ক্রিপ্ট, শুধু activate করা div ফেরত আসে</text>
+    </svg>
+    </div>
+    <figcaption lang="en">Every screen runs top to bottom on each request, including Ajax requests. There is no router and no controller class.</figcaption>
+    <figcaption lang="bn">প্রতিটি রিকোয়েস্টে (Ajax-সহ) পুরো স্ক্রিপ্ট উপর থেকে নিচে চলে। কোনো রাউটার বা কন্ট্রোলার ক্লাস নেই।</figcaption>
+  </figure>
+  <pre data-fn="skeleton.php"><code>&lt;?php
+$page_security = 'SA_CUSTOMER';          <span class="c">// security area required to open this page</span>
+$path_to_root  = '..';                   <span class="c">// relative path to the FA root</span>
+include_once($path_to_root.'/includes/session.inc');   <span class="c">// login, DB, language</span>
+include_once($path_to_root.'/includes/ui.inc');
+
+page(_($help_context = 'My Screen'));    <span class="c">// header, menu, access check</span>
+
+<span class="c">// 1. handle submitted data</span>
+if (isset($_POST['save'])) {
+    <span class="c">// validate, call db functions, display_notification()</span>
+}
+
+<span class="c">// 2. draw the form</span>
+start_form();
+<span class="c">// ... widgets ...</span>
+end_form();
+
+end_page();</code></pre>
+</section>
+
+<!-- ============ DATABASE ============ -->
+<section class="ch" id="database">
+  <h2><span lang="en">Database and the GL schema</span><span lang="bn">ডেটাবেস ও জিএল স্কিমা</span></h2>
+  <div lang="en"><p>Always write table names as <code>TB_PREF."table"</code>. <code>TB_PREF</code> holds the current company's prefix, so the same code works for every company.</p></div>
+  <div lang="bn"><p>টেবিলের নাম সবসময় <code>TB_PREF."table"</code> আকারে লিখুন। <code>TB_PREF</code>-এ বর্তমান কোম্পানির প্রিফিক্স থাকে, তাই একই কোড সব কোম্পানিতে কাজ করে।</p></div>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th><span lang="en">Table</span><span lang="bn">টেবিল</span></th><th><span lang="en">Holds</span><span lang="bn">যা রাখে</span></th></tr></thead>
+    <tbody>
+      <tr><td><code>gl_trans</code></td><td><span lang="en">Every ledger line. The heart of the books</span><span lang="bn">প্রতিটি লেজার লাইন; হিসাবের হৃদপিণ্ড</span></td></tr>
+      <tr><td><code>chart_master</code> · <code>chart_types</code> · <code>chart_class</code></td><td><span lang="en">Accounts · groups · classes</span><span lang="bn">হিসাব · গ্রুপ · ক্লাস</span></td></tr>
+      <tr><td><code>debtors_master</code> · <code>cust_branch</code> · <code>debtor_trans</code> · <code>debtor_trans_details</code></td><td><span lang="en">Customers, branches, customer documents and their lines</span><span lang="bn">গ্রাহক, ব্রাঞ্চ, গ্রাহক দলিল ও তার লাইন</span></td></tr>
+      <tr><td><code>sales_orders</code> · <code>sales_order_details</code></td><td><span lang="en">Quotations and orders</span><span lang="bn">কোটেশন ও অর্ডার</span></td></tr>
+      <tr><td><code>suppliers</code> · <code>supp_trans</code> · <code>purch_orders</code> · <code>grn_batch</code> · <code>grn_items</code></td><td><span lang="en">Suppliers, supplier documents, POs, goods received</span><span lang="bn">সরবরাহকারী, তাদের দলিল, ক্রয় আদেশ, মাল গ্রহণ</span></td></tr>
+      <tr><td><code>stock_master</code> · <code>stock_moves</code> · <code>locations</code></td><td><span lang="en">Items, every stock movement, warehouses</span><span lang="bn">পণ্য, প্রতিটি মজুদ চলাচল, গুদাম</span></td></tr>
+      <tr><td><code>bank_accounts</code> · <code>bank_trans</code></td><td><span lang="en">Bank accounts and their movements</span><span lang="bn">ব্যাংক হিসাব ও তার লেনদেন</span></td></tr>
+      <tr><td><code>trans_tax_details</code></td><td><span lang="en">Tax per document, used by the tax report</span><span lang="bn">দলিলভিত্তিক কর, ট্যাক্স রিপোর্টে ব্যবহৃত</span></td></tr>
+      <tr><td><code>audit_trail</code> · <code>voided</code> · <code>refs</code> · <code>comments</code></td><td><span lang="en">Who did what, voided documents, references, memos</span><span lang="bn">কে কী করেছে, বাতিল দলিল, রেফারেন্স, মেমো</span></td></tr>
+      <tr><td><code>users</code> · <code>security_roles</code> · <code>sys_prefs</code></td><td><span lang="en">Logins, roles, company settings</span><span lang="bn">লগইন, রোল, কোম্পানির সেটিংস</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="acct"><b><span lang="en">How gl_trans stores debit and credit</span><span lang="bn">gl_trans-এ ডেবিট ও ক্রেডিট কীভাবে থাকে</span></b>
+    <p lang="en">There is a single <code>amount</code> column: <strong>positive = debit, negative = credit</strong>. A document is identified by <code>(type, type_no)</code>, and its lines must sum to zero. That is double entry expressed as one SQL rule.</p>
+    <p lang="bn">এখানে একটিই <code>amount</code> কলাম: <strong>পজিটিভ = ডেবিট, নেগেটিভ = ক্রেডিট</strong>। একটি দলিল চেনা যায় <code>(type, type_no)</code> দিয়ে, আর তার লাইনগুলোর যোগফল শূন্য হতেই হবে। দ্বৈত-দাখিলা নীতিটিই এখানে একটি SQL নিয়ম।</p></div>
+  <pre data-fn="checks.sql"><code><span class="c">-- Health check: every document must balance (expect no rows)</span>
+SELECT type, type_no, ROUND(SUM(amount), 2) AS difference
+FROM 0_gl_trans
+GROUP BY type, type_no
+HAVING ABS(SUM(amount)) &gt; 0.005;
+
+<span class="c">-- Trial balance for a fiscal year</span>
+SELECT a.account_code, a.account_name,
+       SUM(IF(g.amount &gt; 0,  g.amount, 0)) AS debit,
+       SUM(IF(g.amount &lt; 0, -g.amount, 0)) AS credit
+FROM 0_gl_trans g
+JOIN 0_chart_master a ON a.account_code = g.account
+WHERE g.tran_date BETWEEN '2026-07-01' AND '2027-06-30'
+GROUP BY a.account_code, a.account_name
+ORDER BY a.account_code;</code></pre>
+  <div lang="en"><h3>Transaction type constants</h3><p>Defined in <code>includes/types.inc</code>. Use the constant, never the number.</p></div>
+  <div lang="bn"><h3>লেনদেনের ধরনের কনস্ট্যান্ট</h3><p><code>includes/types.inc</code>-এ সংজ্ঞায়িত। সবসময় কনস্ট্যান্ট ব্যবহার করুন, সংখ্যা নয়।</p></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th><span lang="en">Constant</span><span lang="bn">কনস্ট্যান্ট</span></th><th>#</th><th><span lang="en">Document</span><span lang="bn">দলিল</span></th></tr></thead>
+    <tbody>
+      <tr><td><code>ST_JOURNAL</code></td><td>0</td><td><span lang="en">Journal entry</span><span lang="bn">জাবেদা এন্ট্রি</span></td></tr>
+      <tr><td><code>ST_BANKPAYMENT</code> / <code>ST_BANKDEPOSIT</code> / <code>ST_BANKTRANSFER</code></td><td>1 / 2 / 4</td><td><span lang="en">Bank payment / deposit / transfer</span><span lang="bn">ব্যাংক পেমেন্ট / জমা / স্থানান্তর</span></td></tr>
+      <tr><td><code>ST_SALESINVOICE</code> / <code>ST_CUSTCREDIT</code> / <code>ST_CUSTPAYMENT</code> / <code>ST_CUSTDELIVERY</code></td><td>10 / 11 / 12 / 13</td><td><span lang="en">Sales invoice / credit note / payment / delivery</span><span lang="bn">বিক্রয় ইনভয়েস / ক্রেডিট নোট / পেমেন্ট / ডেলিভারি</span></td></tr>
+      <tr><td><code>ST_LOCTRANSFER</code> / <code>ST_INVADJUST</code></td><td>16 / 17</td><td><span lang="en">Location transfer / inventory adjustment</span><span lang="bn">গুদাম স্থানান্তর / মজুদ সমন্বয়</span></td></tr>
+      <tr><td><code>ST_PURCHORDER</code> / <code>ST_SUPPINVOICE</code> / <code>ST_SUPPCREDIT</code> / <code>ST_SUPPAYMENT</code> / <code>ST_SUPPRECEIVE</code></td><td>18 / 20 / 21 / 22 / 25</td><td><span lang="en">PO / supplier invoice / credit / payment / GRN</span><span lang="bn">ক্রয় আদেশ / সরবরাহকারীর বিল / ক্রেডিট / পেমেন্ট / GRN</span></td></tr>
+      <tr><td><code>ST_WORKORDER</code> / <code>ST_MANUISSUE</code> / <code>ST_MANURECEIVE</code></td><td>26 / 28 / 29</td><td><span lang="en">Work order / material issue / production</span><span lang="bn">ওয়ার্ক অর্ডার / উপকরণ ইস্যু / উৎপাদন</span></td></tr>
+      <tr><td><code>ST_SALESORDER</code> / <code>ST_SALESQUOTE</code></td><td>30 / 32</td><td><span lang="en">Sales order / quotation</span><span lang="bn">বিক্রয় আদেশ / কোটেশন</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div lang="en"><h3>Querying from PHP</h3></div>
+  <div lang="bn"><h3>PHP থেকে কোয়েরি</h3></div>
+  <pre><code>$sql = "SELECT debtor_no, name, credit_limit
+        FROM ".TB_PREF."debtors_master
+        WHERE inactive = 0 AND name LIKE ".db_escape('%'.$term.'%');
+$result = db_query($sql, 'could not read customers');   <span class="c">// 2nd arg: error shown on failure</span>
+while ($row = db_fetch($result)) {
+    echo $row['name'];
+}</code></pre>
+  <div class="warn"><b><span lang="en">Rules that keep the books correct</span><span lang="bn">হিসাব সঠিক রাখার নিয়ম</span></b>
+    <ul lang="en"><li>Pass every user value through <code>db_escape()</code>; it adds the quotes too.</li><li>Do not <code>INSERT</code> into <code>gl_trans</code>, <code>debtor_trans</code> or <code>stock_moves</code> yourself. Call the module's write functions (for example <code>write_journal_entries()</code> or the cart <code>write()</code> methods) so balancing, tax, audit trail and hooks all run.</li><li>Wrap multi-step writes in <code>begin_transaction()</code> … <code>commit_transaction()</code>.</li></ul>
+    <ul lang="bn"><li>ব্যবহারকারীর দেওয়া প্রতিটি মান <code>db_escape()</code> দিয়ে পাঠান; এটি কোটেশন চিহ্নও যোগ করে।</li><li><code>gl_trans</code>, <code>debtor_trans</code> বা <code>stock_moves</code>-এ নিজে <code>INSERT</code> করবেন না। মডিউলের write ফাংশন (যেমন <code>write_journal_entries()</code> বা cart-এর <code>write()</code> মেথড) ব্যবহার করুন, যাতে ব্যালান্স, কর, অডিট ট্রেইল ও হুকস সব চলে।</li><li>একাধিক ধাপের রাইট <code>begin_transaction()</code> … <code>commit_transaction()</code>-এর মধ্যে রাখুন।</li></ul></div>
+</section>
+
+<!-- ============ UI ============ -->
+<section class="ch" id="ui">
+  <h2><span lang="en">The UI and forms library</span><span lang="bn">UI ও ফর্ম লাইব্রেরি</span></h2>
+  <div lang="en"><p>Screens are built from small PHP functions that print table rows. Names follow a pattern: <code>*_row()</code> prints a label and field as a full row, <code>*_cells()</code> prints them as cells inside a row you opened yourself, and <code>*_list_row()</code> prints a dropdown filled from the database.</p></div>
+  <div lang="bn"><p>স্ক্রিনগুলো ছোট ছোট PHP ফাংশন দিয়ে তৈরি, যেগুলো টেবিলের সারি প্রিন্ট করে। নামের একটি ধরন আছে: <code>*_row()</code> লেবেল ও ফিল্ড একটি পূর্ণ সারি হিসেবে দেয়, <code>*_cells()</code> দেয় আপনার খোলা সারির ভেতরে সেল হিসেবে, আর <code>*_list_row()</code> ডেটাবেস থেকে ভরা একটি ড্রপডাউন দেয়।</p></div>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th><span lang="en">Need</span><span lang="bn">প্রয়োজন</span></th><th><span lang="en">Function</span><span lang="bn">ফাংশন</span></th></tr></thead>
+    <tbody>
+      <tr><td><span lang="en">Layout</span><span lang="bn">লেআউট</span></td><td><code>start_form()</code> <code>start_table(TABLESTYLE2)</code> <code>end_table(1)</code> <code>div_start('id')</code> <code>div_end()</code></td></tr>
+      <tr><td><span lang="en">Inputs</span><span lang="bn">ইনপুট</span></td><td><code>text_row()</code> <code>textarea_row()</code> <code>date_row()</code> <code>amount_row()</code> <code>check_row()</code> <code>hidden()</code></td></tr>
+      <tr><td><span lang="en">Lists</span><span lang="bn">তালিকা</span></td><td><code>customer_list_row()</code> <code>supplier_list_row()</code> <code>stock_items_list_row()</code> <code>gl_all_accounts_list_row()</code> <code>bank_accounts_list_row()</code></td></tr>
+      <tr><td><span lang="en">Buttons</span><span lang="bn">বাটন</span></td><td><code>submit_center()</code> <code>submit_add_or_update_center()</code> <code>submit_cells()</code></td></tr>
+      <tr><td><span lang="en">Tables of data</span><span lang="bn">ডেটা টেবিল</span></td><td><code>table_header()</code> <code>alt_table_row_color($k)</code> <code>label_cell()</code> <code>amount_cell()</code> <code>end_row()</code></td></tr>
+      <tr><td><span lang="en">Messages</span><span lang="bn">বার্তা</span></td><td><code>display_error()</code> <code>display_warning()</code> <code>display_notification()</code> <code>set_focus()</code></td></tr>
+      <tr><td><span lang="en">Reading input</span><span lang="bn">ইনপুট পড়া</span></td><td><code>get_post('name')</code> <code>check_value('chk')</code> <code>input_num('amount')</code> <code>check_num('amount', 0)</code> <code>is_date()</code> <code>date2sql()</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div lang="en"><h3>Ajax in one line</h3><p>Pass <code>true</code> as the <em>submit on change</em> argument of a list. When it changes, the page posts in the background; tell FA which <code>div</code> to redraw:</p></div>
+  <div lang="bn"><h3>এক লাইনে Ajax</h3><p>কোনো লিস্টের <em>submit on change</em> আর্গুমেন্টে <code>true</code> দিন। মান বদলালে পেজ ব্যাকগ্রাউন্ডে পোস্ট হবে; কোন <code>div</code> নতুন করে আঁকতে হবে তা FA-কে বলে দিন:</p></div>
+  <pre><code>customer_list_row(_('Customer:'), 'customer_id', null, false, true);  <span class="c">// last arg: submit on change</span>
+
+if (list_updated('customer_id'))
+    $Ajax-&gt;activate('details');     <span class="c">// only this div is sent back</span>
+
+div_start('details');
+<span class="c">// ... output that depends on the selected customer ...</span>
+div_end();</code></pre>
+</section>
+
+<!-- ============ SECURITY ============ -->
+<section class="ch" id="security">
+  <h2><span lang="en">Security: sections, areas and roles</span><span lang="bn">নিরাপত্তা: সেকশন, এরিয়া ও রোল</span></h2>
+  <div lang="en"><p>Access control has three layers, defined in <code>includes/access_levels.inc</code>:</p>
+    <ul><li>A <strong>security section</strong> groups related permissions (for example, Sales).</li>
+    <li>A <strong>security area</strong> is one permission, such as <code>SA_SALESORDER</code>. Every page declares the one it needs in <code>$page_security</code>.</li>
+    <li>A <strong>role</strong>, edited in <span class="m">Setup → Access Setup</span>, is the set of areas a user may use. Each user has one role.</li></ul>
+    <p>To check a permission inside code, for example to hide a button:</p></div>
+  <div lang="bn"><p>অ্যাক্সেস নিয়ন্ত্রণের তিনটি স্তর, <code>includes/access_levels.inc</code>-এ সংজ্ঞায়িত:</p>
+    <ul><li><strong>সিকিউরিটি সেকশন</strong> সম্পর্কিত অনুমতিগুলোকে একসাথে রাখে (যেমন, বিক্রয়)।</li>
+    <li><strong>সিকিউরিটি এরিয়া</strong> হলো একটি অনুমতি, যেমন <code>SA_SALESORDER</code>। প্রতিটি পেজ <code>$page_security</code>-এ তার প্রয়োজনীয় এরিয়া ঘোষণা করে।</li>
+    <li><strong>রোল</strong> (<span class="m">Setup → Access Setup</span>-এ সম্পাদনা করা হয়) হলো একজন ব্যবহারকারী যেসব এরিয়া ব্যবহার করতে পারেন তার সেট। প্রত্যেক ব্যবহারকারীর একটি রোল থাকে।</li></ul>
+    <p>কোডের ভেতরে অনুমতি যাচাই করতে, যেমন একটি বাটন লুকাতে:</p></div>
+  <pre><code>if ($_SESSION['wa_current_user']-&gt;can_access('SA_VOIDTRANSACTION')) {
+    submit_center('void', _('Void'));
+}</code></pre>
+</section>
+
+<!-- ============ MODULE ============ -->
+<section class="ch" id="module">
+  <h2><span lang="en">Build your first extension: Daily Cash Summary</span><span lang="bn">প্রথম এক্সটেনশন তৈরি: Daily Cash Summary</span></h2>
+  <div lang="en"><p>We will add a screen under <span class="m">Banking and General Ledger → Inquiries</span> that shows each bank and cash account's balance on a chosen date, and lets the cashier save a closing note for the day. It touches every extension feature: a menu entry, a security area, its own table and a form.</p></div>
+  <div lang="bn"><p>আমরা <span class="m">Banking and General Ledger → Inquiries</span>-এর নিচে একটি স্ক্রিন যোগ করব, যা নির্বাচিত তারিখে প্রতিটি ব্যাংক ও নগদ হিসাবের জের দেখাবে, আর ক্যাশিয়ারকে দিনের একটি সমাপনী নোট সেভ করতে দেবে। এতে এক্সটেনশনের সব বৈশিষ্ট্য আছে: মেনু এন্ট্রি, সিকিউরিটি এরিয়া, নিজস্ব টেবিল ও একটি ফর্ম।</p></div>
+  <pre><code>modules/dailycash/
+├── hooks.php          <span class="c">← registers menu, access, activation</span>
+├── daily_cash.php     <span class="c">← the screen</span>
+└── sql/
+    └── update.sql     <span class="c">← creates the module's table</span></code></pre>
+
+  <h3><span lang="en">Step 1: hooks.php</span><span lang="bn">ধাপ ১: hooks.php</span></h3>
+  <div lang="en"><p>The class must be named <code>hooks_</code> plus the folder name, and extend <code>hooks</code>.</p></div>
+  <div lang="bn"><p>ক্লাসের নাম হতে হবে <code>hooks_</code> আর তার পরে ফোল্ডারের নাম, এবং এটি <code>hooks</code> ক্লাস extend করবে।</p></div>
+  <pre data-fn="modules/dailycash/hooks.php"><code>&lt;?php
+define('SS_DAILYCASH', 111 &lt;&lt; 8);   <span class="c">// a section id that does not clash with core ones</span>
+
+class hooks_dailycash extends hooks
+{
+    var $module_name = 'dailycash';
+
+    <span class="c">// Add a link to an existing tab ('GL' = Banking and General Ledger)</span>
+    function install_options($app)
+    {
+        global $path_to_root;
+        if ($app-&gt;id == 'GL') {
+            $app-&gt;add_rapp_function(1, _('Daily Cash Summary'),
+                $path_to_root.'/modules/dailycash/daily_cash.php',
+                'SA_DAILYCASH', MENU_INQUIRY);
+        }
+    }
+
+    <span class="c">// Declare the module's permission so roles can be granted it</span>
+    function install_access()
+    {
+        $security_sections[SS_DAILYCASH] = _('Daily cash');
+        $security_areas['SA_DAILYCASH'] = array(SS_DAILYCASH | 1, _('View daily cash summary'));
+        return array($security_areas, $security_sections);
+    }
+
+    <span class="c">// Run sql/update.sql for a company unless table dailycash_notes already exists</span>
+    function activate_extension($company, $check_only = true)
+    {
+        $updates = array('update.sql' =&gt; array('dailycash_notes'));
+        return $this-&gt;update_databases($company, $updates, $check_only);
+    }
+}</code></pre>
+
+  <h3><span lang="en">Step 2: sql/update.sql</span><span lang="bn">ধাপ ২: sql/update.sql</span></h3>
+  <div lang="en"><p>Write the prefix as <code>0_</code>. FA replaces it with the right company prefix when it imports the file.</p></div>
+  <div lang="bn"><p>প্রিফিক্স <code>0_</code> লিখুন। ফাইল ইমপোর্টের সময় FA এটিকে সঠিক কোম্পানির প্রিফিক্সে বদলে নেয়।</p></div>
+  <pre data-fn="modules/dailycash/sql/update.sql"><code>CREATE TABLE IF NOT EXISTS `0_dailycash_notes` (
+  `note_date` date        NOT NULL,
+  `note`      varchar(255) NOT NULL DEFAULT '',
+  `user_id`   varchar(60)  NOT NULL DEFAULT '',
+  PRIMARY KEY (`note_date`)
+) ENGINE=InnoDB;</code></pre>
+
+  <h3><span lang="en">Step 3: the screen</span><span lang="bn">ধাপ ৩: স্ক্রিন</span></h3>
+  <pre data-fn="modules/dailycash/daily_cash.php"><code>&lt;?php
+$page_security = 'SA_DAILYCASH';
+$path_to_root  = '../..';
+include_once($path_to_root.'/includes/session.inc');
+add_access_extensions();                       <span class="c">// load module security areas</span>
+include_once($path_to_root.'/includes/ui.inc');
+include_once($path_to_root.'/includes/date_functions.inc');
+
+page(_($help_context = 'Daily Cash Summary'));
+
+function get_bank_balances($date)
+{
+    <span class="c">// bank_trans.amount: + money in, - money out, in the account's currency</span>
+    $sql = "SELECT a.bank_account_name, a.bank_curr_code,
+                   COALESCE(SUM(t.amount), 0) AS balance
+            FROM ".TB_PREF."bank_accounts a
+            LEFT JOIN ".TB_PREF."bank_trans t
+                   ON t.bank_act = a.id AND t.trans_date &lt;= ".db_escape(date2sql($date))."
+            WHERE a.inactive = 0
+            GROUP BY a.id, a.bank_account_name, a.bank_curr_code
+            ORDER BY a.bank_account_name";
+    return db_query($sql, 'could not get bank balances');
+}
+
+function save_note($date, $note)
+{
+    $sql = "REPLACE INTO ".TB_PREF."dailycash_notes (note_date, note, user_id) VALUES ("
+         .db_escape(date2sql($date)).", ".db_escape($note).", "
+         .db_escape($_SESSION['wa_current_user']-&gt;username).")";
+    db_query($sql, 'could not save the note');
+}
+
+<span class="c">// ---- handle input ----</span>
+if (!isset($_POST['date']))
+    $_POST['date'] = Today();
+
+if (isset($_POST['show']))
+    $Ajax-&gt;activate('balances');
+
+if (isset($_POST['save'])) {
+    if (!is_date($_POST['date'])) {
+        display_error(_('The date is not valid.'));
+        set_focus('date');
+    } elseif (trim($_POST['note']) == '') {
+        display_error(_('Write a note first.'));
+        set_focus('note');
+    } else {
+        save_note($_POST['date'], $_POST['note']);
+        display_notification(_('Closing note saved.'));
+    }
+}
+
+<span class="c">// ---- draw the page ----</span>
+start_form();
+
+start_table(TABLESTYLE_NOBORDER);
+start_row();
+date_cells(_('Balances as of:'), 'date');
+submit_cells('show', _('Show'), '', _('Refresh balances'), true);
+end_row();
+end_table(1);
+
+div_start('balances');
+start_table(TABLESTYLE);
+table_header(array(_('Account'), _('Currency'), _('Balance')));
+$result = get_bank_balances($_POST['date']);
+$k = 0;
+while ($row = db_fetch($result)) {
+    alt_table_row_color($k);
+    label_cell($row['bank_account_name']);
+    label_cell($row['bank_curr_code']);
+    amount_cell($row['balance']);
+    end_row();
+}
+end_table(1);
+div_end();
+
+start_table(TABLESTYLE2);
+textarea_row(_('Closing note:'), 'note', null, 50, 3);
+end_table(1);
+submit_center('save', _('Save note'));
+
+end_form();
+end_page();</code></pre>
+
+  <h3><span lang="en">Step 4: install and activate</span><span lang="bn">ধাপ ৪: ইনস্টল ও অ্যাক্টিভেট</span></h3>
+  <ol class="steps" lang="en">
+    <li>Copy the folder to <code>modules/dailycash</code>.</li>
+    <li>Register it in the root <code>installed_extensions.php</code> (in FA 2.4 a manually copied module is added here; packages from the official repository are added by the Install/Activate Extensions screen). Use the next free index.</li>
+    <li>Open <span class="m">Setup → Install/Activate Extensions</span>, choose the company in the drop-down, tick <em>Active</em> for Daily Cash and update. This runs <code>update.sql</code>.</li>
+    <li>In <span class="m">Setup → Access Setup</span>, tick the new <em>Daily cash</em> area for each role that should see the screen. New areas are not granted to any role automatically.</li>
+    <li>Log out and in again. The link appears under <span class="m">Banking and General Ledger → Inquiries and Reports</span>.</li>
+  </ol>
+  <ol class="steps" lang="bn">
+    <li>ফোল্ডারটি <code>modules/dailycash</code>-এ কপি করুন।</li>
+    <li>রুটের <code>installed_extensions.php</code>-এ নিবন্ধন করুন (FA 2.4-এ হাতে কপি করা মডিউল এখানে যোগ করতে হয়; অফিশিয়াল রিপোজিটরির প্যাকেজ Install/Activate Extensions স্ক্রিন নিজেই যোগ করে)। পরের খালি ইনডেক্স ব্যবহার করুন।</li>
+    <li><span class="m">Setup → Install/Activate Extensions</span> খুলে ড্রপডাউন থেকে কোম্পানি বেছে নিন, Daily Cash-এর <em>Active</em> টিক দিয়ে আপডেট করুন। এতে <code>update.sql</code> চলবে।</li>
+    <li><span class="m">Setup → Access Setup</span>-এ যেসব রোল স্ক্রিনটি দেখবে, তাদের জন্য নতুন <em>Daily cash</em> এরিয়া টিক দিন। নতুন এরিয়া কোনো রোলকে স্বয়ংক্রিয়ভাবে দেওয়া হয় না।</li>
+    <li>লগআউট করে আবার লগইন করুন। লিংকটি <span class="m">Banking and General Ledger → Inquiries and Reports</span>-এ দেখা যাবে।</li>
+  </ol>
+  <pre data-fn="installed_extensions.php"><code>$installed_extensions = array (
+  <span class="c">// ... existing entries ...</span>
+  5 =&gt; array (
+    'name'    =&gt; 'Daily Cash Summary',
+    'package' =&gt; 'dailycash',
+    'version' =&gt; '1.0.0',
+    'type'    =&gt; 'extension',
+    'active'  =&gt; false,
+    'path'    =&gt; 'modules/dailycash',
+  ),
+);</code></pre>
+</section>
+
+<!-- ============ HOOKS ============ -->
+<section class="ch" id="hooks">
+  <h2><span lang="en">Hooks reference</span><span lang="bn">হুকস রেফারেন্স</span></h2>
+  <div lang="en"><p>Override only the methods you need. The base class is in <code>includes/hooks.inc</code>; read it for the exact behaviour of your FA version.</p></div>
+  <div lang="bn"><p>শুধু যে মেথডগুলো দরকার সেগুলোই override করুন। বেস ক্লাসটি আছে <code>includes/hooks.inc</code>-এ; আপনার FA ভার্সনে ঠিক কী আচরণ তা সেখানে দেখে নিন।</p></div>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th><span lang="en">Method</span><span lang="bn">মেথড</span></th><th><span lang="en">Called when</span><span lang="bn">কখন চলে</span></th><th><span lang="en">Typical use</span><span lang="bn">সাধারণ ব্যবহার</span></th></tr></thead>
+    <tbody>
+      <tr><td><code>install_tabs($app)</code></td><td><span lang="en">Menu is built</span><span lang="bn">মেনু তৈরির সময়</span></td><td><span lang="en">Add a whole new tab (<code>$app-&gt;add_application()</code>)</span><span lang="bn">সম্পূর্ণ নতুন ট্যাব যোগ (<code>$app-&gt;add_application()</code>)</span></td></tr>
+      <tr><td><code>install_options($app)</code></td><td><span lang="en">Each tab is built</span><span lang="bn">প্রতিটি ট্যাব তৈরির সময়</span></td><td><span lang="en">Add links to existing tabs</span><span lang="bn">বিদ্যমান ট্যাবে লিংক যোগ</span></td></tr>
+      <tr><td><code>install_access()</code></td><td><span lang="en">Security areas load</span><span lang="bn">সিকিউরিটি এরিয়া লোডের সময়</span></td><td><span lang="en">Declare sections and areas</span><span lang="bn">সেকশন ও এরিয়া ঘোষণা</span></td></tr>
+      <tr><td><code>activate_extension()</code> / <code>deactivate_extension()</code></td><td><span lang="en">Admin activates or deactivates for a company</span><span lang="bn">অ্যাডমিন কোনো কোম্পানির জন্য চালু/বন্ধ করলে</span></td><td><span lang="en">Create or drop tables, seed data</span><span lang="bn">টেবিল তৈরি/মুছে ফেলা, প্রাথমিক ডেটা</span></td></tr>
+      <tr><td><code>db_prewrite(&amp;$cart, $type)</code></td><td><span lang="en">Before a transaction is saved</span><span lang="bn">লেনদেন সেভের আগে</span></td><td><span lang="en">Extra validation, adjust data</span><span lang="bn">অতিরিক্ত যাচাই, ডেটা সমন্বয়</span></td></tr>
+      <tr><td><code>db_postwrite(&amp;$cart, $type)</code></td><td><span lang="en">After it is saved</span><span lang="bn">সেভের পরে</span></td><td><span lang="en">Logging, sync to another system</span><span lang="bn">লগ রাখা, অন্য সিস্টেমে সিঙ্ক</span></td></tr>
+      <tr><td><code>db_prevoid($type, $type_no)</code></td><td><span lang="en">Before a document is voided</span><span lang="bn">দলিল বাতিলের আগে</span></td><td><span lang="en">Clean up your module's linked rows</span><span lang="bn">মডিউলের সংযুক্ত ডেটা পরিষ্কার</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div lang="en"><h4>Tab ids for install_options()</h4></div>
+  <div lang="bn"><h4>install_options()-এর জন্য ট্যাব আইডি</h4></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th><span lang="en">Tab</span><span lang="bn">ট্যাব</span></th><th><code>$app-&gt;id</code></th></tr></thead>
+    <tbody>
+      <tr><td>Sales</td><td><code>orders</code></td></tr><tr><td>Purchases</td><td><code>AP</code></td></tr>
+      <tr><td>Items and Inventory</td><td><code>stock</code></td></tr><tr><td>Manufacturing</td><td><code>manuf</code></td></tr>
+      <tr><td>Fixed Assets</td><td><code>assets</code></td></tr><tr><td>Dimensions</td><td><code>proj</code></td></tr>
+      <tr><td>Banking and General Ledger</td><td><code>GL</code></td></tr><tr><td>Setup</td><td><code>system</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div lang="en"><p><code>add_lapp_function()</code> puts a link in the left column (Transactions), <code>add_rapp_function()</code> in the right column. The first argument picks the block: 0 = Transactions, 1 = Inquiries and Reports, 2 = Maintenance.</p></div>
+  <div lang="bn"><p><code>add_lapp_function()</code> বাম কলামে (Transactions) লিংক দেয়, <code>add_rapp_function()</code> ডান কলামে। প্রথম আর্গুমেন্ট ব্লক বেছে নেয়: 0 = Transactions, 1 = Inquiries and Reports, 2 = Maintenance।</p></div>
+</section>
+
+<!-- ============ REPORTS ============ -->
+<section class="ch" id="reports">
+  <h2><span lang="en">Custom reports</span><span lang="bn">কাস্টম রিপোর্ট</span></h2>
+  <div lang="en"><p>A report has two parts: a <strong>registration</strong>, which adds it to the Reports page with its parameter fields, and a <strong>rep file</strong>, which reads <code>$_POST['PARAM_0']</code>, <code>PARAM_1</code> … and draws the output. Put both in <code>company/0/reporting/</code> so upgrades leave them alone. A module can also carry its own <code>reporting/</code> folder.</p></div>
+  <div lang="bn"><p>একটি রিপোর্টের দুটি অংশ: <strong>নিবন্ধন</strong>, যা রিপোর্টটিকে প্যারামিটার ফিল্ডসহ Reports পেজে যোগ করে, আর <strong>rep ফাইল</strong>, যা <code>$_POST['PARAM_0']</code>, <code>PARAM_1</code> … পড়ে আউটপুট আঁকে। দুটোই <code>company/0/reporting/</code>-এ রাখুন, যাতে আপগ্রেডে হাত না পড়ে। মডিউলের ভেতরেও নিজস্ব <code>reporting/</code> ফোল্ডার রাখা যায়।</p></div>
+  <pre data-fn="company/0/reporting/reports_custom.php"><code>&lt;?php
+global $reports;
+$reports-&gt;addReport(RC_GL, 801, _('Simple Trial Balance'),
+    array(_('Start Date')  =&gt; 'DATEBEGINM',
+          _('End Date')    =&gt; 'DATEENDM',
+          _('Destination') =&gt; 'DESTINATION'));</code></pre>
+  <pre data-fn="company/0/reporting/rep801.php"><code>&lt;?php
+$page_security = 'SA_GLREP';
+$path_to_root  = '..';
+include_once($path_to_root.'/includes/session.inc');
+include_once($path_to_root.'/includes/date_functions.inc');
+
+print_simple_tb();
+
+function print_simple_tb()
+{
+    global $path_to_root;
+    $from = $_POST['PARAM_0'];
+    $to   = $_POST['PARAM_1'];
+    if ($_POST['PARAM_2'])
+        include_once($path_to_root.'/reporting/includes/excel_report.inc');
+    else
+        include_once($path_to_root.'/reporting/includes/pdf_report.inc');
+
+    $cols    = array(0, 70, 300, 410, 515);
+    $headers = array(_('Account'), _('Name'), _('Debit'), _('Credit'));
+    $aligns  = array('left', 'left', 'right', 'right');
+    $params  = array(0 =&gt; '',
+                     1 =&gt; array('text' =&gt; _('Period'), 'from' =&gt; $from, 'to' =&gt; $to));
+
+    $rep = new FrontReport(_('Simple Trial Balance'), 'SimpleTB', user_pagesize(), 9, 'P');
+    $rep-&gt;Font();
+    $rep-&gt;Info($params, $cols, $headers, $aligns);
+    $rep-&gt;NewPage();
+
+    $sql = "SELECT g.account, a.account_name, SUM(g.amount) AS bal
+            FROM ".TB_PREF."gl_trans g
+            JOIN ".TB_PREF."chart_master a ON a.account_code = g.account
+            WHERE g.tran_date BETWEEN ".db_escape(date2sql($from))." AND ".db_escape(date2sql($to))."
+            GROUP BY g.account, a.account_name HAVING ABS(SUM(g.amount)) &gt; 0.004
+            ORDER BY g.account";
+    $res = db_query($sql, 'could not read GL');
+    $dr = $cr = 0;
+    while ($r = db_fetch($res)) {
+        $rep-&gt;TextCol(0, 1, $r['account']);
+        $rep-&gt;TextCol(1, 2, $r['account_name']);
+        if ($r['bal'] &gt; 0) { $rep-&gt;AmountCol(2, 3, $r['bal'], 2);  $dr += $r['bal']; }
+        else               { $rep-&gt;AmountCol(3, 4, -$r['bal'], 2); $cr -= $r['bal']; }
+        $rep-&gt;NewLine();
+    }
+    $rep-&gt;Line($rep-&gt;row + 4);
+    $rep-&gt;NewLine();
+    $rep-&gt;TextCol(1, 2, _('Total'));
+    $rep-&gt;AmountCol(2, 3, $dr, 2);
+    $rep-&gt;AmountCol(3, 4, $cr, 2);
+    $rep-&gt;End();
+}</code></pre>
+  <div class="acct"><b><span lang="en">Accounting check</span><span lang="bn">হিসাববিজ্ঞানের যাচাই</span></b><p lang="en">The two totals must be equal, because each document in <code>gl_trans</code> sums to zero. If they differ, some data was written outside FA's API. A date filter cannot split a document, because all its lines share one date.</p><p lang="bn">দুটি মোট অবশ্যই সমান হবে, কারণ <code>gl_trans</code>-এ প্রতিটি দলিলের যোগফল শূন্য। না মিললে বুঝবেন ডেটা FA-এর API ছাড়া বাইরে থেকে লেখা হয়েছে (একটি দলিলের সব লাইনের তারিখ একই, তাই সময়সীমা দিয়ে দলিল ভাগ হয় না)।</p></div>
+</section>
+
+<!-- ============ I18N ============ -->
+<section class="ch" id="i18n">
+  <h2><span lang="en">Translation and Bangla localisation</span><span lang="bn">অনুবাদ ও বাংলা স্থানীয়করণ</span></h2>
+  <div lang="en">
+    <p>FA uses gettext. Write every user-visible string as <code>_('Text')</code>; for strings with values, use <code>sprintf(_('Invoice %s saved'), $no)</code> so translators can move the value.</p>
+    <h3>Create a Bangla (bn_BD) language pack</h3>
+    <ol>
+      <li>Copy the template <code>lang/new_language_template/LC_MESSAGES/empty.po</code> to <code>lang/bn_BD/LC_MESSAGES/bn_BD.po</code>.</li>
+      <li>Translate it with <a href="https://poedit.net">Poedit</a> (UTF-8). Keep menu accelerators such as <code>&amp;Sales</code>.</li>
+      <li>Compile: <code>msgfmt bn_BD.po -o bn_BD.mo</code> (Poedit does this on save).</li>
+      <li>Register it in <span class="m">Setup → Install/Update Languages</span> with code <code>bn_BD</code>, name <em>Bengali</em>, encoding <em>utf-8</em>, left-to-right.</li>
+      <li>Users select it in <em>Preferences</em>.</li>
+    </ol>
+  </div>
+  <div lang="bn">
+    <p>FA gettext ব্যবহার করে। ব্যবহারকারী দেখবেন এমন প্রতিটি স্ট্রিং <code>_('Text')</code> আকারে লিখুন; মানসহ স্ট্রিংয়ের জন্য <code>sprintf(_('Invoice %s saved'), $no)</code> ব্যবহার করুন, যাতে অনুবাদক মানটির অবস্থান বদলাতে পারেন।</p>
+    <h3>বাংলা (bn_BD) ল্যাঙ্গুয়েজ প্যাক তৈরি</h3>
+    <ol>
+      <li>টেমপ্লেট <code>lang/new_language_template/LC_MESSAGES/empty.po</code> কপি করে <code>lang/bn_BD/LC_MESSAGES/bn_BD.po</code> নামে রাখুন।</li>
+      <li><a href="https://poedit.net">Poedit</a> দিয়ে অনুবাদ করুন (UTF-8)। <code>&amp;Sales</code>-এর মতো মেনু শর্টকাট চিহ্ন রেখে দিন।</li>
+      <li>কম্পাইল করুন: <code>msgfmt bn_BD.po -o bn_BD.mo</code> (Poedit সেভ করলেই এটি করে)।</li>
+      <li><span class="m">Setup → Install/Update Languages</span>-এ কোড <code>bn_BD</code>, নাম <em>Bengali</em>, এনকোডিং <em>utf-8</em>, বাম-থেকে-ডান দিয়ে নিবন্ধন করুন।</li>
+      <li>ব্যবহারকারীরা <em>Preferences</em> থেকে এটি বেছে নেবেন।</li>
+    </ol>
+  </div>
+  <pre data-fn="bn_BD.po"><code>msgid "Sales Order Entry"
+msgstr "বিক্রয় আদেশ এন্ট্রি"
+
+msgid "Customer Payments"
+msgstr "গ্রাহকের পেমেন্ট"
+
+msgid "Invoice %s saved"
+msgstr "ইনভয়েস %s সেভ হয়েছে"</code></pre>
+  <div class="warn"><b><span lang="en">Bangla in PDF output</span><span lang="bn">PDF-এ বাংলা</span></b><p lang="en">Screens render Bangla well because the browser shapes the script. The PDF engine needs a Unicode font with Bengali glyphs, and even then joined letters (যুক্তাক্ষর) may not shape correctly. Test invoices early. Common workarounds are Excel output, an HTML print view in a module, or keeping printed documents in English.</p><p lang="bn">স্ক্রিনে বাংলা ভালো দেখায়, কারণ ব্রাউজার নিজেই অক্ষর গঠন করে। PDF ইঞ্জিনের জন্য বাংলা অক্ষরসহ ইউনিকোড ফন্ট লাগে, আর তারপরও যুক্তাক্ষর সঠিকভাবে না-ও দেখাতে পারে। আগেভাগে ইনভয়েস পরীক্ষা করুন। প্রচলিত সমাধান: Excel আউটপুট, মডিউলে HTML প্রিন্ট ভিউ, অথবা ছাপানো দলিল ইংরেজিতে রাখা।</p></div>
+</section>
+
+<!-- ============ THEMES ============ -->
+<section class="ch" id="themes">
+  <h2><span lang="en">Themes</span><span lang="bn">থিম</span></h2>
+  <div lang="en"><p>A theme is a folder in <code>themes/</code> with a stylesheet (<code>default.css</code>), images and a <code>renderer.php</code> that defines class <code>renderer</code>. Its methods draw the page frame: <code>wa_header()</code>, <code>menu_header()</code>, <code>display_applications()</code>, <code>menu_footer()</code> and <code>wa_footer()</code>.</p>
+    <ol><li>Copy <code>themes/default</code> to <code>themes/mybrand</code>.</li><li>Change colours and fonts in <code>default.css</code>; replace images.</li><li>Edit <code>renderer.php</code> only if you need different HTML structure.</li><li>Choose the theme in <em>Preferences</em> or <span class="m">Setup → Display Setup</span>.</li></ol></div>
+  <div lang="bn"><p>থিম হলো <code>themes/</code>-এর ভেতরে একটি ফোল্ডার, যাতে থাকে একটি স্টাইলশিট (<code>default.css</code>), ছবি এবং <code>renderer.php</code>, যা <code>renderer</code> ক্লাস সংজ্ঞায়িত করে। এর মেথডগুলো পেজের কাঠামো আঁকে: <code>wa_header()</code>, <code>menu_header()</code>, <code>display_applications()</code>, <code>menu_footer()</code> ও <code>wa_footer()</code>।</p>
+    <ol><li><code>themes/default</code> কপি করে <code>themes/mybrand</code> নাম দিন।</li><li><code>default.css</code>-এ রং ও ফন্ট বদলান; ছবি পাল্টান।</li><li>HTML কাঠামো বদলাতে হলে তবেই <code>renderer.php</code> এডিট করুন।</li><li><em>Preferences</em> বা <span class="m">Setup → Display Setup</span> থেকে থিম বেছে নিন।</li></ol></div>
+  <pre data-fn="themes/mybrand/default.css"><code><span class="c">/* Bangla-friendly font for the whole interface */</span>
+body, td, input, select, textarea {
+  font-family: "Noto Sans Bengali", "Hind Siliguri", Arial, sans-serif;
+}</code></pre>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section class="ch" id="practice">
+  <h2><span lang="en">Debugging and best practice</span><span lang="bn">ডিবাগিং ও ভালো অভ্যাস</span></h2>
+  <div class="grid">
+    <div class="card"><h4><span lang="en">Never edit core files</span><span lang="bn">কোর ফাইল এডিট করবেন না</span></h4><p lang="en">Use modules, hooks, custom reports and themes. Core edits are lost at the next upgrade.</p><p lang="bn">মডিউল, হুকস, কাস্টম রিপোর্ট ও থিম ব্যবহার করুন। কোর এডিট পরের আপগ্রেডে হারিয়ে যায়।</p></div>
+    <div class="card"><h4><span lang="en">Post through the API</span><span lang="bn">API দিয়ে পোস্ট করুন</span></h4><p lang="en">Use FA's write functions so GL, tax, stock, audit trail and hooks stay consistent.</p><p lang="bn">FA-এর write ফাংশন ব্যবহার করুন, যাতে জিএল, কর, মজুদ, অডিট ট্রেইল ও হুকস সঙ্গতিপূর্ণ থাকে।</p></div>
+    <div class="card"><h4><span lang="en">Escape and authorise</span><span lang="bn">এস্কেপ ও অনুমোদন</span></h4><p lang="en"><code>db_escape()</code> every value; give every page its own <code>$page_security</code> area.</p><p lang="bn">প্রতিটি মান <code>db_escape()</code> করুন; প্রতিটি পেজে নিজস্ব <code>$page_security</code> এরিয়া দিন।</p></div>
+    <div class="card"><h4><span lang="en">See the SQL</span><span lang="bn">SQL দেখুন</span></h4><p lang="en"><code>$show_sql = 1</code> lists every query on the page; <code>$go_debug = 2</code> adds backtraces; check <code>tmp/errors.log</code>.</p><p lang="bn"><code>$show_sql = 1</code> পেজে সব কোয়েরি দেখায়; <code>$go_debug = 2</code> ব্যাকট্রেস যোগ করে; <code>tmp/errors.log</code> দেখুন।</p></div>
+    <div class="card"><h4><span lang="en">Test on demo data</span><span lang="bn">ডেমো ডেটায় পরীক্ষা</span></h4><p lang="en">After every change run the balance check query from the Database chapter. It must return no rows.</p><p lang="bn">প্রতিটি পরিবর্তনের পর ডেটাবেস অধ্যায়ের ব্যালান্স যাচাই কোয়েরি চালান। কোনো সারি আসা চলবে না।</p></div>
+    <div class="card"><h4><span lang="en">Contribute back</span><span lang="bn">অবদান রাখুন</span></h4><p lang="en">Share modules and fixes on the <a href="https://frontaccounting.com/punbb/">forum</a> and in the project's bug tracker, linked from the website.</p><p lang="bn">মডিউল ও সমাধান <a href="https://frontaccounting.com/punbb/">ফোরামে</a> এবং ওয়েবসাইটে লিংক করা প্রজেক্টের বাগ ট্র্যাকারে শেয়ার করুন।</p></div>
+  </div>
+  <p><a class="btn" href="user-guide.html"><span lang="en">Back to the User guide</span><span lang="bn">ইউজার গাইডে ফিরে যান</span></a></p>
+</section>
+
+</article>
+</div>
+
+<footer class="band">
+  <div class="wrap">
+    <p lang="en">An independent community tutorial, not affiliated with the FrontAccounting project. Code samples are provided for learning; test them before production use.</p>
+    <p lang="bn">এটি একটি স্বতন্ত্র কমিউনিটি টিউটোরিয়াল; FrontAccounting প্রজেক্টের সাথে আনুষ্ঠানিকভাবে সংযুক্ত নয়। কোড উদাহরণগুলো শেখার জন্য; প্রোডাকশনে ব্যবহারের আগে পরীক্ষা করে নিন।</p>
+    <p><a href="index.html"><span lang="en">Home</span><span lang="bn">হোম</span></a> · <a href="user-guide.html"><span lang="en">User guide</span><span lang="bn">ইউজার গাইড</span></a></p>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

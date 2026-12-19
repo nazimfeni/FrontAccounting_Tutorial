@@ -1,0 +1,72 @@
+# FrontAccounting Tutorial (English | বাংলা)
+
+A free, bilingual tutorial website for [FrontAccounting](https://frontaccounting.com), the open-source web-based accounting and ERP system.
+
+FrontAccounting-এর জন্য ইংরেজি ও বাংলায় একটি ফ্রি টিউটোরিয়াল ওয়েবসাইট।
+
+| Page | For | Covers |
+|---|---|---|
+| `index.html` | Everyone | Overview, choose a path, how modules post to the General Ledger |
+| `user-guide.html` | Business owners, accountants, staff | Accounting basics with a worked example, installation, setup, chart of accounts, inventory, sales, purchases, banking, manufacturing, fixed assets, dimensions, reports, year-end, FAQ, glossary |
+| `developer-guide.html` | PHP developers, implementers | Architecture, folder structure, request lifecycle, GL schema, UI library, security, a complete extension module, hooks, custom reports, Bangla translation, themes |
+
+## Features
+
+- **Language switch** (English / বাংলা) on every page; the choice is remembered in the browser.
+- Hand-drawn **SVG diagrams** (accounting equation, accounting cycle, sales and purchase cycles with journal entries, manufacturing, architecture, request lifecycle) that also switch language.
+- Sidebar chapter navigation with current-chapter highlight, reading progress bar, copy buttons on code.
+- Plain HTML, CSS and JavaScript: no build step, no dependencies except Google Fonts.
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+python -m http.server 8000
+# then open http://localhost:8000
+```
+
+## Publish on GitHub Pages
+
+```bash
+git init
+git add .
+git commit -m "FrontAccounting bilingual tutorial"
+git branch -M main
+git remote add origin https://github.com/<your-username>/FrontAccounting_Tutorial.git
+git push -u origin main
+```
+
+Then on GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
+The site will be at `https://<your-username>.github.io/FrontAccounting_Tutorial/`.
+
+## Project structure
+
+```
+FrontAccounting_Tutorial/
+├── index.html             Landing page
+├── user-guide.html        User guide (EN + BN)
+├── developer-guide.html   Developer guide (EN + BN)
+├── assets/
+│   ├── style.css          Shared styles
+│   └── app.js             Language switch, copy buttons, chapter highlight
+├── .nojekyll              Tells GitHub Pages to serve files as they are
+└── README.md
+```
+
+## How translation works / অনুবাদ কীভাবে কাজ করে
+
+Every translatable block exists twice, marked with the `lang` attribute:
+
+```html
+<p lang="en">Create the customer first.</p>
+<p lang="bn">প্রথমে গ্রাহক তৈরি করুন।</p>
+```
+
+CSS hides the language that is not selected. To add or edit content, always write both versions side by side. Short inline text uses `<span lang="en">…</span><span lang="bn">…</span>`. Text inside SVG diagrams uses two `<text>` elements at the same position.
+
+To add a third language later, add a button with `data-setlang="xx"`, a hide rule in `assets/style.css`, and the `lang="xx"` blocks.
+
+## Disclaimer
+
+This is an independent community tutorial and is not affiliated with the FrontAccounting project. FrontAccounting is free software released under the GNU GPL. Examples use sample figures. Written for FrontAccounting 2.4; menu names and function signatures can differ slightly between releases.

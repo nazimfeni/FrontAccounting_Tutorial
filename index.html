@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-title-en="FrontAccounting tutorial" data-title-bn="FrontAccounting টিউটোরিয়াল">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrontAccounting tutorial</title>
+<meta name="claude:search" content="A bilingual English and Bangla tutorial website for the FrontAccounting open-source ERP and accounting system. Readers choose a User Guide covering accounting basics and daily work, or a Developer Guide covering extensions, hooks and reports, and switch language with one button. Dark plum design with illustrated diagrams, like a documentation site.">
+<meta name="description" content="Free bilingual (English & Bangla) tutorial for FrontAccounting ERP: accounting basics, daily use, and extension development.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff8fa3'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h10' stroke='%231a0f1f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{var l=localStorage.getItem('fa-tut-lang');if(l==='en'||l==='bn')document.documentElement.dataset.lang=l}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@300;600&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="progress"></div>
+<header class="top">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff8fa3"/><path d="M8 10h16M8 16h16M8 22h10" stroke="#1a0f1f" stroke-width="3" stroke-linecap="round"/></svg>FA Tutorial</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" aria-current="page"><span lang="en">Home</span><span lang="bn">হোম</span></a>
+    <a href="user-guide.html"><span lang="en">User guide</span><span lang="bn">ইউজার গাইড</span></a>
+    <a href="developer-guide.html"><span lang="en">Developer guide</span><span lang="bn">ডেভেলপার গাইড</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / ভাষা">
+    <button type="button" data-setlang="en" aria-pressed="true">English</button>
+    <button type="button" data-setlang="bn" aria-pressed="false">বাংলা</button>
+  </div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap hero">
+    <div>
+      <p class="kicker"><span lang="en">Free, open-source accounting and ERP</span><span lang="bn">ফ্রি ও ওপেন-সোর্স অ্যাকাউন্টিং ও ইআরপি</span></p>
+      <h1><span lang="en">Learn FrontAccounting, from your first invoice to your own modules</span><span lang="bn">FrontAccounting শিখুন: প্রথম ইনভয়েস থেকে নিজের মডিউল পর্যন্ত</span></h1>
+      <p class="lead" lang="en">A step-by-step guide in English and Bangla. Business users learn the accounting behind every screen. Developers learn how the PHP code, database and extension system fit together.</p>
+      <p class="lead" lang="bn">ইংরেজি ও বাংলায় ধাপে ধাপে গাইড। ব্যবসায়ী ও হিসাবরক্ষকেরা প্রতিটি স্ক্রিনের পেছনের হিসাববিজ্ঞান শিখবেন। ডেভেলপাররা শিখবেন PHP কোড, ডেটাবেস আর এক্সটেনশন সিস্টেম কীভাবে একসাথে কাজ করে।</p>
+      <div class="btns">
+        <a class="btn" href="user-guide.html"><span lang="en">Start the User guide</span><span lang="bn">ইউজার গাইড শুরু করুন</span></a>
+        <a class="btn ghost" href="developer-guide.html"><span lang="en">Developer guide</span><span lang="bn">ডেভেলপার গাইড</span></a>
+      </div>
+      <ul class="facts">
+        <li lang="en">Web-based</li><li lang="bn">ওয়েব-ভিত্তিক</li>
+        <li lang="en">PHP + MySQL</li><li lang="bn">PHP + MySQL</li>
+        <li lang="en">Double-entry</li><li lang="bn">দ্বৈত-দাখিলা</li>
+        <li lang="en">Multi-currency</li><li lang="bn">বহু-মুদ্রা</li>
+        <li lang="en">Multi-company</li><li lang="bn">বহু-কোম্পানি</li>
+        <li lang="en">GNU GPL</li><li lang="bn">GNU GPL লাইসেন্স</li>
+      </ul>
+    </div>
+
+    <svg class="art" viewBox="0 0 660 450" role="img" aria-label="A FrontAccounting screen with the Sales tab open, and the journal entry that a sales invoice creates">
+      <defs>
+        <linearGradient id="hwin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffafd"/><stop offset="1" stop-color="#f1e7f5"/></linearGradient>
+        <linearGradient id="hcard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2445"/><stop offset="1" stop-color="#25162d"/></linearGradient>
+      </defs>
+      <!-- cast shadow -->
+      <ellipse cx="330" cy="430" rx="300" ry="14" fill="#0d0710" opacity=".7"/>
+      <!-- window -->
+      <rect x="20" y="16" width="600" height="390" rx="14" fill="url(#hwin)"/>
+      <path d="M34 16h572a14 14 0 0 1 14 14v18H20V30a14 14 0 0 1 14-14z" fill="#e4d6ec"/>
+      <circle cx="40" cy="32" r="5" fill="#ff8fa3"/><circle cx="56" cy="32" r="5" fill="#ffd38a"/><circle cx="72" cy="32" r="5" fill="#8fe0bd"/>
+      <rect x="96" y="24" width="300" height="16" rx="8" fill="#f8f2fa"/>
+      <text x="108" y="36" font-size="10" fill="#6d5a78">localhost/frontaccounting/index.php</text>
+      <!-- app header -->
+      <rect x="20" y="48" width="600" height="34" fill="#2a1b33"/>
+      <text x="36" y="70" font-size="13" font-weight="600" fill="#fff">Demo Company Ltd.</text>
+      <text x="604" y="70" font-size="11" fill="#d9cbe1" text-anchor="end">admin · Logout</text>
+      <!-- tabs -->
+      <rect x="20" y="82" width="600" height="28" fill="#efe4f4"/>
+      <g font-size="10" fill="#3d2b48">
+        <text x="36" y="100" font-weight="700" fill="#b0284f">Sales</text>
+        <text x="82" y="100">Purchases</text>
+        <text x="148" y="100">Items &amp; Inventory</text>
+        <text x="248" y="100">Manufacturing</text>
+        <text x="334" y="100">Fixed Assets</text>
+        <text x="410" y="100">Dimensions</text>
+        <text x="482" y="100">Banking &amp; GL</text>
+        <text x="572" y="100">Setup</text>
+      </g>
+      <rect x="34" y="106" width="30" height="3" rx="1.5" fill="#ff5a7d"/>
+      <!-- menu body -->
+      <g font-size="11">
+        <text x="40" y="138" font-weight="700" fill="#2a1b33">Transactions</text>
+        <g fill="#9b2a52">
+          <text x="40" y="160">Sales Quotation Entry</text>
+          <text x="40" y="180">Sales Order Entry</text>
+          <text x="40" y="200">Direct Delivery</text>
+          <text x="40" y="220">Direct Invoice</text>
+          <text x="40" y="240">Customer Payments</text>
+          <text x="40" y="260">Customer Credit Notes</text>
+        </g>
+        <text x="250" y="138" font-weight="700" fill="#2a1b33">Inquiries and Reports</text>
+        <g fill="#9b2a52">
+          <text x="250" y="160">Sales Order Inquiry</text>
+          <text x="250" y="180">Customer Transaction Inquiry</text>
+          <text x="250" y="200">Customer and Sales Reports</text>
+        </g>
+        <text x="40" y="296" font-weight="700" fill="#2a1b33">Maintenance</text>
+        <g fill="#9b2a52">
+          <text x="40" y="318">Add and Manage Customers</text>
+          <text x="40" y="338">Customer Branches</text>
+          <text x="40" y="358">Sales Types</text>
+        </g>
+      </g>
+      <line x1="40" y1="276" x2="230" y2="276" stroke="#e0d2e8"/>
+      <!-- journal card -->
+      <rect x="352" y="236" width="296" height="176" rx="14" fill="#0d0710" opacity=".45" transform="translate(8 10)"/>
+      <rect x="352" y="236" width="296" height="176" rx="14" fill="url(#hcard)" stroke="#ff8fa3" stroke-opacity=".6"/>
+      <text x="372" y="264" font-size="13" font-weight="700" fill="#ff8fa3" lang="en">Journal: Sales invoice #1024</text>
+      <text x="372" y="264" font-size="13" font-weight="700" fill="#ff8fa3" lang="bn">জাবেদা: বিক্রয় ইনভয়েস #1024</text>
+      <g font-size="11" fill="#b9a6c6">
+        <text x="372" y="288">Account</text><text x="560" y="288" text-anchor="end">Debit</text><text x="630" y="288" text-anchor="end">Credit</text>
+      </g>
+      <line x1="372" y1="296" x2="630" y2="296" stroke="#4d3858"/>
+      <g font-size="12" fill="#f7f0f9">
+        <text x="372" y="318">Accounts Receivable</text><text x="560" y="318" text-anchor="end">11,500</text>
+        <text x="384" y="342">Sales</text><text x="630" y="342" text-anchor="end">10,000</text>
+        <text x="384" y="366">VAT Payable 15%</text><text x="630" y="366" text-anchor="end">1,500</text>
+      </g>
+      <line x1="372" y1="378" x2="630" y2="378" stroke="#8f7aa8"/>
+      <g font-size="12" font-weight="700" fill="#8fe0bd">
+        <text x="560" y="398" text-anchor="end">11,500</text><text x="630" y="398" text-anchor="end">11,500</text>
+      </g>
+      <text x="372" y="398" font-size="11" fill="#8fe0bd" lang="en">Balanced</text>
+      <text x="372" y="398" font-size="11" fill="#8fe0bd" lang="bn">সমান</text>
+      <!-- small chart card -->
+      <rect x="430" y="128" width="170" height="90" rx="12" fill="#fff" stroke="#e0d2e8"/>
+      <text x="444" y="148" font-size="10.5" font-weight="700" fill="#2a1b33" lang="en">Sales by month</text>
+      <text x="444" y="148" font-size="10.5" font-weight="700" fill="#2a1b33" lang="bn">মাসভিত্তিক বিক্রয়</text>
+      <g fill="#ffb3c2"><rect x="446" y="182" width="14" height="24" rx="3"/><rect x="468" y="172" width="14" height="34" rx="3"/><rect x="490" y="186" width="14" height="20" rx="3"/><rect x="512" y="166" width="14" height="40" rx="3"/><rect x="534" y="160" width="14" height="46" rx="3"/></g>
+      <rect x="556" y="154" width="14" height="52" rx="3" fill="#ff5a7d"/>
+    </svg>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2><span lang="en">Pick your path</span><span lang="bn">আপনার পথ বেছে নিন</span></h2>
+    <p class="lead" lang="en">Both guides start from zero. Each one is a single page, so you can read in order or jump straight to a chapter.</p>
+    <p class="lead" lang="bn">দুটি গাইডই একেবারে শুরু থেকে। প্রতিটি গাইড একটি পেজে, তাই ক্রম অনুযায়ী পড়তে পারেন অথবা সরাসরি যেকোনো অধ্যায়ে যেতে পারেন।</p>
+    <div class="paths" style="margin-top:24px">
+      <div class="path">
+        <p class="kicker"><span lang="en">For business owners, accountants and staff</span><span lang="bn">ব্যবসায়ী, হিসাবরক্ষক ও কর্মীদের জন্য</span></p>
+        <h3 style="margin-top:0"><span lang="en">User guide</span><span lang="bn">ইউজার গাইড</span></h3>
+        <ol lang="en">
+          <li>Accounting basics</li><li>Installation</li><li>Interface tour</li><li>Company setup</li><li>Chart of accounts</li><li>Items and inventory</li><li>Sales cycle</li><li>Purchase cycle</li><li>Banking and GL</li><li>Manufacturing</li><li>Fixed assets</li><li>Dimensions</li><li>Reports</li><li>Year-end closing</li><li>Backup and FAQ</li>
+        </ol>
+        <ol lang="bn">
+          <li>হিসাববিজ্ঞানের মূল ধারণা</li><li>ইনস্টলেশন</li><li>ইন্টারফেস পরিচিতি</li><li>কোম্পানি সেটআপ</li><li>হিসাব তালিকা</li><li>পণ্য ও মজুদ</li><li>বিক্রয় চক্র</li><li>ক্রয় চক্র</li><li>ব্যাংকিং ও জিএল</li><li>উৎপাদন</li><li>স্থায়ী সম্পদ</li><li>ডাইমেনশন</li><li>রিপোর্ট</li><li>বছর শেষের ক্লোজিং</li><li>ব্যাকআপ ও প্রশ্নোত্তর</li>
+        </ol>
+        <a class="btn" href="user-guide.html"><span lang="en">Open User guide</span><span lang="bn">ইউজার গাইড খুলুন</span></a>
+      </div>
+      <div class="path dev">
+        <p class="kicker"><span lang="en">For PHP developers and implementers</span><span lang="bn">PHP ডেভেলপার ও ইমপ্লিমেন্টারদের জন্য</span></p>
+        <h3 style="margin-top:0"><span lang="en">Developer guide</span><span lang="bn">ডেভেলপার গাইড</span></h3>
+        <ol lang="en">
+          <li>Architecture</li><li>Dev environment</li><li>Folder structure</li><li>Request lifecycle</li><li>Database and GL schema</li><li>UI and forms library</li><li>Security and access</li><li>Your first extension</li><li>Hooks reference</li><li>Custom reports</li><li>Translation (Bangla)</li><li>Themes</li><li>Debugging and best practice</li>
+        </ol>
+        <ol lang="bn">
+          <li>আর্কিটেকচার</li><li>ডেভেলপমেন্ট পরিবেশ</li><li>ফোল্ডার কাঠামো</li><li>রিকোয়েস্ট লাইফসাইকেল</li><li>ডেটাবেস ও জিএল স্কিমা</li><li>UI ও ফর্ম লাইব্রেরি</li><li>নিরাপত্তা ও অ্যাক্সেস</li><li>প্রথম এক্সটেনশন</li><li>হুকস রেফারেন্স</li><li>কাস্টম রিপোর্ট</li><li>অনুবাদ (বাংলা)</li><li>থিম</li><li>ডিবাগিং ও ভালো অভ্যাস</li>
+        </ol>
+        <a class="btn" href="developer-guide.html"><span lang="en">Open Developer guide</span><span lang="bn">ডেভেলপার গাইড খুলুন</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2><span lang="en">Every module posts to one General Ledger</span><span lang="bn">প্রতিটি মডিউল একটি জেনারেল লেজারে পোস্ট করে</span></h2>
+    <p class="lead" lang="en">This one idea explains FrontAccounting. Sales, purchases, stock, production, assets and banking each create double-entry lines in the General Ledger. Your financial statements are read from there.</p>
+    <p class="lead" lang="bn">FrontAccounting বোঝার মূল চাবি এই একটি ধারণা। বিক্রয়, ক্রয়, মজুদ, উৎপাদন, স্থায়ী সম্পদ ও ব্যাংকিং প্রতিটিই জেনারেল লেজারে দ্বৈত-দাখিলা এন্ট্রি তৈরি করে। আর্থিক বিবরণীগুলো সেখান থেকেই তৈরি হয়।</p>
+    <figure class="fig">
+      <div class="scroll">
+      <svg viewBox="0 0 780 400" role="img" aria-label="Seven modules send postings to the General Ledger, which produces the trial balance, profit and loss statement and balance sheet">
+        <defs><marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g font-size="13">
+          <g fill="var(--panel)" stroke="var(--line)">
+            <rect x="10" y="12" width="210" height="44" rx="10"/><rect x="10" y="66" width="210" height="44" rx="10"/><rect x="10" y="120" width="210" height="44" rx="10"/>
+            <rect x="10" y="174" width="210" height="44" rx="10"/><rect x="10" y="228" width="210" height="44" rx="10"/><rect x="10" y="282" width="210" height="44" rx="10"/>
+            <rect x="10" y="336" width="210" height="44" rx="10" stroke-dasharray="5 4"/>
+          </g>
+          <g fill="#fff" font-weight="600">
+            <text x="24" y="31" lang="en">Sales</text><text x="24" y="31" lang="bn">বিক্রয়</text>
+            <text x="24" y="85" lang="en">Purchases</text><text x="24" y="85" lang="bn">ক্রয়</text>
+            <text x="24" y="139" lang="en">Items &amp; Inventory</text><text x="24" y="139" lang="bn">পণ্য ও মজুদ</text>
+            <text x="24" y="193" lang="en">Manufacturing</text><text x="24" y="193" lang="bn">উৎপাদন</text>
+            <text x="24" y="247" lang="en">Fixed Assets</text><text x="24" y="247" lang="bn">স্থায়ী সম্পদ</text>
+            <text x="24" y="301" lang="en">Banking</text><text x="24" y="301" lang="bn">ব্যাংকিং</text>
+            <text x="24" y="355" lang="en">Dimensions</text><text x="24" y="355" lang="bn">ডাইমেনশন</text>
+          </g>
+          <g fill="var(--soft)" font-size="11">
+            <text x="24" y="48" lang="en">invoices, receipts, credit notes</text><text x="24" y="48" lang="bn">ইনভয়েস, প্রাপ্তি, ক্রেডিট নোট</text>
+            <text x="24" y="102" lang="en">GRNs, supplier invoices, payments</text><text x="24" y="102" lang="bn">GRN, সরবরাহকারীর বিল, পরিশোধ</text>
+            <text x="24" y="156" lang="en">adjustments, cost updates</text><text x="24" y="156" lang="bn">মজুদ সমন্বয়, খরচ হালনাগাদ</text>
+            <text x="24" y="210" lang="en">materials issued, goods produced</text><text x="24" y="210" lang="bn">কাঁচামাল ব্যবহার, উৎপাদিত পণ্য</text>
+            <text x="24" y="264" lang="en">purchase, depreciation, disposal</text><text x="24" y="264" lang="bn">ক্রয়, অবচয়, বিক্রয়/বাতিল</text>
+            <text x="24" y="318" lang="en">payments, deposits, journals</text><text x="24" y="318" lang="bn">পরিশোধ, জমা, জাবেদা</text>
+            <text x="24" y="372" lang="en">tags lines by project or branch</text><text x="24" y="372" lang="bn">প্রজেক্ট/শাখা অনুযায়ী ট্যাগ</text>
+          </g>
+        </g>
+        <g stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#ma)">
+          <path d="M220 34 C290 34 290 186 338 192"/><path d="M220 88 C285 88 290 190 338 194"/><path d="M220 142 C280 142 300 196 338 197"/>
+          <path d="M220 196 L338 200"/><path d="M220 250 C280 250 300 204 338 203"/><path d="M220 304 C285 304 290 210 338 206"/>
+          <path d="M220 358 C290 358 290 214 338 209" stroke-dasharray="5 4"/>
+        </g>
+        <text x="262" y="186" font-size="11" fill="var(--soft)" lang="en">posts</text><text x="258" y="186" font-size="11" fill="var(--soft)" lang="bn">পোস্ট</text>
+        <rect x="340" y="150" width="170" height="100" rx="16" fill="#ff8fa3"/>
+        <text x="425" y="194" text-anchor="middle" font-size="16" font-weight="700" fill="#1a0f1f" lang="en">General Ledger</text>
+        <text x="425" y="194" text-anchor="middle" font-size="16" font-weight="700" fill="#1a0f1f" lang="bn">জেনারেল লেজার</text>
+        <text x="425" y="218" text-anchor="middle" font-size="11.5" fill="#1a0f1f" lang="en">debits = credits</text>
+        <text x="425" y="218" text-anchor="middle" font-size="11.5" fill="#1a0f1f" lang="bn">ডেবিট = ক্রেডিট</text>
+        <g stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#ma)">
+          <path d="M510 190 C560 190 560 112 598 112"/><path d="M510 200 L598 200"/><path d="M510 210 C560 210 560 288 598 288"/>
+        </g>
+        <g fill="var(--bg)" stroke="#ff8fa3"><rect x="600" y="88" width="170" height="48" rx="10"/><rect x="600" y="176" width="170" height="48" rx="10"/><rect x="600" y="264" width="170" height="48" rx="10"/></g>
+        <g font-size="13" font-weight="600" fill="#fff">
+          <text x="614" y="117" lang="en">Trial Balance</text><text x="614" y="117" lang="bn">রেওয়ামিল</text>
+          <text x="614" y="205" lang="en">Profit &amp; Loss</text><text x="614" y="205" lang="bn">লাভ-ক্ষতি বিবরণী</text>
+          <text x="614" y="293" lang="en">Balance Sheet</text><text x="614" y="293" lang="bn">উদ্বৃত্তপত্র (ব্যালান্স শিট)</text>
+        </g>
+      </svg>
+      </div>
+      <figcaption lang="en">Six modules post double-entry lines to the General Ledger. Dimensions (dashed) post nothing themselves; they tag lines so you can report by project, department or branch.</figcaption>
+      <figcaption lang="bn">ছয়টি মডিউল জেনারেল লেজারে দ্বৈত-দাখিলা এন্ট্রি পোস্ট করে। ডাইমেনশন (ড্যাশ লাইন) নিজে কিছু পোস্ট করে না; এটি এন্ট্রিগুলোকে প্রজেক্ট, বিভাগ বা শাখা অনুযায়ী ট্যাগ করে, যাতে আলাদা রিপোর্ট পাওয়া যায়।</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2><span lang="en">Official resources</span><span lang="bn">অফিশিয়াল রিসোর্স</span></h2>
+    <div class="grid">
+      <div class="card"><h4><a href="https://frontaccounting.com">frontaccounting.com</a></h4><p lang="en">Project home page, news and downloads.</p><p lang="bn">প্রজেক্টের মূল সাইট, খবর ও ডাউনলোড।</p></div>
+      <div class="card"><h4><a href="https://frontaccounting.com/fawiki/">FA Wiki</a></h4><p lang="en">Official manual and developer notes.</p><p lang="bn">অফিশিয়াল ম্যানুয়াল ও ডেভেলপার নোট।</p></div>
+      <div class="card"><h4><a href="https://frontaccounting.com/punbb/">Forum</a></h4><p lang="en">Community questions, modules and bug reports.</p><p lang="bn">কমিউনিটির প্রশ্নোত্তর, মডিউল ও বাগ রিপোর্ট।</p></div>
+      <div class="card"><h4><a href="https://github.com/FrontAccountingERP/FA">GitHub source</a></h4><p lang="en">Source code mirror for developers.</p><p lang="bn">ডেভেলপারদের জন্য সোর্স কোড।</p></div>
+      <div class="card"><h4><a href="https://sourceforge.net/projects/frontaccounting/">SourceForge</a></h4><p lang="en">Release packages (.zip / .tar.gz).</p><p lang="bn">রিলিজ প্যাকেজ (.zip / .tar.gz)।</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p lang="en">An independent community tutorial, not affiliated with the FrontAccounting project. FrontAccounting is free software released under the GNU GPL.</p>
+    <p lang="bn">এটি একটি স্বতন্ত্র কমিউনিটি টিউটোরিয়াল; FrontAccounting প্রজেক্টের সাথে আনুষ্ঠানিকভাবে সংযুক্ত নয়। FrontAccounting GNU GPL লাইসেন্সের অধীনে মুক্ত সফটওয়্যার।</p>
+    <p><a href="user-guide.html"><span lang="en">User guide</span><span lang="bn">ইউজার গাইড</span></a> · <a href="developer-guide.html"><span lang="en">Developer guide</span><span lang="bn">ডেভেলপার গাইড</span></a></p>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* FrontAccounting Tutorial — language switch, copy buttons, table of contents highlight */
+{
+  const KEY = 'fa-tut-lang';
+  const root = document.documentElement;
+  const T = {
+    en: { copy: 'Copy', copied: 'Copied', fail: 'Select & copy' },
+    bn: { copy: 'কপি', copied: 'কপি হয়েছে', fail: 'সিলেক্ট করে কপি করুন' }
+  };
+
+  const lang = () => (root.dataset.lang === 'bn' ? 'bn' : 'en');
+
+  function setLang(l) {
+    root.dataset.lang = l;
+    root.lang = l;
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+    document.querySelectorAll('[data-setlang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setlang === l)));
+    document.querySelectorAll('.copy').forEach(b => { b.textContent = T[l].copy; });
+    const t = root.dataset[l === 'bn' ? 'titleBn' : 'titleEn'];
+    if (t) document.title = t;
+  }
+
+  document.querySelectorAll('[data-setlang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setlang)));
+
+  // Copy buttons on every code block
+  document.querySelectorAll('pre').forEach(pre => {
+    let box = pre.parentElement;
+    if (!box.classList.contains('code')) {
+      box = document.createElement('div');
+      box.className = 'code';
+      pre.replaceWith(box);
+      box.appendChild(pre);
+    }
+    if (pre.dataset.fn) {
+      const fn = document.createElement('span');
+      fn.className = 'fn';
+      fn.textContent = pre.dataset.fn;
+      box.classList.add('has-fn');
+      box.appendChild(fn);
+    }
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'copy';
+    b.textContent = T[lang()].copy;
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.innerText);
+        b.textContent = T[lang()].copied;
+      } catch (e) {
+        const r = document.createRange();
+        r.selectNodeContents(pre);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        b.textContent = T[lang()].fail;
+      }
+      setTimeout(() => { b.textContent = T[lang()].copy; }, 1600);
+    });
+    box.appendChild(b);
+  });
+
+  // Highlight the current chapter in the table of contents
+  const links = [...document.querySelectorAll('.toc a[href^="#"]')];
+  if (links.length && 'IntersectionObserver' in window) {
+    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        links.forEach(a => a.classList.remove('on'));
+        const a = byId.get(e.target.id);
+        if (a) {
+          a.classList.add('on');
+          if (getComputedStyle(a.parentElement).display === 'flex') a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    document.querySelectorAll('section.ch[id]').forEach(s => spy.observe(s));
+  }
+
+  // Reading progress bar
+  const bar = document.querySelector('.progress');
+  if (bar) {
+    const upd = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+    };
+    addEventListener('scroll', upd, { passive: true });
+    upd();
+  }
+
+  setLang(lang());
+}
