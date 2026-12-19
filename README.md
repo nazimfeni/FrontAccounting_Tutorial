@@ -4,6 +4,8 @@ A free, bilingual tutorial website for [FrontAccounting](https://frontaccounting
 
 FrontAccounting-এর জন্য ইংরেজি ও বাংলায় একটি ফ্রি টিউটোরিয়াল ওয়েবসাইট।
 
+**Live site / লাইভ সাইট:** https://nazimfeni.github.io/FrontAccounting_Tutorial/
+
 | Page | For | Covers |
 |---|---|---|
 | `index.html` | Everyone | Overview, choose a path, how modules post to the General Ledger |
@@ -38,7 +40,7 @@ git push -u origin main
 ```
 
 Then on GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
-The site will be at `https://<your-username>.github.io/FrontAccounting_Tutorial/`.
+The site will be at `https://<your-username>.github.io/FrontAccounting_Tutorial/`. This repository is already published at https://nazimfeni.github.io/FrontAccounting_Tutorial/ and republishes automatically on every push to `main`.
 
 ## Project structure
 
