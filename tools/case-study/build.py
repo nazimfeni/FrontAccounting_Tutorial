@@ -3,6 +3,7 @@ import sys, datetime
 from html import escape as E
 from collections import defaultdict, OrderedDict
 from story import *
+from shots import STEP_SHOTS, REPORT_SHOTS, figures
 
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -117,8 +118,12 @@ def step_html(s):
     for j in s['journals']:
         en, bn = j['doc']
         h.append(f'<details class="fold tbl" open><summary>{bi("GL entry: " + E(en), "জিএল এন্ট্রি: " + E(bn))}</summary><div class="scroll">{journal_table(j)}</div></details>')
+    if s['n'] in STEP_SHOTS:
+        h.append(figures(STEP_SHOTS[s['n']]))
     if s['note']:
         h.append(f'<div class="note"><b>{bi("Why", "কেন")}</b>{bt(s["note"], "p")}</div>')
+    if s.get('warn'):
+        h.append(f'<div class="warn"><b>{bi("FrontAccounting 2.4.20 bug", "FrontAccounting 2.4.20-এর বাগ")}</b>{bt(s["warn"], "p")}</div>')
     h.append('</div>')
     return '\n'.join(h)
 

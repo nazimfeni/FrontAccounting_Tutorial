@@ -2,6 +2,8 @@
 from build import *
 
 def sec(id_, title, body):
+    if id_ in REPORT_SHOTS:
+        body += '\n' + figures(REPORT_SHOTS[id_])
     return f'<section class="ch" id="{id_}">\n<h2>{bt(title)}</h2>\n{body}\n</section>\n'
 def p(en, bn, cls=''):
     c = f' class="{cls}"' if cls else ''
@@ -80,6 +82,9 @@ business = (
  note('How to use this case study', 'এই কেস স্টাডি কীভাবে ব্যবহার করবেন',
       'Create a new company in FA with the default chart of accounts (en_US-new), do the setup below, then enter each step on its date. After each step, open <span class="m">Banking and General Ledger → Journal Inquiry</span> and compare FA\'s entry with the one shown here. Small differences in reference numbers are normal; the amounts and accounts should match.',
       'FA-তে ডিফল্ট হিসাব তালিকা (en_US-new) দিয়ে একটি নতুন কোম্পানি তৈরি করুন, নিচের সেটআপ করুন, তারপর প্রতিটি ধাপ তার তারিখে এন্ট্রি দিন। প্রতিটি ধাপের পর <span class="m">Banking and General Ledger → Journal Inquiry</span> খুলে FA-এর এন্ট্রি এখানে দেখানো এন্ট্রির সাথে মিলিয়ে নিন। রেফারেন্স নম্বরে সামান্য পার্থক্য স্বাভাবিক; অঙ্ক ও হিসাব মিলতে হবে।') +
+ note('Tested in real FrontAccounting', 'আসল FrontAccounting-এ পরীক্ষিত',
+      'Every step was entered in FrontAccounting 2.4.20, and the GL that FA wrote was compared with the entries on this page, step by step and account by account: they agree to the taka. The screenshots come from that company. One step (15) needed a workaround for a bug in 2.4.20; it is explained there.',
+      'প্রতিটি ধাপ FrontAccounting 2.4.20-এ এন্ট্রি করা হয়েছে, আর FA যে জিএল লিখেছে তা এই পেজের এন্ট্রির সাথে ধাপে ধাপে ও হিসাব ধরে মেলানো হয়েছে: টাকায় টাকায় মিলে গেছে। স্ক্রিনশটগুলো সেই কোম্পানি থেকে নেওয়া। একটি ধাপে (15) 2.4.20-এর একটি বাগের কারণে বিকল্প পথ লেগেছে; সেখানে তা ব্যাখ্যা করা আছে।') +
  f'<h3>{bi("Every transaction type in the story", "গল্পে থাকা সব ধরনের লেনদেন")}</h3>\n' +
  p('Click a step number to jump to it.', 'যেকোনো ধাপে যেতে তার নম্বরে ক্লিক করুন।', 'small') +
  xbtn('business') + fold('Transaction types and their steps', 'লেনদেনের ধরন ও তাদের ধাপ', kind_tbl)

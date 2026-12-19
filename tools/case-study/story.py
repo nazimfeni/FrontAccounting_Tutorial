@@ -136,15 +136,18 @@ st = step('2026-02-06', 'q1', ('Supplier invoice with VAT', 'ভ্যাটস�
 J(st, 'Supplier Invoice', 'সরবরাহকারীর ইনভয়েস', [('1550', 150000), ('2150', 22500, None, 'Input VAT 15%', 'ইনপুট ভ্যাট 15%'), ('2100', -172500, S('Dhaka Chair House'))])
 VATL(st, 'in', 150000, 22500, 'Supplier Invoice', 'Dhaka Chair House')
 
-st = step('2026-02-10', 'q1', ('Supplier credit note', 'সরবরাহকারীর ক্রেডিট নোট'),
+st = step('2026-02-10', 'q1', ('Supplier credit note + inventory adjustment', 'সরবরাহকারীর ক্রেডিট নোট + মজুদ সমন্বয়'),
   ('Return two broken chairs', 'দুটি ভাঙা চেয়ার ফেরত'),
   ('Two chairs have cracked bases. They go back to Dhaka Chair House, which issues a credit note for ৳6,000 + VAT ৳900.',
    'দুটি চেয়ারের ভিত্তি ফাটা। সেগুলো ঢাকা চেয়ার হাউসে ফেরত গেল; তারা ৳6,000 + ভ্যাট ৳900-এর ক্রেডিট নোট দিল।'),
-  'Purchases → Supplier Credit Notes',
-  ('The credit note reverses the invoice for two chairs and takes them out of stock.',
-   'ক্রেডিট নোট দুটি চেয়ারের জন্য ইনভয়েস উল্টে দেয় এবং মজুদ থেকে বাদ দেয়।'))
+  'Purchases → Supplier Credit Notes (two GL lines), then Items and Inventory → Inventory Adjustments (Quantity: −2)',
+  ('The credit note takes the ৳6,900 off what Nodi owes, with two GL lines: ৳6,000 to the adjustment account 5040 and the ৳900 VAT to 2150. The inventory adjustment then takes the two chairs out of stock at their average cost, debiting 5040 again. The two 5040 lines cancel out, so the net effect is exactly: supplier down ৳6,900, chairs down ৳6,000, input VAT down ৳900.',
+   'ক্রেডিট নোট দুটি জিএল লাইনে নদীর দেনা থেকে ৳6,900 কমায়: ৳6,000 সমন্বয় হিসাব 5040-এ আর ৳900 ভ্যাট 2150-এ। তারপর মজুদ সমন্বয় দুটি চেয়ারকে গড় খরচে মজুদ থেকে বাদ দেয় এবং আবার 5040 ডেবিট করে। 5040-এর দুই লাইন কাটাকাটি হয়ে যায়, ফলে নিট ফল ঠিক এই: সরবরাহকারীর দেনা ৳6,900 কম, চেয়ার ৳6,000 কম, ইনপুট ভ্যাট ৳900 কম।'))
+st['warn'] = ('Why not credit the received chairs directly? In FrontAccounting 2.4.20, a supplier credit note entered against received items (the quantity column on the credit note screen) posts the inventory line on the wrong side and lowers the item\'s average cost; the difference ends up in 4450. We found this by entering this step in FA. Until it is fixed, use GL lines plus an inventory adjustment as shown here, and check the GL entry of any supplier credit note before you rely on it.',
+              'গ্রহণ করা চেয়ার সরাসরি ক্রেডিট করা হলো না কেন? FrontAccounting 2.4.20-এ গ্রহণ করা আইটেমের বিপরীতে (ক্রেডিট নোট স্ক্রিনের পরিমাণ কলামে) সরবরাহকারীর ক্রেডিট নোট দিলে মজুদের লাইন উল্টো দিকে পোস্ট হয় এবং আইটেমের গড় খরচ কমে যায়; পার্থক্যটি 4450-এ চলে যায়। এই ধাপটি FA-তে এন্ট্রি দিতে গিয়ে আমরা এটি পেয়েছি। ঠিক না হওয়া পর্যন্ত এখানে দেখানো মতো জিএল লাইন ও মজুদ সমন্বয় ব্যবহার করুন, আর যেকোনো সরবরাহকারী ক্রেডিট নোটের জিএল এন্ট্রি যাচাই করে নিন।')
+J(st, 'Supplier Credit Note', 'সরবরাহকারীর ক্রেডিট নোট', [('2100', 6900, S('Dhaka Chair House')), ('5040', -6000, None, '2 × Office chair returned', '2 × অফিস চেয়ার ফেরত'), ('2150', -900, None, 'Input VAT reversed', 'ইনপুট ভ্যাট বাদ')])
 MOVE(st, 'CHAIR', 'DEF', -2, 3000)
-J(st, 'Supplier Credit Note', 'সরবরাহকারীর ক্রেডিট নোট', [('2100', 6900, S('Dhaka Chair House')), ('1510', -6000, None, '2 × Office chair returned', '2 × অফিস চেয়ার ফেরত'), ('2150', -900, None, 'Input VAT reversed', 'ইনপুট ভ্যাট বাদ')])
+J(st, 'Inventory Adjustment', 'মজুদ সমন্বয়', [('5040', 6000, None, '2 × Office chair returned to supplier', '2 × অফিস চেয়ার সরবরাহকারীকে ফেরত'), ('1510', -6000)])
 VATL(st, 'in', -6000, -900, 'Supplier Credit Note', 'Dhaka Chair House')
 
 st = step('2026-02-15', 'q1', ('Supplier payment with discount', 'বাট্টাসহ সরবরাহকারীকে পেমেন্ট'),

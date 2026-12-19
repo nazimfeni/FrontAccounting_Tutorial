@@ -20,6 +20,7 @@ This overwrites `case-study.html` at the repository root. To write somewhere els
 | `story.py` | The 45 steps, in date order. Each step has its date, chapter, transaction type, title, story, FA menu path and note in both languages, followed by its postings |
 | `build.py` | Totals the postings, runs the checks, and builds the journal tables and every report |
 | `page.py` | The page text, the setup tables and the layout. It writes the HTML file |
+| `shots.py` | The FrontAccounting screenshots for each step (`STEP_SHOTS`) and report chapter (`REPORT_SHOTS`), with English and Bangla captions. The images are `assets/screens/case-*.png` |
 | `head.html`, `foot.html` | The page's header (with the site menu) and footer, copied from the other pages |
 
 ## Changing the story
@@ -27,6 +28,12 @@ This overwrites `case-study.html` at the repository root. To write somewhere els
 - **Prices and quantities:** `DESK_PRICE`, `CHAIR_PRICE` and `VAT` are at the top of `model.py`; the work order size is `WOQ` in `story.py`. Invoice totals, VAT, payments, the VAT payment in July and all reports follow automatically.
 - **A new step:** call `step(...)` in `story.py` at the right date, then `J(...)` for each GL document it posts. A debit is a positive amount and a credit is negative. A line on 1200 or 2100 must name the customer (`C('name')`) or supplier (`S('name')`). Add `MOVE(...)` for stock and `VATL(...)` for VAT.
 - **Step numbers:** the chapter ranges in the table of contents (`TOC` in `page.py`) are checked when you build. If you add or remove a step, update the ranges there. Also update the step numbers quoted in the text: the rent note mentions steps 30 and 44, and the insurance note mentions step 44.
+
+## Screenshots
+
+The screenshots come from a real FrontAccounting 2.4.20 company in which all 45 steps were entered with the data in `story.py`. Its GL was compared with the page's journals, step by step and account by account, and they agree. If you change the amounts in the story, the old screenshots no longer match: enter the changed steps in FA again and replace their images, or remove their entries from `shots.py`.
+
+Step 15 avoids a bug in FA 2.4.20. A supplier credit note made against received (GRN) items posts the inventory line on the wrong side, lowers the item's average cost and books the difference to 4450. The cause is fix 5745 in `purchasing/includes/db/invoice_db.inc`, which moved the `$taxfree_line` calculation above the line that makes the quantity negative. The story therefore returns the chairs with a credit note that has GL lines (5040 and 2150), followed by an inventory adjustment of −2.
 
 ## Checks that run on every build
 
