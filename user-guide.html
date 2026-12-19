@@ -129,9 +129,42 @@
         <li><b>Credit Note <span lang="en">(if needed)</span><span lang="bn">(যদি প্রয়োজন হয়)</span></b><span lang="en">Record a return, a price reduction or a correction to an invoice.</span><span lang="bn">ফেরত, মূল্য হ্রাস বা বিল সংশোধন করা।</span></li>
       </ol>
     </details>
-    <div class="card"><h4><span lang="en">Purchases and payables</span><span lang="bn">ক্রয় ও প্রদেয়</span></h4><p lang="en">Purchase orders, goods receipts, supplier invoices, payments.</p><p lang="bn">ক্রয় আদেশ, মাল গ্রহণ, সরবরাহকারীর বিল, পরিশোধ।</p></div>
-    <div class="card"><h4><span lang="en">Inventory and production</span><span lang="bn">মজুদ ও উৎপাদন</span></h4><p lang="en">Several locations, average costing, bills of material, work orders.</p><p lang="bn">একাধিক গুদাম, গড় খরচ পদ্ধতি, বিল অব ম্যাটেরিয়াল, ওয়ার্ক অর্ডার।</p></div>
-    <div class="card"><h4><span lang="en">Ledger and banking</span><span lang="bn">লেজার ও ব্যাংকিং</span></h4><p lang="en">Journals, bank reconciliation, budgets, multi-currency, fixed assets.</p><p lang="bn">জাবেদা, ব্যাংক সমন্বয়, বাজেট, বহু-মুদ্রা, স্থায়ী সম্পদ।</p></div>
+    <details class="card xcard">
+      <summary><h4><span lang="en">Purchases and payables</span><span lang="bn">ক্রয় ও প্রদেয়</span></h4><p lang="en">Purchase orders, goods receipts, supplier invoices, payments.</p><p lang="bn">ক্রয় আদেশ, মাল গ্রহণ, সরবরাহকারীর বিল, পরিশোধ।</p><span class="more"><span lang="en">Show the steps</span><span lang="bn">ধাপগুলো দেখুন</span></span></summary>
+      <h5><span lang="en">From order to payment</span><span lang="bn">অর্ডার থেকে পরিশোধ</span></h5>
+      <ol class="flow">
+        <li><b>Purchase Order</b><span lang="en">Order goods or services from a supplier.</span><span lang="bn">সরবরাহকারীর কাছে পণ্য বা সেবার অর্ডার দেওয়া।</span></li>
+        <li><b>Goods Received Note</b><span lang="en">Record the goods that arrived and add them to stock. In FA: <span class="m">Purchases → Outstanding Purchase Orders Maintenance</span>, then <em>Receive</em>.</span><span lang="bn">যে মাল এসেছে তা লিপিবদ্ধ করে মজুদে যোগ করা। FA-তে: <span class="m">Purchases → Outstanding Purchase Orders Maintenance</span>, তারপর <em>Receive</em>।</span></li>
+        <li><b>Supplier Invoice</b><span lang="en">Record the supplier's bill for the goods received.</span><span lang="bn">প্রাপ্ত মালের জন্য সরবরাহকারীর বিল লিপিবদ্ধ করা।</span></li>
+        <li><b>Supplier Payment</b><span lang="en">Pay the supplier. In FA: <span class="m">Purchases → Payments to Suppliers</span>.</span><span lang="bn">সরবরাহকারীকে টাকা পরিশোধ করা। FA-তে: <span class="m">Purchases → Payments to Suppliers</span>।</span></li>
+        <li><b>Supplier Credit Note <span lang="en">(if needed)</span><span lang="bn">(যদি প্রয়োজন হয়)</span></b><span lang="en">Record a return, a discount or a correction to a bill.</span><span lang="bn">ফেরত, ছাড় বা বিল সংশোধন লিপিবদ্ধ করা।</span></li>
+      </ol>
+    </details>
+    <details class="card xcard">
+      <summary><h4><span lang="en">Inventory and production</span><span lang="bn">মজুদ ও উৎপাদন</span></h4><p lang="en">Several locations, average costing, bills of material, work orders.</p><p lang="bn">একাধিক গুদাম, গড় খরচ পদ্ধতি, বিল অব ম্যাটেরিয়াল, ওয়ার্ক অর্ডার।</p><span class="more"><span lang="en">Show the steps</span><span lang="bn">ধাপগুলো দেখুন</span></span></summary>
+      <h5><span lang="en">From raw material to finished goods</span><span lang="bn">কাঁচামাল থেকে তৈরি পণ্য</span></h5>
+      <ol class="flow">
+        <li><b>Items and Locations</b><span lang="en">Set up items, units of measure and warehouses.</span><span lang="bn">পণ্য, পরিমাপের একক ও গুদাম সেটআপ করা।</span></li>
+        <li><b>Bill of Materials</b><span lang="en">List the components needed to make one finished item.</span><span lang="bn">একটি তৈরি পণ্য বানাতে কোন কোন উপকরণ লাগে তার তালিকা করা।</span></li>
+        <li><b>Work Order</b><span lang="en">Plan how many to make, and at which location.</span><span lang="bn">কতটি এবং কোন গুদামে তৈরি হবে তার পরিকল্পনা করা।</span></li>
+        <li><b>Issue and Produce</b><span lang="en">Use up the components and add the finished items to stock. FA moves their cost from raw materials to finished goods.</span><span lang="bn">উপকরণ খরচ করে তৈরি পণ্য মজুদে যোগ করা। FA খরচটি কাঁচামাল থেকে তৈরি পণ্যে সরিয়ে নেয়।</span></li>
+        <li><b>Transfers and Adjustments</b><span lang="en">Move stock between locations, and correct quantities after a stock count. In FA: <span class="m">Items and Inventory → Inventory Location Transfers</span> and <span class="m">Inventory Adjustments</span>.</span><span lang="bn">এক গুদাম থেকে অন্য গুদামে মাল সরানো, আর মজুদ গণনার পর পরিমাণ ঠিক করা। FA-তে: <span class="m">Items and Inventory → Inventory Location Transfers</span> ও <span class="m">Inventory Adjustments</span>।</span></li>
+        <li><b>Inventory Reports</b><span lang="en">Check quantities on hand and stock value at average cost.</span><span lang="bn">হাতে থাকা পরিমাণ ও গড় খরচে মজুদের মূল্য দেখা।</span></li>
+      </ol>
+    </details>
+    <details class="card xcard">
+      <summary><h4><span lang="en">Ledger and banking</span><span lang="bn">লেজার ও ব্যাংকিং</span></h4><p lang="en">Journals, bank reconciliation, budgets, multi-currency, fixed assets.</p><p lang="bn">জাবেদা, ব্যাংক সমন্বয়, বাজেট, বহু-মুদ্রা, স্থায়ী সম্পদ।</p><span class="more"><span lang="en">Show the steps</span><span lang="bn">ধাপগুলো দেখুন</span></span></summary>
+      <h5><span lang="en">From transaction to financial statements</span><span lang="bn">লেনদেন থেকে আর্থিক বিবরণী</span></h5>
+      <ol class="flow">
+        <li><b>Payments and Deposits</b><span lang="en">Record money paid or received that does not involve a customer or supplier, such as rent or a bank charge.</span><span lang="bn">গ্রাহক বা সরবরাহকারী ছাড়া অন্য টাকা প্রদান বা জমা লিপিবদ্ধ করা, যেমন ভাড়া বা ব্যাংক চার্জ।</span></li>
+        <li><b>Bank Account Transfers</b><span lang="en">Move money between your own bank and cash accounts.</span><span lang="bn">নিজের ব্যাংক ও নগদ হিসাবের মধ্যে টাকা স্থানান্তর করা।</span></li>
+        <li><b>Journal Entry</b><span lang="en">Post adjustments that involve no bank, such as accruals or corrections.</span><span lang="bn">ব্যাংক জড়িত নয় এমন সমন্বয় এন্ট্রি দেওয়া, যেমন বকেয়া খরচ বা সংশোধনী।</span></li>
+        <li><b>Reconcile Bank Account</b><span lang="en">Tick each line against the bank statement until the difference is zero.</span><span lang="bn">ব্যাংক স্টেটমেন্টের সঙ্গে প্রতিটি লাইন মিলিয়ে টিক দেওয়া, যতক্ষণ না পার্থক্য শূন্য হয়।</span></li>
+        <li><b>Process Depreciation</b><span lang="en">Charge depreciation on fixed assets for the period. In FA: <span class="m">Fixed Assets → Process Depreciation</span>.</span><span lang="bn">নির্দিষ্ট মেয়াদের জন্য স্থায়ী সম্পদের অবচয় হিসাব করা। FA-তে: <span class="m">Fixed Assets → Process Depreciation</span>।</span></li>
+        <li><b>Trial Balance and Statements</b><span lang="en">Check that debits equal credits, then read the Balance Sheet and the Profit and Loss statement.</span><span lang="bn">রেওয়ামিলে ডেবিট ও ক্রেডিট সমান কিনা যাচাই করা, তারপর উদ্বৃত্তপত্র ও লাভ-ক্ষতি বিবরণী দেখা।</span></li>
+        <li><b>Close the Year <span lang="en">(at year end)</span><span lang="bn">(বছর শেষে)</span></b><span lang="en">Close the fiscal year so its profit moves to retained earnings. In FA: <span class="m">Setup → Fiscal Years</span>.</span><span lang="bn">হিসাব বছর বন্ধ করা, যাতে বছরের লাভ সংরক্ষিত আয়ে চলে যায়। FA-তে: <span class="m">Setup → Fiscal Years</span>।</span></li>
+      </ol>
+    </details>
   </div>
 </section>
 
