@@ -117,7 +117,18 @@
   </div>
   <p class="small" lang="en">Screenshots in this guide come from FrontAccounting 2.4.20 running the official demo company, “Training Co.”. Click any screenshot to open it full size.</p><p class="small" lang="bn">এই গাইডের স্ক্রিনশটগুলো FrontAccounting 2.4.20-এর অফিশিয়াল ডেমো কোম্পানি “Training Co.” থেকে নেওয়া। যেকোনো স্ক্রিনশটে ক্লিক করলে পূর্ণ আকারে খুলবে।</p>
   <div class="grid">
-    <div class="card"><h4><span lang="en">Sales and receivables</span><span lang="bn">বিক্রয় ও প্রাপ্য</span></h4><p lang="en">Quotations, orders, deliveries, invoices, receipts, credit notes.</p><p lang="bn">কোটেশন, অর্ডার, ডেলিভারি, ইনভয়েস, প্রাপ্তি, ক্রেডিট নোট।</p></div>
+    <details class="card xcard">
+      <summary><h4><span lang="en">Sales and receivables</span><span lang="bn">বিক্রয় ও প্রাপ্য</span></h4><p lang="en">Quotations, orders, deliveries, invoices, receipts, credit notes.</p><p lang="bn">কোটেশন, অর্ডার, ডেলিভারি, ইনভয়েস, প্রাপ্তি, ক্রেডিট নোট।</p><span class="more"><span lang="en">Show the steps</span><span lang="bn">ধাপগুলো দেখুন</span></span></summary>
+      <h5><span lang="en">From sale to cash</span><span lang="bn">বিক্রয় থেকে টাকা আদায়</span></h5>
+      <ol class="flow">
+        <li><b>Quotation</b><span lang="en">Send the customer a price offer.</span><span lang="bn">গ্রাহককে মূল্য প্রস্তাব পাঠানো।</span></li>
+        <li><b>Sales Order</b><span lang="en">Confirm the customer's order.</span><span lang="bn">গ্রাহকের অর্ডার নিশ্চিত করা।</span></li>
+        <li><b>Delivery Note</b><span lang="en">Deliver the goods or service.</span><span lang="bn">পণ্য বা সেবা সরবরাহ করা।</span></li>
+        <li><b>Sales Invoice</b><span lang="en">Bill the customer.</span><span lang="bn">গ্রাহকের নামে বিল তৈরি করা।</span></li>
+        <li><b>Customer Receipt</b><span lang="en">Receive the money from the customer. In FA: <span class="m">Sales → Customer Payments</span>.</span><span lang="bn">গ্রাহকের কাছ থেকে টাকা গ্রহণ করা। FA-তে: <span class="m">Sales → Customer Payments</span>।</span></li>
+        <li><b>Credit Note <span lang="en">(if needed)</span><span lang="bn">(যদি প্রয়োজন হয়)</span></b><span lang="en">Record a return, a price reduction or a correction to an invoice.</span><span lang="bn">ফেরত, মূল্য হ্রাস বা বিল সংশোধন করা।</span></li>
+      </ol>
+    </details>
     <div class="card"><h4><span lang="en">Purchases and payables</span><span lang="bn">ক্রয় ও প্রদেয়</span></h4><p lang="en">Purchase orders, goods receipts, supplier invoices, payments.</p><p lang="bn">ক্রয় আদেশ, মাল গ্রহণ, সরবরাহকারীর বিল, পরিশোধ।</p></div>
     <div class="card"><h4><span lang="en">Inventory and production</span><span lang="bn">মজুদ ও উৎপাদন</span></h4><p lang="en">Several locations, average costing, bills of material, work orders.</p><p lang="bn">একাধিক গুদাম, গড় খরচ পদ্ধতি, বিল অব ম্যাটেরিয়াল, ওয়ার্ক অর্ডার।</p></div>
     <div class="card"><h4><span lang="en">Ledger and banking</span><span lang="bn">লেজার ও ব্যাংকিং</span></h4><p lang="en">Journals, bank reconciliation, budgets, multi-currency, fixed assets.</p><p lang="bn">জাবেদা, ব্যাংক সমন্বয়, বাজেট, বহু-মুদ্রা, স্থায়ী সম্পদ।</p></div>
