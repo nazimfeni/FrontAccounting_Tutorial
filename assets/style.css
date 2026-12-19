@@ -245,3 +245,18 @@ figure.shot{margin:22px 0 32px}
 .pathx ol a{color:inherit;text-decoration:none}
 .pathx ol a:hover{color:var(--link);text-decoration:underline}
 .paths:has(.pathx[open]){align-items:start}
+
+/* Glossary: click a term to expand its explanation */
+.glx{margin:12px 0 24px;border-top:1px solid var(--line)}
+.glx details{border-bottom:1px solid var(--line)}
+.glx summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 14px;gap:4px 20px;align-items:center;padding:12px 4px}
+.glx summary::-webkit-details-marker{display:none}
+.glx summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.glx details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.glx summary:hover .t{color:var(--link)}
+.glx summary:focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:6px}
+.glx .t{font-weight:600;color:var(--hi)}
+.glx .b{color:var(--soft)}
+.glx .x{padding:0 4px 16px}
+.glx .x p{margin:0;color:var(--ink);font-size:15.5px;max-width:70ch;border-left:3px solid var(--rose);padding-left:14px}
+@media(max-width:560px){.glx summary{grid-template-columns:minmax(0,1fr) 14px}.glx .b{grid-column:1;grid-row:2}.glx summary::after{grid-column:2;grid-row:1/3}}
