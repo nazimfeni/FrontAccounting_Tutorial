@@ -694,7 +694,11 @@ body, td, input, select, textarea {
 <!-- ============ PRACTICE ============ -->
 <section class="ch" id="practice">
   <h2><span lang="en">Debugging and best practice</span><span lang="bn">ডিবাগিং ও ভালো অভ্যাস</span></h2>
-  <div class="grid">
+  <div class="xall-bar">
+    <p class="small" lang="en">Click a card to see its steps.</p><p class="small" lang="bn">ধাপগুলো দেখতে যেকোনো কার্ডে ক্লিক করুন।</p>
+    <button type="button" class="btn ghost xall" aria-controls="practice-cards" aria-expanded="false" hidden><span class="ex"><span lang="en">Expand all</span><span lang="bn">সব খুলুন</span></span><span class="co"><span lang="en">Collapse all</span><span lang="bn">সব বন্ধ করুন</span></span></button>
+  </div>
+  <div class="grid" id="practice-cards">
     <details class="card xcard">
       <summary><h4><span lang="en">Never edit core files</span><span lang="bn">কোর ফাইল এডিট করবেন না</span></h4><p lang="en">Use modules, hooks, custom reports and themes. Core edits are lost at the next upgrade.</p><p lang="bn">মডিউল, হুকস, কাস্টম রিপোর্ট ও থিম ব্যবহার করুন। কোর এডিট পরের আপগ্রেডে হারিয়ে যায়।</p><span class="more"><span lang="en">Show the steps</span><span lang="bn">ধাপগুলো দেখুন</span></span></summary>
       <h5><span lang="en">Where each change belongs</span><span lang="bn">কোন পরিবর্তন কোথায় যাবে</span></h5>

@@ -100,20 +100,21 @@
     upd();
   }
 
-  // Glossary: expand or collapse every term
-  const gb = document.querySelector('.glx-toggle');
-  if (gb) {
-    const items = [...document.querySelectorAll('#glx-list details')];
-    const sync = () => gb.setAttribute('aria-expanded', String(items.every(d => d.open)));
-    gb.addEventListener('click', () => {
-      const open = gb.getAttribute('aria-expanded') !== 'true';
+  // "Expand all" buttons: open or close every <details> in the group named by aria-controls
+  document.querySelectorAll('button.xall').forEach(btn => {
+    const group = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!group) return;
+    const items = [...group.querySelectorAll('details')];
+    const sync = () => btn.setAttribute('aria-expanded', String(items.every(d => d.open)));
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
       items.forEach(d => { d.open = open; });
       sync();
     });
     items.forEach(d => d.addEventListener('toggle', sync));
-    gb.hidden = false;
+    btn.hidden = false;
     sync();
-  }
+  });
 
   setLang(lang());
 }
