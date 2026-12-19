@@ -294,3 +294,9 @@ figure.shot{margin:22px 0 32px}
 .fold[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
 .fold>summary:hover h3{color:var(--link)}
 .fold>summary:focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:6px}
+/* Table folds: a small caption bar instead of a heading */
+.fold.tbl{margin:12px 0 18px}
+.fold.tbl>summary{font-size:14px;font-weight:600;color:var(--soft);padding:6px 0}
+.fold.tbl>summary:hover{color:var(--link)}
+.fold.tbl>summary::after{width:7px;height:7px}
+.fold.tbl>.scroll{margin-top:6px}
