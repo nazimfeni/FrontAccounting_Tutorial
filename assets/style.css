@@ -260,3 +260,8 @@ figure.shot{margin:22px 0 32px}
 .glx .x{padding:0 4px 16px}
 .glx .x p{margin:0;color:var(--ink);font-size:15.5px;max-width:70ch;border-left:3px solid var(--rose);padding-left:14px}
 @media(max-width:560px){.glx summary{grid-template-columns:minmax(0,1fr) 14px}.glx .b{grid-column:1;grid-row:2}.glx summary::after{grid-column:2;grid-row:1/3}}
+.glx-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-top:12px}
+.glx-bar p{margin:0}
+.glx-toggle{min-height:40px;padding:0 16px;font-size:15px}
+.glx-toggle[hidden]{display:none}
+.glx-toggle[aria-expanded="true"] .ex,.glx-toggle[aria-expanded="false"] .co{display:none}

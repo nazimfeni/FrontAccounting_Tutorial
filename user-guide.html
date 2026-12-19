@@ -861,8 +861,11 @@
 <!-- ============ GLOSSARY ============ -->
 <section class="ch" id="glossary">
   <h2><span lang="en">Glossary: English and Bangla terms</span><span lang="bn">পরিভাষা: ইংরেজি ও বাংলা</span></h2>
-  <p class="small" lang="en">Click a term to see what it means.</p><p class="small" lang="bn">অর্থ দেখতে যেকোনো পরিভাষায় ক্লিক করুন।</p>
-  <div class="glx">
+  <div class="glx-bar">
+    <p class="small" lang="en">Click a term to see what it means.</p><p class="small" lang="bn">অর্থ দেখতে যেকোনো পরিভাষায় ক্লিক করুন।</p>
+    <button type="button" class="btn ghost glx-toggle" aria-controls="glx-list" aria-expanded="false" hidden><span class="ex"><span lang="en">Expand all</span><span lang="bn">সব খুলুন</span></span><span class="co"><span lang="en">Collapse all</span><span lang="bn">সব বন্ধ করুন</span></span></button>
+  </div>
+  <div class="glx" id="glx-list">
     <details><summary><span class="t">Debit / Credit</span><span class="b">ডেবিট / ক্রেডিট</span></summary><div class="x"><p lang="en">The two sides of every entry: debit on the left, credit on the right. Debits increase assets and expenses; credits increase liabilities, equity and income. Paying rent in cash: debit Rent, credit Cash. See <a href="#accounting">Accounting basics</a>.</p><p lang="bn">প্রতিটি এন্ট্রির দুটি দিক: ডেবিট বামে, ক্রেডিট ডানে। ডেবিটে সম্পদ ও খরচ বাড়ে; ক্রেডিটে দায়, মালিকানা স্বত্ব ও আয় বাড়ে। নগদে ভাড়া দিলে: Rent ডেবিট, Cash ক্রেডিট। দেখুন <a href="#accounting">হিসাববিজ্ঞানের মূল ধারণা</a>।</p></div></details>
     <details><summary><span class="t">Double entry</span><span class="b">দ্বৈত-দাখিলা পদ্ধতি</span></summary><div class="x"><p lang="en">Every transaction is recorded in at least two accounts, and its debits always equal its credits, so the books stay in balance. FA writes both sides for you when you save a document. See <a href="#accounting">Accounting basics</a>.</p><p lang="bn">প্রতিটি লেনদেন অন্তত দুটি হিসাবে লেখা হয়, আর তার ডেবিট সবসময় ক্রেডিটের সমান, তাই হিসাব সবসময় মিলে থাকে। দলিল সেভ করলে FA নিজেই দুই দিক লিখে দেয়। দেখুন <a href="#accounting">হিসাববিজ্ঞানের মূল ধারণা</a>।</p></div></details>
     <details><summary><span class="t">Journal</span><span class="b">জাবেদা</span></summary><div class="x"><p lang="en">A record of transactions in date order, showing which accounts are debited and credited. Every FA document creates its own journal lines; for anything else, use <span class="m">Banking and General Ledger → Journal Entry</span>.</p><p lang="bn">তারিখ অনুযায়ী লেনদেনের রেকর্ড, যাতে দেখা যায় কোন হিসাব ডেবিট ও কোনটি ক্রেডিট হলো। FA-এর প্রতিটি দলিল নিজের জাবেদা লাইন তৈরি করে; অন্য কিছুর জন্য <span class="m">Banking and General Ledger → Journal Entry</span> ব্যবহার করুন।</p></div></details>

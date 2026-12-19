@@ -100,5 +100,20 @@
     upd();
   }
 
+  // Glossary: expand or collapse every term
+  const gb = document.querySelector('.glx-toggle');
+  if (gb) {
+    const items = [...document.querySelectorAll('#glx-list details')];
+    const sync = () => gb.setAttribute('aria-expanded', String(items.every(d => d.open)));
+    gb.addEventListener('click', () => {
+      const open = gb.getAttribute('aria-expanded') !== 'true';
+      items.forEach(d => { d.open = open; });
+      sync();
+    });
+    items.forEach(d => d.addEventListener('toggle', sync));
+    gb.hidden = false;
+    sync();
+  }
+
   setLang(lang());
 }
