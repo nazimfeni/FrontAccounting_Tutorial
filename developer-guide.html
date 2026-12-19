@@ -243,6 +243,8 @@ end_page();</code></pre>
   <h2><span lang="en">Database and the GL schema</span><span lang="bn">ডেটাবেস ও জিএল স্কিমা</span></h2>
   <div lang="en"><p>Always write table names as <code>TB_PREF."table"</code>. <code>TB_PREF</code> holds the current company's prefix, so the same code works for every company.</p></div>
   <div lang="bn"><p>টেবিলের নাম সবসময় <code>TB_PREF."table"</code> আকারে লিখুন। <code>TB_PREF</code>-এ বর্তমান কোম্পানির প্রিফিক্স থাকে, তাই একই কোড সব কোম্পানিতে কাজ করে।</p></div>
+  <div class="xall-bar end"><button type="button" class="btn ghost xall" aria-controls="database" aria-expanded="true" hidden><span class="ex"><span lang="en">Expand all</span><span lang="bn">সব খুলুন</span></span><span class="co"><span lang="en">Collapse all</span><span lang="bn">সব বন্ধ করুন</span></span></button></div>
+  <details class="fold" open><summary><h3><span lang="en">Main tables</span><span lang="bn">প্রধান টেবিলগুলো</span></h3></summary>
   <div class="scroll">
   <table class="stack">
     <thead><tr><th><span lang="en">Table</span><span lang="bn">টেবিল</span></th><th><span lang="en">Holds</span><span lang="bn">যা রাখে</span></th></tr></thead>
@@ -260,6 +262,7 @@ end_page();</code></pre>
     </tbody>
   </table>
   </div>
+  </details>
   <div class="acct"><b><span lang="en">How gl_trans stores debit and credit</span><span lang="bn">gl_trans-এ ডেবিট ও ক্রেডিট কীভাবে থাকে</span></b>
     <p lang="en">There is a single <code>amount</code> column: <strong>positive = debit, negative = credit</strong>. A document is identified by <code>(type, type_no)</code>, and its lines must sum to zero. That is double entry expressed as one SQL rule.</p>
     <p lang="bn">এখানে একটিই <code>amount</code> কলাম: <strong>পজিটিভ = ডেবিট, নেগেটিভ = ক্রেডিট</strong>। একটি দলিল চেনা যায় <code>(type, type_no)</code> দিয়ে, আর তার লাইনগুলোর যোগফল শূন্য হতেই হবে। দ্বৈত-দাখিলা নীতিটিই এখানে একটি SQL নিয়ম।</p></div>
@@ -279,8 +282,9 @@ JOIN 0_chart_master a ON a.account_code = g.account
 WHERE g.tran_date BETWEEN '2026-07-01' AND '2027-06-30'
 GROUP BY a.account_code, a.account_name
 ORDER BY a.account_code;</code></pre>
-  <div lang="en"><h3>Transaction type constants</h3><p>Defined in <code>includes/types.inc</code>. Use the constant, never the number.</p></div>
-  <div lang="bn"><h3>লেনদেনের ধরনের কনস্ট্যান্ট</h3><p><code>includes/types.inc</code>-এ সংজ্ঞায়িত। সবসময় কনস্ট্যান্ট ব্যবহার করুন, সংখ্যা নয়।</p></div>
+  <details class="fold" open><summary><h3><span lang="en">Transaction type constants</span><span lang="bn">লেনদেনের ধরনের কনস্ট্যান্ট</span></h3></summary>
+  <p lang="en">Defined in <code>includes/types.inc</code>. Use the constant, never the number.</p>
+  <p lang="bn"><code>includes/types.inc</code>-এ সংজ্ঞায়িত। সবসময় কনস্ট্যান্ট ব্যবহার করুন, সংখ্যা নয়।</p>
   <div class="scroll">
   <table>
     <thead><tr><th><span lang="en">Constant</span><span lang="bn">কনস্ট্যান্ট</span></th><th>#</th><th><span lang="en">Document</span><span lang="bn">দলিল</span></th></tr></thead>
@@ -295,6 +299,7 @@ ORDER BY a.account_code;</code></pre>
     </tbody>
   </table>
   </div>
+  </details>
   <div lang="en"><h3>Querying from PHP</h3></div>
   <div lang="bn"><h3>PHP থেকে কোয়েরি</h3></div>
   <pre><code>$sql = "SELECT debtor_no, name, credit_limit

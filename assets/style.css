@@ -284,3 +284,13 @@ figure.shot{margin:22px 0 32px}
 .faq summary:focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:6px}
 .faq .x{padding:0 4px 16px}
 .faq .x p{margin:0;color:var(--ink);max-width:70ch;border-left:3px solid var(--rose);padding-left:14px}
+
+/* Foldable reference sections (open by default) */
+.fold{margin:8px 0 16px}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h3{margin:16px 0 10px}
+.fold>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.fold[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.fold>summary:hover h3{color:var(--link)}
+.fold>summary:focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:6px}
