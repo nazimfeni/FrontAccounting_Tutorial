@@ -832,33 +832,17 @@
 <!-- ============ FAQ ============ -->
 <section class="ch" id="faq">
   <h2><span lang="en">FAQ and troubleshooting</span><span lang="bn">প্রশ্নোত্তর ও সমস্যা সমাধান</span></h2>
-  <div lang="en">
-    <h4>“The entered date is out of fiscal year or is closed for further data entry.”</h4>
-    <p>Create or open the fiscal year that contains the date in <span class="m">Setup → Fiscal Years</span>, and check the date in <span class="m">Closing GL Transactions</span>.</p>
-    <h4>I cannot deliver because stock would go negative.</h4>
-    <p>Receive the purchase first, or post an inventory adjustment. You can allow negative stock in <span class="m">System and General GL Setup</span>, but costs may then be wrong until stock arrives.</p>
-    <h4>The invoice shows the wrong price.</h4>
-    <p>Prices come from the customer's <em>sales type</em> and the item's price for that type and currency. Check <span class="m">Sales Pricing</span>.</p>
-    <h4>The Balance Sheet does not show this year's profit.</h4>
-    <p>It does: until the year is closed, current-year profit appears as a calculated line in the equity section.</p>
-    <h4>How do I correct a posted invoice?</h4>
-    <p>Issue a credit note, or void the invoice and re-enter it if the period is still open. Never edit the database directly.</p>
-    <h4>Can I use FA in Bangla?</h4>
-    <p>The interface language comes from installed language packs (<span class="m">Setup → Install/Update Languages</span>); each user picks one in <em>Preferences</em>. Customer and item names can be typed in Bangla. Printing Bangla in PDF reports needs a Unicode font with Bengali support; test your invoice layout before relying on it.</p>
+  <div class="xall-bar">
+    <p class="small" lang="en">Click a question to see the answer.</p><p class="small" lang="bn">উত্তর দেখতে যেকোনো প্রশ্নে ক্লিক করুন।</p>
+    <button type="button" class="btn ghost xall" aria-controls="faq-list" aria-expanded="false" hidden><span class="ex"><span lang="en">Expand all</span><span lang="bn">সব খুলুন</span></span><span class="co"><span lang="en">Collapse all</span><span lang="bn">সব বন্ধ করুন</span></span></button>
   </div>
-  <div lang="bn">
-    <h4>“The entered date is out of fiscal year or is closed for further data entry.”</h4>
-    <p>তারিখটি যে আর্থিক বছরে পড়ে তা <span class="m">Setup → Fiscal Years</span>-এ তৈরি বা খোলা আছে কি না দেখুন, এবং <span class="m">Closing GL Transactions</span>-এর তারিখ যাচাই করুন।</p>
-    <h4>মজুদ নেগেটিভ হয়ে যাবে বলে ডেলিভারি দিতে পারছি না।</h4>
-    <p>আগে ক্রয়ের মাল গ্রহণ করুন, অথবা মজুদ সমন্বয় দিন। <span class="m">System and General GL Setup</span>-এ নেগেটিভ মজুদ অনুমোদন করা যায়, কিন্তু মাল আসার আগ পর্যন্ত খরচের হিসাব ভুল হতে পারে।</p>
-    <h4>ইনভয়েসে ভুল দাম দেখাচ্ছে।</h4>
-    <p>দাম আসে গ্রাহকের <em>sales type</em> এবং সেই টাইপ ও মুদ্রায় পণ্যের নির্ধারিত দাম থেকে। <span class="m">Sales Pricing</span> দেখুন।</p>
-    <h4>উদ্বৃত্তপত্রে এ বছরের লাভ দেখাচ্ছে না।</h4>
-    <p>দেখায়: বছর বন্ধ না হওয়া পর্যন্ত চলতি বছরের লাভ মালিকানা স্বত্ব অংশে একটি হিসাবকৃত লাইন হিসেবে আসে।</p>
-    <h4>পোস্ট হয়ে যাওয়া ইনভয়েস কীভাবে সংশোধন করব?</h4>
-    <p>ক্রেডিট নোট দিন, অথবা সময়কাল খোলা থাকলে ইনভয়েসটি void করে আবার এন্ট্রি দিন। কখনোই সরাসরি ডেটাবেস এডিট করবেন না।</p>
-    <h4>FA কি বাংলায় ব্যবহার করা যায়?</h4>
-    <p>ইন্টারফেসের ভাষা আসে ইনস্টল করা ল্যাঙ্গুয়েজ প্যাক থেকে (<span class="m">Setup → Install/Update Languages</span>); প্রত্যেক ব্যবহারকারী <em>Preferences</em>-এ ভাষা বেছে নেন। গ্রাহক ও পণ্যের নাম বাংলায় লেখা যায়। তবে PDF রিপোর্টে বাংলা প্রিন্ট করতে বাংলা সমর্থিত ইউনিকোড ফন্ট লাগে; ব্যবহারের আগে ইনভয়েসের লেআউট পরীক্ষা করে নিন।</p>
+  <div class="faq" id="faq-list">
+    <details><summary><span lang="en">“The entered date is out of fiscal year or is closed for further data entry.”</span><span lang="bn">“The entered date is out of fiscal year or is closed for further data entry.”</span></summary><div class="x"><p lang="en">Create or open the fiscal year that contains the date in <span class="m">Setup → Fiscal Years</span>, and check the date in <span class="m">Closing GL Transactions</span>.</p><p lang="bn">তারিখটি যে আর্থিক বছরে পড়ে তা <span class="m">Setup → Fiscal Years</span>-এ তৈরি বা খোলা আছে কি না দেখুন, এবং <span class="m">Closing GL Transactions</span>-এর তারিখ যাচাই করুন।</p></div></details>
+    <details><summary><span lang="en">I cannot deliver because stock would go negative.</span><span lang="bn">মজুদ নেগেটিভ হয়ে যাবে বলে ডেলিভারি দিতে পারছি না।</span></summary><div class="x"><p lang="en">Receive the purchase first, or post an inventory adjustment. You can allow negative stock in <span class="m">System and General GL Setup</span>, but costs may then be wrong until stock arrives.</p><p lang="bn">আগে ক্রয়ের মাল গ্রহণ করুন, অথবা মজুদ সমন্বয় দিন। <span class="m">System and General GL Setup</span>-এ নেগেটিভ মজুদ অনুমোদন করা যায়, কিন্তু মাল আসার আগ পর্যন্ত খরচের হিসাব ভুল হতে পারে।</p></div></details>
+    <details><summary><span lang="en">The invoice shows the wrong price.</span><span lang="bn">ইনভয়েসে ভুল দাম দেখাচ্ছে।</span></summary><div class="x"><p lang="en">Prices come from the customer's <em>sales type</em> and the item's price for that type and currency. Check <span class="m">Sales Pricing</span>.</p><p lang="bn">দাম আসে গ্রাহকের <em>sales type</em> এবং সেই টাইপ ও মুদ্রায় পণ্যের নির্ধারিত দাম থেকে। <span class="m">Sales Pricing</span> দেখুন।</p></div></details>
+    <details><summary><span lang="en">The Balance Sheet does not show this year's profit.</span><span lang="bn">উদ্বৃত্তপত্রে এ বছরের লাভ দেখাচ্ছে না।</span></summary><div class="x"><p lang="en">It does: until the year is closed, current-year profit appears as a calculated line in the equity section.</p><p lang="bn">দেখায়: বছর বন্ধ না হওয়া পর্যন্ত চলতি বছরের লাভ মালিকানা স্বত্ব অংশে একটি হিসাবকৃত লাইন হিসেবে আসে।</p></div></details>
+    <details><summary><span lang="en">How do I correct a posted invoice?</span><span lang="bn">পোস্ট হয়ে যাওয়া ইনভয়েস কীভাবে সংশোধন করব?</span></summary><div class="x"><p lang="en">Issue a credit note, or void the invoice and re-enter it if the period is still open. Never edit the database directly.</p><p lang="bn">ক্রেডিট নোট দিন, অথবা সময়কাল খোলা থাকলে ইনভয়েসটি void করে আবার এন্ট্রি দিন। কখনোই সরাসরি ডেটাবেস এডিট করবেন না।</p></div></details>
+    <details><summary><span lang="en">Can I use FA in Bangla?</span><span lang="bn">FA কি বাংলায় ব্যবহার করা যায়?</span></summary><div class="x"><p lang="en">The interface language comes from installed language packs (<span class="m">Setup → Install/Update Languages</span>); each user picks one in <em>Preferences</em>. Customer and item names can be typed in Bangla. Printing Bangla in PDF reports needs a Unicode font with Bengali support; test your invoice layout before relying on it.</p><p lang="bn">ইন্টারফেসের ভাষা আসে ইনস্টল করা ল্যাঙ্গুয়েজ প্যাক থেকে (<span class="m">Setup → Install/Update Languages</span>); প্রত্যেক ব্যবহারকারী <em>Preferences</em>-এ ভাষা বেছে নেন। গ্রাহক ও পণ্যের নাম বাংলায় লেখা যায়। তবে PDF রিপোর্টে বাংলা প্রিন্ট করতে বাংলা সমর্থিত ইউনিকোড ফন্ট লাগে; ব্যবহারের আগে ইনভয়েসের লেআউট পরীক্ষা করে নিন।</p></div></details>
   </div>
 </section>
 
