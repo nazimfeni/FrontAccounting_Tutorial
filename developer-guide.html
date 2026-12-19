@@ -319,6 +319,8 @@ while ($row = db_fetch($result)) {
   <h2><span lang="en">The UI and forms library</span><span lang="bn">UI ও ফর্ম লাইব্রেরি</span></h2>
   <div lang="en"><p>Screens are built from small PHP functions that print table rows. Names follow a pattern: <code>*_row()</code> prints a label and field as a full row, <code>*_cells()</code> prints them as cells inside a row you opened yourself, and <code>*_list_row()</code> prints a dropdown filled from the database.</p></div>
   <div lang="bn"><p>স্ক্রিনগুলো ছোট ছোট PHP ফাংশন দিয়ে তৈরি, যেগুলো টেবিলের সারি প্রিন্ট করে। নামের একটি ধরন আছে: <code>*_row()</code> লেবেল ও ফিল্ড একটি পূর্ণ সারি হিসেবে দেয়, <code>*_cells()</code> দেয় আপনার খোলা সারির ভেতরে সেল হিসেবে, আর <code>*_list_row()</code> ডেটাবেস থেকে ভরা একটি ড্রপডাউন দেয়।</p></div>
+  <div class="xall-bar end"><button type="button" class="btn ghost xall" aria-controls="ui" aria-expanded="true" hidden><span class="ex"><span lang="en">Expand all</span><span lang="bn">সব খুলুন</span></span><span class="co"><span lang="en">Collapse all</span><span lang="bn">সব বন্ধ করুন</span></span></button></div>
+  <details class="fold tbl" open><summary><span lang="en">Table: Form functions by need</span><span lang="bn">সারণি: প্রয়োজন অনুযায়ী ফর্ম ফাংশন</span></summary>
   <div class="scroll">
   <table class="stack">
     <thead><tr><th><span lang="en">Need</span><span lang="bn">প্রয়োজন</span></th><th><span lang="en">Function</span><span lang="bn">ফাংশন</span></th></tr></thead>
@@ -333,6 +335,7 @@ while ($row = db_fetch($result)) {
     </tbody>
   </table>
   </div>
+  </details>
   <div lang="en"><h3>Ajax in one line</h3><p>Pass <code>true</code> as the <em>submit on change</em> argument of a list. When it changes, the page posts in the background; tell FA which <code>div</code> to redraw:</p></div>
   <div lang="bn"><h3>এক লাইনে Ajax</h3><p>কোনো লিস্টের <em>submit on change</em> আর্গুমেন্টে <code>true</code> দিন। মান বদলালে পেজ ব্যাকগ্রাউন্ডে পোস্ট হবে; কোন <code>div</code> নতুন করে আঁকতে হবে তা FA-কে বলে দিন:</p></div>
   <pre><code>customer_list_row(_('Customer:'), 'customer_id', null, false, true);  <span class="c">// last arg: submit on change</span>
