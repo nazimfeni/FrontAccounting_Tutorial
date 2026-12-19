@@ -61,9 +61,21 @@ FrontAccounting_Tutorial/
 │   ├── style.css          Shared styles
 │   ├── screens/           FrontAccounting screenshots (PNG)
 │   └── app.js             Language switch, copy buttons, chapter highlight
+├── tools/case-study/      Python scripts that generate case-study.html (see its README)
 ├── .nojekyll              Tells GitHub Pages to serve files as they are
+├── .gitignore
 └── README.md
 ```
+
+## Rebuilding the case study
+
+`case-study.html` is generated: its journals and reports are calculated from the story in `tools/case-study/`. To change a price, a quantity or a step, edit the scripts, not the HTML, then run:
+
+```bash
+python tools/case-study/page.py
+```
+
+The build checks that the books balance (trial balance, ledgers, inventory, VAT, balance sheet) before it writes the page. See [tools/case-study/README.md](tools/case-study/README.md).
 
 ## How translation works / অনুবাদ কীভাবে কাজ করে
 
