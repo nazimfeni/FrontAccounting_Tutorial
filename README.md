@@ -16,7 +16,9 @@ FrontAccounting-এর জন্য ইংরেজি ও বাংলায়
 
 - **Language switch** (English / বাংলা) on every page; the choice is remembered in the browser.
 - **Colour themes**: Plum (dark, default), Teal (dark), Green (light) and Indigo (light), picked from the swatches in the header and remembered in the browser. Diagrams follow the chosen theme.
-- **Real screenshots** (18) of FrontAccounting 2.4.20 with the official demo company, placed in the matching User Guide chapters with English and Bangla captions.
+- **Real screenshots** of FrontAccounting 2.4.20 with the official demo company, each with English and Bangla captions:
+  - **User Guide** (18): login, menus, setup, items, customers, sales, purchases, banking, manufacturing and reports, in the matching chapters.
+  - **Developer Guide** (12): System Diagnostics, a document's GL entries, Access Setup, languages, themes, Display Setup and Backup and Restore. The *Build your first extension* chapter has one screenshot per install step, taken while installing the guide's Daily Cash Summary module on 2.4.20, and one of the finished screen.
 - Hand-drawn **SVG diagrams** (accounting equation, accounting cycle, sales and purchase cycles with journal entries, manufacturing, architecture, request lifecycle) that also switch language.
 - Sidebar chapter navigation with current-chapter highlight, reading progress bar, copy buttons on code.
 - Plain HTML, CSS and JavaScript: no build step, no dependencies except Google Fonts.
