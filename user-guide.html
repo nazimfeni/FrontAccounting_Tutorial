@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FrontAccounting user guide</title>
-<meta name="claude:search" content="A bilingual English and Bangla user guide for FrontAccounting. It teaches double-entry accounting basics with a worked example, then installation, company setup, chart of accounts, inventory, sales, purchases, banking, manufacturing, fixed assets, dimensions, reports and year-end closing. Long documentation page with a chapter sidebar, diagrams of business cycles and journal entries, and a language switch.">
+<meta name="claude:search" content="A bilingual English and Bangla user guide for FrontAccounting. It teaches double-entry accounting basics with a worked example, then installation, company setup, chart of accounts, inventory, sales, purchases, banking, manufacturing, fixed assets, dimensions, reports and year-end closing. Long documentation page with a chapter sidebar, real FrontAccounting screenshots, diagrams of business cycles and journal entries, and a language switch.">
 <meta name="description" content="FrontAccounting user guide in English and Bangla: accounting basics, setup, sales, purchases, inventory, banking, reports.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff8fa3'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h10' stroke='%231a0f1f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>try{var l=localStorage.getItem('fa-tut-lang');if(l==='en'||l==='bn')document.documentElement.dataset.lang=l;var k=localStorage.getItem('fa-tut-skin');if(/^(plum|teal|green|indigo)$/.test(k||''))document.documentElement.dataset.skin=k}catch(e){}</script>
@@ -115,6 +115,7 @@
     <p><strong>FrontAccounting (FA)</strong> ছোট ও মাঝারি ব্যবসার জন্য একটি ফ্রি, ওপেন-সোর্স অ্যাকাউন্টিং ও ইআরপি সিস্টেম। এটি ওয়েব ব্রাউজারে চলে, ডেটা রাখে MySQL-এ, আর লেখা হয়েছে PHP-তে। একটি ইনস্টলেশনে একাধিক কোম্পানি রাখা যায়, এবং প্রত্যেক ব্যবহারকারী নিজের ভাষায় কাজ করতে পারেন।</p>
     <p>FA পূর্ণাঙ্গ দ্বৈত-দাখিলা (double-entry) পদ্ধতিতে হিসাব রাখে। আপনি যখন গ্রাহককে ইনভয়েস দেন, মাল গ্রহণ করেন বা বিল পরিশোধ করেন, FA নিজেই জেনারেল লেজারে মিল রেখে ডেবিট ও ক্রেডিট এন্ট্রি লিখে দেয়।</p>
   </div>
+  <p class="small" lang="en">Screenshots in this guide come from FrontAccounting 2.4.20 running the official demo company, “Training Co.”. Click any screenshot to open it full size.</p><p class="small" lang="bn">এই গাইডের স্ক্রিনশটগুলো FrontAccounting 2.4.20-এর অফিশিয়াল ডেমো কোম্পানি “Training Co.” থেকে নেওয়া। যেকোনো স্ক্রিনশটে ক্লিক করলে পূর্ণ আকারে খুলবে।</p>
   <div class="grid">
     <div class="card"><h4><span lang="en">Sales and receivables</span><span lang="bn">বিক্রয় ও প্রাপ্য</span></h4><p lang="en">Quotations, orders, deliveries, invoices, receipts, credit notes.</p><p lang="bn">কোটেশন, অর্ডার, ডেলিভারি, ইনভয়েস, প্রাপ্তি, ক্রেডিট নোট।</p></div>
     <div class="card"><h4><span lang="en">Purchases and payables</span><span lang="bn">ক্রয় ও প্রদেয়</span></h4><p lang="en">Purchase orders, goods receipts, supplier invoices, payments.</p><p lang="bn">ক্রয় আদেশ, মাল গ্রহণ, সরবরাহকারীর বিল, পরিশোধ।</p></div>
@@ -288,6 +289,8 @@
     <li><strong>কোম্পানি সেটিংস:</strong> কোম্পানির নাম, অ্যাডমিন লগইন ও পাসওয়ার্ড, হিসাব তালিকা (শুরুতে ডিফল্টটি নিন; ডেমো ডেটা শুধু অনুশীলনের জন্য) এবং ডিফল্ট ভাষা।</li>
     <li><strong>শেষ</strong> করে <strong><code>install</code> ফোল্ডারটি মুছে ফেলুন</strong>, তারপর লগইন করুন।</li>
   </ol>
+  <figure class="shot"><a href="assets/screens/login.png" target="_blank" rel="noopener"><img src="assets/screens/login.png" alt="FrontAccounting login page with user name, password and company fields" width="1200" height="380" loading="lazy"></a><figcaption><span lang="en">The login page. Choose the company if the installation has more than one.</span><span lang="bn">লগইন পেজ। ইনস্টলেশনে একাধিক কোম্পানি থাকলে কোম্পানি বেছে নিন।</span></figcaption></figure>
+  <div class="note"><b><span lang="en">“HTTP access is not allowed on this site”</span><span lang="bn">“HTTP access is not allowed on this site” দেখাচ্ছে?</span></b><p lang="en">Release 2.4.20 refuses logins over plain HTTP, even on localhost. On a real server, set up HTTPS. For a local practice copy only, open <code>includes/session.inc</code> and change <code>define('SECURE_ONLY', true);</code> to <code>define('SECURE_ONLY', NULL);</code>, as the comment in that file explains.</p><p lang="bn">2.4.20 রিলিজ সাধারণ HTTP দিয়ে লগইন করতে দেয় না, localhost-এও না। আসল সার্ভারে HTTPS চালু করুন। শুধু নিজের কম্পিউটারে অনুশীলনের কপির জন্য <code>includes/session.inc</code> খুলে <code>define('SECURE_ONLY', true);</code> বদলে <code>define('SECURE_ONLY', NULL);</code> করুন, যেমনটি ওই ফাইলের মন্তব্যে বলা আছে।</p></div>
   <div class="warn"><b><span lang="en">Security</span><span lang="bn">নিরাপত্তা</span></b><p lang="en">Never leave the <code>install</code> folder on a live server, and change the administrator password straight away. On a public server, use HTTPS.</p><p lang="bn">লাইভ সার্ভারে কখনো <code>install</code> ফোল্ডার রেখে দেবেন না, আর সাথে সাথে অ্যাডমিন পাসওয়ার্ড বদলে নিন। পাবলিক সার্ভারে অবশ্যই HTTPS ব্যবহার করুন।</p></div>
 </section>
 
@@ -313,6 +316,7 @@
     </tbody>
   </table>
   </div>
+  <figure class="shot"><a href="assets/screens/menu-sales.png" target="_blank" rel="noopener"><img src="assets/screens/menu-sales.png" alt="The Sales tab showing Transactions, Inquiries and Reports, and Maintenance groups" width="1200" height="596" loading="lazy"></a><figcaption><span lang="en">The Sales tab. Every tab follows the same layout: Transactions, Inquiries and Reports, Maintenance.</span><span lang="bn">Sales ট্যাব। প্রতিটি ট্যাবের লেআউট একই: Transactions, Inquiries and Reports, Maintenance।</span></figcaption></figure>
   <div class="note"><b><span lang="en">Tip</span><span lang="bn">টিপ</span></b><p lang="en">Hover any underlined letter in a menu link: <kbd>Alt</kbd> plus that letter opens it. Every document number in an inquiry is a link that opens the document and its GL postings.</p><p lang="bn">মেনু লিংকের আন্ডারলাইন করা অক্ষর দেখুন: <kbd>Alt</kbd> আর সেই অক্ষর চাপলেই লিংকটি খুলবে। ইনকোয়ারি স্ক্রিনে প্রতিটি দলিল নম্বর একটি লিংক; ক্লিক করলে দলিল ও তার জিএল পোস্টিং দেখা যায়।</p></div>
 </section>
 
@@ -339,7 +343,9 @@
     <li><span class="m">Setup → System and General GL Setup</span>: FA কোন ডিফল্ট হিসাবে পোস্ট করবে (প্রাপ্য, প্রদেয়, বিক্রয়, বিক্রীত পণ্যের ব্যয়, মজুদ, GRN ক্লিয়ারিং, সংরক্ষিত আয়, বিনিময় পার্থক্য) এবং নেগেটিভ মজুদ অনুমোদনের মতো নীতিমালা।</li>
     <li><span class="m">Setup → Payment Terms</span>, <span class="m">Shipping Company</span>, <span class="m">Points of Sale</span>, <span class="m">Transaction References</span>: বাকির শর্ত, পরিবহন প্রতিষ্ঠান, নগদ বিক্রয় কেন্দ্র ও দলিলের নম্বর ব্যবস্থা।</li>
   </ol>
-</section>
+<figure class="shot"><a href="assets/screens/company-setup.png" target="_blank" rel="noopener"><img src="assets/screens/company-setup.png" alt="Company Setup screen with general settings, fiscal year, tax and optional module settings" width="1200" height="905" loading="lazy"></a><figcaption><span lang="en"><span class="m">Setup → Company Setup</span>. The tax ID goes in <em>GSTNo</em>. The active fiscal year, optional modules (Manufacturing, Fixed Assets) and the number of dimensions are on the right.</span><span lang="bn"><span class="m">Setup → Company Setup</span>। ট্যাক্স আইডি দিন <em>GSTNo</em> ঘরে। চালু আর্থিক বছর, ঐচ্ছিক মডিউল (Manufacturing, Fixed Assets) ও ডাইমেনশনের সংখ্যা ডান দিকে।</span></figcaption></figure>
+  <figure class="shot"><a href="assets/screens/fiscal-years.png" target="_blank" rel="noopener"><img src="assets/screens/fiscal-years.png" alt="Fiscal Years screen listing years with their closed status" width="1200" height="607" loading="lazy"></a><figcaption><span lang="en"><span class="m">Setup → Fiscal Years</span>: one row per year. A closed year accepts no new postings.</span><span lang="bn"><span class="m">Setup → Fiscal Years</span>: প্রতি বছরের জন্য একটি সারি। বন্ধ (closed) বছরে নতুন পোস্টিং দেওয়া যায় না।</span></figcaption></figure>
+  </section>
 
 <!-- ============ COA ============ -->
 <section class="ch" id="coa">
@@ -390,6 +396,7 @@
   </div>
   <div lang="en"><h3>Add an account</h3><p>Go to <span class="m">Banking and General Ledger → GL Accounts</span>, choose <em>New account</em>, enter a code, a name and the account group, and save. Add new groups under <span class="m">GL Account Groups</span>. Mark an account <em>inactive</em> rather than deleting it once it has postings.</p></div>
   <div lang="bn"><h3>নতুন হিসাব যোগ করা</h3><p><span class="m">Banking and General Ledger → GL Accounts</span>-এ গিয়ে <em>New account</em> বেছে নিন, কোড, নাম ও হিসাব গ্রুপ দিয়ে সেভ করুন। নতুন গ্রুপ বানাতে <span class="m">GL Account Groups</span> ব্যবহার করুন। কোনো হিসাবে পোস্টিং হয়ে গেলে সেটি মুছবেন না, বরং <em>inactive</em> করে দিন।</p></div>
+  <figure class="shot"><a href="assets/screens/gl-accounts.png" target="_blank" rel="noopener"><img src="assets/screens/gl-accounts.png" alt="Chart of Accounts screen editing account 1060 Checking Account in group Current Assets" width="1200" height="556" loading="lazy"></a><figcaption><span lang="en"><span class="m">Banking and General Ledger → GL Accounts</span>: account 1060 <em>Checking Account</em> belongs to the group <em>Current Assets</em>.</span><span lang="bn"><span class="m">Banking and General Ledger → GL Accounts</span>: 1060 <em>Checking Account</em> হিসাবটি <em>Current Assets</em> গ্রুপের অন্তর্ভুক্ত।</span></figcaption></figure>
   <div class="note"><b><span lang="en">Bank accounts are special</span><span lang="bn">ব্যাংক হিসাব আলাদা</span></b><p lang="en">A cash or bank GL account must also be registered in <span class="m">Bank Accounts</span> before you can pay or receive money through it.</p><p lang="bn">নগদ বা ব্যাংকের জিএল হিসাব দিয়ে টাকা লেনদেন করতে হলে সেটিকে <span class="m">Bank Accounts</span>-এও নিবন্ধন করতে হবে।</p></div>
 </section>
 
@@ -418,6 +425,7 @@
       <li>মজুদ কমে গেলে সতর্কবার্তা চাইলে গুদামভিত্তিক <strong>Reorder Levels</strong>।</li>
     </ol>
   </div>
+  <figure class="shot"><a href="assets/screens/items.png" target="_blank" rel="noopener"><img src="assets/screens/items.png" alt="Items screen showing item 101 with its sales, inventory, COGS and adjustment GL accounts" width="1200" height="672" loading="lazy"></a><figcaption><span lang="en"><span class="m">Items and Inventory → Items</span>. The <em>GL Accounts</em> box on the right decides where this item's sales, stock value and cost of goods sold are posted. They come from the item category.</span><span lang="bn"><span class="m">Items and Inventory → Items</span>। ডানের <em>GL Accounts</em> অংশ ঠিক করে এই পণ্যের বিক্রয়, মজুদ মূল্য ও বিক্রীত পণ্যের ব্যয় কোন হিসাবে পোস্ট হবে। এগুলো আসে পণ্যের ক্যাটাগরি থেকে।</span></figcaption></figure>
   <div class="acct"><b><span lang="en">How FA values stock</span><span lang="bn">FA কীভাবে মজুদের মূল্য ধরে</span></b>
     <p lang="en">FA uses <strong>weighted average cost</strong>. Each receipt updates the average: if you hold 10 units at ৳100 and receive 10 more at ৳120, the new average is (1,000 + 1,200) ÷ 20 = <strong>৳110</strong>. That average is what a delivery later moves from Inventory to Cost of Goods Sold.</p>
     <p lang="bn">FA <strong>ভারযুক্ত গড় খরচ (weighted average cost)</strong> পদ্ধতি ব্যবহার করে। প্রতিবার মাল গ্রহণে গড় নতুন করে হিসাব হয়: হাতে ৳100 দরে 10টি থাকলে এবং ৳120 দরে আরও 10টি এলে নতুন গড় = (1,000 + 1,200) ÷ 20 = <strong>৳110</strong>। পরে ডেলিভারির সময় এই গড় দরেই মজুদ থেকে বিক্রীত পণ্যের ব্যয়ে মূল্য যায়।</p></div>
@@ -482,6 +490,8 @@
     <figcaption lang="en">Example: goods costing ৳50,000 sold for ৳80,000 plus 15% VAT. Dashed documents create no ledger lines.</figcaption>
     <figcaption lang="bn">উদাহরণ: ৳50,000 খরচের পণ্য ৳80,000 + ১৫% ভ্যাটে বিক্রি। ড্যাশ লাইনের দলিলগুলো লেজারে কোনো এন্ট্রি তৈরি করে না।</figcaption>
   </figure>
+  <figure class="shot"><a href="assets/screens/customers.png" target="_blank" rel="noopener"><img src="assets/screens/customers.png" alt="Customers screen with customer details, currency, sales type and credit limit" width="1200" height="667" loading="lazy"></a><figcaption><span lang="en"><span class="m">Sales → Add and Manage Customers</span>: currency, sales type (price list), payment terms and credit limit.</span><span lang="bn"><span class="m">Sales → Add and Manage Customers</span>: মুদ্রা, সেলস টাইপ (মূল্য তালিকা), পেমেন্ট শর্ত ও বাকির সীমা।</span></figcaption></figure>
+  <figure class="shot"><a href="assets/screens/sales-order.png" target="_blank" rel="noopener"><img src="assets/screens/sales-order.png" alt="New Sales Order Entry screen with customer, branch, item lines and totals" width="1200" height="772" loading="lazy"></a><figcaption><span lang="en"><span class="m">Sales → Sales Order Entry</span>: pick the customer and branch, add item lines, then <em>Place Order</em>.</span><span lang="bn"><span class="m">Sales → Sales Order Entry</span>: গ্রাহক ও ব্রাঞ্চ বেছে পণ্যের লাইন যোগ করুন, তারপর <em>Place Order</em>।</span></figcaption></figure>
   <ol class="steps" lang="en">
     <li><span class="m">Sales → Sales Quotation Entry</span> (optional). Later turn it into an order with one click from <em>Sales Quotation Inquiry</em>.</li>
     <li><span class="m">Sales → Sales Order Entry</span>: pick customer and branch, add items and quantities. Prices come from the customer's sales type. Click <em>Place Order</em>.</li>
@@ -496,6 +506,8 @@
     <li><span class="m">Sales → Invoice Against Sales Delivery</span>: ডেলিভারিটি বেছে ইনভয়েস তৈরি করুন। প্রাপ্য, বিক্রয় ও ভ্যাট পোস্ট হয়।</li>
     <li><span class="m">Sales → Customer Payments</span>: গ্রাহক ও ব্যাংক হিসাব বেছে টাকার পরিমাণ দিন এবং ইনভয়েসের বিপরীতে <strong>allocate (বরাদ্দ)</strong> করুন।</li>
   </ol>
+  <figure class="shot"><a href="assets/screens/invoice-gl.png" target="_blank" rel="noopener"><img src="assets/screens/invoice-gl.png" alt="General Ledger transaction details of sales invoice 1: debit accounts receivable, credit sales and sales tax" width="900" height="350" loading="lazy"></a><figcaption><span lang="en">Click the GL icon of any document to see its journal. Sales Invoice #1 debits Accounts Receivable 6,240.00 and credits Sales (5,714.29 + 228.57) and Sales Tax 297.14. Debits equal credits, as in the diagram above.</span><span lang="bn">যেকোনো দলিলের GL আইকনে ক্লিক করলে তার জাবেদা দেখা যায়। Sales Invoice #1-এ Accounts Receivable ডেবিট 6,240.00, আর Sales (5,714.29 + 228.57) ও Sales Tax 297.14 ক্রেডিট। উপরের চিত্রের মতোই ডেবিট = ক্রেডিট।</span></figcaption></figure>
+  <figure class="shot"><a href="assets/screens/customer-payment.png" target="_blank" rel="noopener"><img src="assets/screens/customer-payment.png" alt="Customer Payment entry screen with customer, bank account and allocation table" width="1200" height="597" loading="lazy"></a><figcaption><span lang="en"><span class="m">Sales → Customer Payments</span>: choose the bank account, enter the amount and allocate it to open invoices.</span><span lang="bn"><span class="m">Sales → Customer Payments</span>: ব্যাংক হিসাব বেছে টাকার পরিমাণ দিন এবং খোলা ইনভয়েসের বিপরীতে বরাদ্দ করুন।</span></figcaption></figure>
   <div lang="en"><h3>Shortcuts and corrections</h3><ul>
     <li><strong>Direct Invoice</strong> creates order, delivery and invoice in one step: ideal for counter sales. With a cash <em>Point of Sale</em> it also records the payment.</li>
     <li><strong>Direct Delivery</strong> skips the order step.</li>
@@ -508,7 +520,8 @@
     <li><strong>Customer Credit Notes</strong> ইনভয়েসের পুরো বা আংশিক অংশ উল্টে দেয় (ফেরত, ছাড়)। ফেরত পণ্য মজুদে ফিরবে কি না তা বেছে নিন।</li>
     <li><strong>Allocate Customer Payments or Credit Notes</strong> দিয়ে পরে পেমেন্ট ও ইনভয়েস মেলানো যায়।</li>
     <li>কার কাছে কত পাওনা তা দেখুন <span class="m">Customer Transaction Inquiry</span> এবং <em>Aged Customer Analysis</em> রিপোর্টে।</li></ul></div>
-</section>
+<figure class="shot"><a href="assets/screens/customer-inquiry.png" target="_blank" rel="noopener"><img src="assets/screens/customer-inquiry.png" alt="Customer Transactions inquiry listing delivery notes, invoices and payments" width="1200" height="630" loading="lazy"></a><figcaption><span lang="en"><span class="m">Sales → Customer Transaction Inquiry</span>: each sale appears as a delivery note, an invoice and a payment. Use the icons to view, edit, print or see GL postings.</span><span lang="bn"><span class="m">Sales → Customer Transaction Inquiry</span>: প্রতিটি বিক্রয় এখানে ডেলিভারি নোট, ইনভয়েস ও পেমেন্ট হিসেবে দেখা যায়। আইকন দিয়ে দেখা, এডিট, প্রিন্ট বা জিএল পোস্টিং দেখা যায়।</span></figcaption></figure>
+  </section>
 
 <!-- ============ PURCHASES ============ -->
 <section class="ch" id="purchases">
@@ -554,6 +567,7 @@
     <figcaption lang="en">Example: ৳100,000 of goods plus 15% VAT. After the invoice, the GRN clearing account is back to zero for this order.</figcaption>
     <figcaption lang="bn">উদাহরণ: ৳100,000-এর পণ্য + ১৫% ভ্যাট। বিল এন্ট্রির পর এই অর্ডারের জন্য GRN ক্লিয়ারিং হিসাবের জের আবার শূন্য হয়।</figcaption>
   </figure>
+  <figure class="shot"><a href="assets/screens/purchase-order.png" target="_blank" rel="noopener"><img src="assets/screens/purchase-order.png" alt="Purchase Order Entry screen for a GBP supplier showing exchange rate and order items" width="1200" height="708" loading="lazy"></a><figcaption><span lang="en"><span class="m">Purchases → Purchase Order Entry</span>. This supplier invoices in GBP, so FA shows the exchange rate it will use.</span><span lang="bn"><span class="m">Purchases → Purchase Order Entry</span>। এই সরবরাহকারী GBP-তে বিল করে, তাই FA যে বিনিময় হার ব্যবহার করবে তা দেখাচ্ছে।</span></figcaption></figure>
   <ol class="steps" lang="en">
     <li><span class="m">Purchases → Purchase Order Entry</span>: supplier, items, quantities, prices, delivery location. Print or email the PO.</li>
     <li><span class="m">Purchases → Outstanding Purchase Orders Maintenance → Receive</span>: enter what actually arrived. Partial receipts are fine.</li>
@@ -585,6 +599,7 @@
     </tbody>
   </table>
   </div>
+  <figure class="shot"><a href="assets/screens/journal-entry.png" target="_blank" rel="noopener"><img src="assets/screens/journal-entry.png" alt="Journal Entry screen with rows for account, dimension, debit, credit and memo" width="1200" height="631" loading="lazy"></a><figcaption><span lang="en"><span class="m">Banking and General Ledger → Journal Entry</span>: one row per account, with debit or credit. FA will not process the entry until debits equal credits.</span><span lang="bn"><span class="m">Banking and General Ledger → Journal Entry</span>: প্রতিটি হিসাবের জন্য একটি সারি, ডেবিট অথবা ক্রেডিট। ডেবিট ও ক্রেডিট সমান না হওয়া পর্যন্ত FA এন্ট্রিটি প্রসেস করবে না।</span></figcaption></figure>
   <div lang="en"><h3>Example journal: accrue December's electricity bill</h3><p>The bill (৳8,000) arrives in January but belongs to December. On 31 December post:</p></div>
   <div lang="bn"><h3>উদাহরণ জাবেদা: ডিসেম্বরের বিদ্যুৎ বিল বকেয়া হিসেবে দেখানো</h3><p>বিলটি (৳8,000) জানুয়ারিতে আসবে, কিন্তু খরচটি ডিসেম্বরের। ৩১ ডিসেম্বর তারিখে পোস্ট করুন:</p></div>
   <div class="scroll">
@@ -599,19 +614,20 @@
   <div lang="en"><p>FA's <span class="m">Revenue / Costs Accruals</span> screen can spread an amount over several periods automatically. Save repeated entries as <span class="m">Quick Entries</span> so staff pick one from a list.</p>
     <h3>Bank reconciliation</h3>
     <ol>
-      <li>Open <span class="m">Reconcile Bank Account</span>, choose the account and the statement date.</li>
-      <li>Enter the closing balance shown on the bank statement.</li>
-      <li>Tick each FA line that appears on the statement.</li>
-      <li>When the <em>reconciled amount</em> equals the statement balance, you are done. Unticked lines are timing differences (uncleared cheques) or errors to investigate. Bank charges you missed are entered as Payments.</li>
+      <li>Open <span class="m">Reconcile Bank Account</span>, choose the account, and choose <em>New</em> bank statement.</li>
+      <li>Set <em>Reconcile Date</em> to the statement date and type the statement's <em>Beginning Balance</em> and <em>Ending Balance</em>.</li>
+      <li>Tick the <strong>X</strong> box of every line that also appears on the statement. <em>Reconciled Amount</em> updates as you tick.</li>
+      <li>When <em>Difference</em> shows 0.00, the statement is reconciled. Unticked lines are timing differences (uncleared cheques) or errors to investigate. Enter bank charges you missed as Payments.</li>
     </ol></div>
   <div lang="bn"><p>FA-এর <span class="m">Revenue / Costs Accruals</span> স্ক্রিন একটি পরিমাণকে স্বয়ংক্রিয়ভাবে কয়েকটি মাসে ভাগ করে দিতে পারে। বারবার দেওয়া এন্ট্রি <span class="m">Quick Entries</span> হিসেবে সেভ করুন, যাতে কর্মীরা তালিকা থেকে বেছে নিতে পারেন।</p>
     <h3>ব্যাংক সমন্বয় (Bank reconciliation)</h3>
     <ol>
-      <li><span class="m">Reconcile Bank Account</span> খুলে হিসাব ও স্টেটমেন্টের তারিখ বেছে নিন।</li>
-      <li>ব্যাংক স্টেটমেন্টের সমাপনী জের লিখুন।</li>
-      <li>স্টেটমেন্টে যে FA লাইনগুলো আছে সেগুলো টিক দিন।</li>
-      <li><em>Reconciled amount</em> স্টেটমেন্টের জেরের সমান হলে কাজ শেষ। টিক না দেওয়া লাইনগুলো হয় সময়ের পার্থক্য (এখনো ক্লিয়ার না হওয়া চেক), নয়তো খুঁজে দেখার মতো ভুল। বাদ পড়া ব্যাংক চার্জ Payments দিয়ে এন্ট্রি দিন।</li>
+      <li><span class="m">Reconcile Bank Account</span> খুলে হিসাব বেছে নিন, আর ব্যাংক স্টেটমেন্টে <em>New</em> বেছে নিন।</li>
+      <li><em>Reconcile Date</em>-এ স্টেটমেন্টের তারিখ দিন এবং স্টেটমেন্টের <em>Beginning Balance</em> (শুরুর জের) ও <em>Ending Balance</em> (সমাপনী জের) লিখুন।</li>
+      <li>স্টেটমেন্টেও আছে এমন প্রতিটি লাইনের <strong>X</strong> ঘরে টিক দিন। টিক দেওয়ার সাথে সাথে <em>Reconciled Amount</em> হালনাগাদ হয়।</li>
+      <li><em>Difference</em> 0.00 দেখালে স্টেটমেন্ট সমন্বয় সম্পন্ন। টিক না দেওয়া লাইনগুলো হয় সময়ের পার্থক্য (এখনো ক্লিয়ার না হওয়া চেক), নয়তো খুঁজে দেখার মতো ভুল। বাদ পড়া ব্যাংক চার্জ Payments দিয়ে এন্ট্রি দিন।</li>
     </ol></div>
+  <figure class="shot"><a href="assets/screens/bank-reconcile.png" target="_blank" rel="noopener"><img src="assets/screens/bank-reconcile.png" alt="Reconcile Bank Account screen with beginning and ending balance, reconciled amount, difference and tick boxes" width="1200" height="509" loading="lazy"></a><figcaption><span lang="en"><span class="m">Reconcile Bank Account</span>: type the statement balances, tick each matching line, and aim for a <em>Difference</em> of 0.00.</span><span lang="bn"><span class="m">Reconcile Bank Account</span>: স্টেটমেন্টের জের লিখুন, মিলে যাওয়া প্রতিটি লাইন টিক দিন, আর <em>Difference</em> 0.00 করাই লক্ষ্য।</span></figcaption></figure>
   <div class="acct"><b><span lang="en">Budgets and currencies</span><span lang="bn">বাজেট ও মুদ্রা</span></b><p lang="en">Enter monthly budgets per account in <span class="m">Budget Entry</span> and compare them with actuals in the GL reports. For foreign-currency customers or suppliers, keep <span class="m">Exchange Rates</span> current; FA posts realised exchange gains or losses automatically, and <span class="m">Revaluation of Currency Accounts</span> handles unrealised ones at period end.</p><p lang="bn"><span class="m">Budget Entry</span>-এ হিসাবভিত্তিক মাসিক বাজেট দিন এবং জিএল রিপোর্টে প্রকৃত খরচের সাথে তুলনা করুন। বৈদেশিক মুদ্রার গ্রাহক বা সরবরাহকারী থাকলে <span class="m">Exchange Rates</span> হালনাগাদ রাখুন; FA বাস্তবায়িত বিনিময় লাভ-ক্ষতি নিজেই পোস্ট করে, আর মেয়াদ শেষে অবাস্তবায়িত পার্থক্যের জন্য <span class="m">Revaluation of Currency Accounts</span> ব্যবহার করুন।</p></div>
 </section>
 
@@ -654,7 +670,8 @@
     <li><span class="m">Manufacturing → Bills Of Material</span>: প্রতিটি উৎপাদিত পণ্যের উপকরণ।</li>
     <li><span class="m">Manufacturing → Work Order Entry</span>: ধরন বেছে নিন। <strong>Assemble</strong> এক ধাপে তৈরি ও সম্পন্ন করে; <strong>Advanced Manufacture</strong>-এ অর্ডার রিলিজ, ধাপে ধাপে উপকরণ ইস্যু, শ্রম ও উপরিব্যয় যোগ এবং আংশিক উৎপাদন করা যায়; <strong>Unassemble</strong> তৈরি পণ্যকে আবার অংশে ভাগ করে।</li>
     <li><span class="m">Outstanding Work Orders</span>-এ চলমান অর্ডার দেখুন এবং উৎপাদন শেষ হলে বন্ধ করুন।</li></ol></div>
-</section>
+<figure class="shot"><a href="assets/screens/work-order.png" target="_blank" rel="noopener"><img src="assets/screens/work-order.png" alt="Work Order Entry screen with type, item, quantity, location and dates" width="1200" height="643" loading="lazy"></a><figcaption><span lang="en"><span class="m">Manufacturing → Work Order Entry</span>: choose the type (Assemble, Unassemble or Advanced Manufacture), the item, quantity and location.</span><span lang="bn"><span class="m">Manufacturing → Work Order Entry</span>: ধরন (Assemble, Unassemble বা Advanced Manufacture), পণ্য, পরিমাণ ও গুদাম বেছে নিন।</span></figcaption></figure>
+  </section>
 
 <!-- ============ FIXED ASSETS ============ -->
 <section class="ch" id="assets">
@@ -719,8 +736,10 @@
     </tbody>
   </table>
   </div>
+  <figure class="shot"><a href="assets/screens/reports.png" target="_blank" rel="noopener"><img src="assets/screens/reports.png" alt="Reports and Analysis page showing report classes and General Ledger reports" width="1200" height="461" loading="lazy"></a><figcaption><span lang="en">The Reports and Analysis page. Pick a class on the left, then a report. The General Ledger class holds the Balance Sheet, Profit and Loss Statement, Trial Balance and Tax Report.</span><span lang="bn">Reports and Analysis পেজ। বাম দিক থেকে একটি শ্রেণি, তারপর রিপোর্ট বেছে নিন। General Ledger শ্রেণিতে আছে Balance Sheet, Profit and Loss Statement, Trial Balance ও Tax Report।</span></figcaption></figure>
   <div class="note"><b><span lang="en">Drill down on screen</span><span lang="bn">স্ক্রিনেই বিস্তারিত দেখুন</span></b><p lang="en"><span class="m">Banking and General Ledger</span> also has on-screen <em>Trial Balance</em>, <em>Balance Sheet Drilldown</em> and <em>Profit and Loss Drilldown</em>. Click any figure to see the accounts and then the transactions behind it.</p><p lang="bn"><span class="m">Banking and General Ledger</span>-এ স্ক্রিনভিত্তিক <em>Trial Balance</em>, <em>Balance Sheet Drilldown</em> ও <em>Profit and Loss Drilldown</em> আছে। যেকোনো অঙ্কে ক্লিক করলে তার পেছনের হিসাব ও লেনদেন দেখা যায়।</p></div>
-</section>
+<figure class="shot"><a href="assets/screens/trial-balance.png" target="_blank" rel="noopener"><img src="assets/screens/trial-balance.png" alt="Trial Balance inquiry for 2022 grouped by class and group, with equal debit and credit totals of 61,345.00" width="1200" height="1303" loading="lazy"></a><figcaption><span lang="en">The on-screen Trial Balance for 2022, with <em>No zero values</em> ticked. It is grouped by class and group, as in the Chart of Accounts chapter, and the final debit and credit totals are equal: 61,345.00.</span><span lang="bn">২০২২ সালের স্ক্রিনভিত্তিক Trial Balance (রেওয়ামিল), <em>No zero values</em> টিক দেওয়া। হিসাব তালিকা অধ্যায়ের মতোই এটি ক্লাস ও গ্রুপ অনুযায়ী সাজানো, আর শেষে ডেবিট ও ক্রেডিটের মোট সমান: 61,345.00।</span></figcaption></figure>
+  </section>
 
 <!-- ============ YEAR END ============ -->
 <section class="ch" id="yearend">
@@ -759,7 +778,8 @@
     <div class="card"><h4>Install/Update Languages</h4><p lang="en">Install translation packs, such as Bengali if offered, so users can switch in Preferences.</p><p lang="bn">অনুবাদ প্যাক ইনস্টল করুন (বাংলা পাওয়া গেলে), যাতে ব্যবহারকারীরা Preferences থেকে ভাষা বদলাতে পারেন।</p></div>
     <div class="card"><h4>System Diagnostics</h4><p lang="en">Checks PHP settings, folder permissions and database health.</p><p lang="bn">PHP সেটিংস, ফোল্ডার অনুমতি ও ডেটাবেসের অবস্থা যাচাই করে।</p></div>
   </div>
-</section>
+<figure class="shot"><a href="assets/screens/menu-setup.png" target="_blank" rel="noopener"><img src="assets/screens/menu-setup.png" alt="The Setup tab with company setup, maintenance and extension links" width="1200" height="596" loading="lazy"></a><figcaption><span lang="en">The <span class="m">Setup</span> tab: company and user settings, plus maintenance tools such as Backup and Restore, Void a Transaction and Install/Activate Extensions.</span><span lang="bn"><span class="m">Setup</span> ট্যাব: কোম্পানি ও ব্যবহারকারীর সেটিংস, আর Backup and Restore, Void a Transaction, Install/Activate Extensions-এর মতো রক্ষণাবেক্ষণের টুল।</span></figcaption></figure>
+  </section>
 
 <!-- ============ FAQ ============ -->
 <section class="ch" id="faq">

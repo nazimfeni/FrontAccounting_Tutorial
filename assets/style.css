@@ -206,3 +206,10 @@ footer a{color:var(--soft)}
 .ghead svg marker path{fill:var(--soft)}
 svg [fill="#0d0710"]{fill:var(--shadow)}
 .ghead svg #beam stop{stop-color:var(--rose)}
+
+/* screenshots of FrontAccounting */
+figure.shot{margin:22px 0 32px}
+.shot a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.22);background:#265a85}
+.shot a:hover{border-color:var(--rose)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{margin-top:10px}

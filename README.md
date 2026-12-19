@@ -16,6 +16,7 @@ FrontAccounting-এর জন্য ইংরেজি ও বাংলায়
 
 - **Language switch** (English / বাংলা) on every page; the choice is remembered in the browser.
 - **Colour themes**: Plum (dark, default), Teal (dark), Green (light) and Indigo (light), picked from the swatches in the header and remembered in the browser. Diagrams follow the chosen theme.
+- **Real screenshots** (18) of FrontAccounting 2.4.20 with the official demo company, placed in the matching User Guide chapters with English and Bangla captions.
 - Hand-drawn **SVG diagrams** (accounting equation, accounting cycle, sales and purchase cycles with journal entries, manufacturing, architecture, request lifecycle) that also switch language.
 - Sidebar chapter navigation with current-chapter highlight, reading progress bar, copy buttons on code.
 - Plain HTML, CSS and JavaScript: no build step, no dependencies except Google Fonts.
@@ -52,6 +53,7 @@ FrontAccounting_Tutorial/
 ├── developer-guide.html   Developer guide (EN + BN)
 ├── assets/
 │   ├── style.css          Shared styles
+│   ├── screens/           FrontAccounting screenshots (PNG)
 │   └── app.js             Language switch, copy buttons, chapter highlight
 ├── .nojekyll              Tells GitHub Pages to serve files as they are
 └── README.md

@@ -162,6 +162,7 @@ $debug      = 1;   <span class="c">// show extra error detail</span>
 $show_sql   = 0;   <span class="c">// 1 = print every SQL query at the bottom of the page</span>
 $go_debug   = 1;   <span class="c">// 1 = PHP notices, 2 = also a backtrace</span>
 $error_logfile = dirname(__FILE__).'/tmp/errors.log';</code></pre>
+<div class="note"><b><span lang="en">Plain HTTP on localhost</span><span lang="bn">localhost-এ সাধারণ HTTP</span></b><p lang="en">Release 2.4.20 sets <code>define('SECURE_ONLY', true);</code> in <code>includes/session.inc</code>, so logins over plain HTTP fail with “HTTP access is not allowed on this site”. For a local development copy, set it to <code>NULL</code>, or serve your dev site over HTTPS. Never change it on a live server.</p><p lang="bn">2.4.20 রিলিজে <code>includes/session.inc</code>-এ <code>define('SECURE_ONLY', true);</code> থাকে, তাই সাধারণ HTTP দিয়ে লগইন করলে “HTTP access is not allowed on this site” দেখায়। লোকাল ডেভেলপমেন্ট কপিতে এটি <code>NULL</code> করুন, অথবা ডেভ সাইট HTTPS দিয়ে চালান। লাইভ সার্ভারে কখনো বদলাবেন না।</p></div>
 </section>
 
 <!-- ============ STRUCTURE ============ -->
@@ -558,8 +559,8 @@ end_page();</code></pre>
     </tbody>
   </table>
   </div>
-  <div lang="en"><p><code>add_lapp_function()</code> puts a link in the left column (Transactions), <code>add_rapp_function()</code> in the right column. The first argument picks the block: 0 = Transactions, 1 = Inquiries and Reports, 2 = Maintenance.</p></div>
-  <div lang="bn"><p><code>add_lapp_function()</code> বাম কলামে (Transactions) লিংক দেয়, <code>add_rapp_function()</code> ডান কলামে। প্রথম আর্গুমেন্ট ব্লক বেছে নেয়: 0 = Transactions, 1 = Inquiries and Reports, 2 = Maintenance।</p></div>
+  <div lang="en"><p>The first argument of <code>$app-&gt;add_lapp_function()</code> and <code>$app-&gt;add_rapp_function()</code> picks the block: 0 = Transactions, 1 = Inquiries and Reports, 2 = Maintenance. <code>add_lapp_function()</code> puts the link in that block's left column, <code>add_rapp_function()</code> in its right column.</p></div>
+  <div lang="bn"><p><code>$app-&gt;add_lapp_function()</code> ও <code>$app-&gt;add_rapp_function()</code>-এর প্রথম আর্গুমেন্ট ব্লক বেছে নেয়: 0 = Transactions, 1 = Inquiries and Reports, 2 = Maintenance। <code>add_lapp_function()</code> লিংকটি সেই ব্লকের বাম কলামে দেয়, <code>add_rapp_function()</code> ডান কলামে।</p></div>
 </section>
 
 <!-- ============ REPORTS ============ -->
