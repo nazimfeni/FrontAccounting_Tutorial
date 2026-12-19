@@ -163,6 +163,7 @@ $debug      = 1;   <span class="c">// show extra error detail</span>
 $show_sql   = 0;   <span class="c">// 1 = print every SQL query at the bottom of the page</span>
 $go_debug   = 1;   <span class="c">// 1 = PHP notices, 2 = also a backtrace</span>
 $error_logfile = dirname(__FILE__).'/tmp/errors.log';</code></pre>
+  <figure class="shot"><a href="assets/screens/dev-diagnostics.png" target="_blank" rel="noopener"><img src="assets/screens/dev-diagnostics.png" alt="System Diagnostics screen listing PHP and MySQL versions, debugging mode, error log, folder permissions and extension system checks" width="1200" height="1114" loading="lazy"></a><figcaption><span lang="en">Check a new setup in <span class="m">Setup → System Diagnostics</span>. It tests PHP and MySQL versions, writable folders and the extension system, shows the error log path, and reminds you how to switch debugging on.</span><span lang="bn">নতুন সেটআপ যাচাই করুন <span class="m">Setup → System Diagnostics</span>-এ। এটি PHP ও MySQL ভার্সন, লেখার অনুমতিযুক্ত ফোল্ডার ও এক্সটেনশন সিস্টেম পরীক্ষা করে, এরর লগের পাথ দেখায় এবং ডিবাগিং চালুর উপায় মনে করিয়ে দেয়।</span></figcaption></figure>
 <div class="note"><b><span lang="en">Plain HTTP on localhost</span><span lang="bn">localhost-এ সাধারণ HTTP</span></b><p lang="en">Release 2.4.20 sets <code>define('SECURE_ONLY', true);</code> in <code>includes/session.inc</code>, so logins over plain HTTP fail with “HTTP access is not allowed on this site”. For a local development copy, set it to <code>NULL</code>, or serve your dev site over HTTPS. Never change it on a live server.</p><p lang="bn">2.4.20 রিলিজে <code>includes/session.inc</code>-এ <code>define('SECURE_ONLY', true);</code> থাকে, তাই সাধারণ HTTP দিয়ে লগইন করলে “HTTP access is not allowed on this site” দেখায়। লোকাল ডেভেলপমেন্ট কপিতে এটি <code>NULL</code> করুন, অথবা ডেভ সাইট HTTPS দিয়ে চালান। লাইভ সার্ভারে কখনো বদলাবেন না।</p></div>
 </section>
 
@@ -262,6 +263,7 @@ end_page();</code></pre>
   <div class="acct"><b><span lang="en">How gl_trans stores debit and credit</span><span lang="bn">gl_trans-এ ডেবিট ও ক্রেডিট কীভাবে থাকে</span></b>
     <p lang="en">There is a single <code>amount</code> column: <strong>positive = debit, negative = credit</strong>. A document is identified by <code>(type, type_no)</code>, and its lines must sum to zero. That is double entry expressed as one SQL rule.</p>
     <p lang="bn">এখানে একটিই <code>amount</code> কলাম: <strong>পজিটিভ = ডেবিট, নেগেটিভ = ক্রেডিট</strong>। একটি দলিল চেনা যায় <code>(type, type_no)</code> দিয়ে, আর তার লাইনগুলোর যোগফল শূন্য হতেই হবে। দ্বৈত-দাখিলা নীতিটিই এখানে একটি SQL নিয়ম।</p></div>
+  <figure class="shot"><a href="assets/screens/invoice-gl.png" target="_blank" rel="noopener"><img src="assets/screens/invoice-gl.png" alt="General Ledger transaction view of sales invoice 1 with debit and credit lines that balance" width="900" height="350" loading="lazy"></a><figcaption><span lang="en">The same rows on screen: the GL view of a sales invoice shows its <code>gl_trans</code> lines. Debits and credits match, so the amounts sum to zero.</span><span lang="bn">স্ক্রিনে একই সারি: বিক্রয় ইনভয়েসের জিএল ভিউ তার <code>gl_trans</code> লাইনগুলো দেখায়। ডেবিট ও ক্রেডিট সমান, তাই amount-এর যোগফল শূন্য।</span></figcaption></figure>
   <pre data-fn="checks.sql"><code><span class="c">-- Health check: every document must balance (expect no rows)</span>
 SELECT type, type_no, ROUND(SUM(amount), 2) AS difference
 FROM 0_gl_trans
@@ -351,6 +353,7 @@ div_end();</code></pre>
     <li><strong>সিকিউরিটি এরিয়া</strong> হলো একটি অনুমতি, যেমন <code>SA_SALESORDER</code>। প্রতিটি পেজ <code>$page_security</code>-এ তার প্রয়োজনীয় এরিয়া ঘোষণা করে।</li>
     <li><strong>রোল</strong> (<span class="m">Setup → Access Setup</span>-এ সম্পাদনা করা হয়) হলো একজন ব্যবহারকারী যেসব এরিয়া ব্যবহার করতে পারেন তার সেট। প্রত্যেক ব্যবহারকারীর একটি রোল থাকে।</li></ul>
     <p>কোডের ভেতরে অনুমতি যাচাই করতে, যেমন একটি বাটন লুকাতে:</p></div>
+  <figure class="shot"><a href="assets/screens/dev-access-role.png" target="_blank" rel="noopener"><img src="assets/screens/dev-access-role.png" alt="Access Setup screen for the AR Officer role, with bold section rows and ticked area checkboxes" width="1200" height="631" loading="lazy"></a><figcaption><span lang="en"><span class="m">Setup → Access Setup</span> for the AR Officer role. Bold rows are sections; the rows under them are areas. Unticking a section hides all of its areas.</span><span lang="bn">AR Officer রোলের জন্য <span class="m">Setup → Access Setup</span>। মোটা অক্ষরের সারিগুলো সেকশন; তার নিচের সারিগুলো এরিয়া। সেকশনের টিক তুলে দিলে তার সব এরিয়া লুকিয়ে যায়।</span></figcaption></figure>
   <pre><code>if ($_SESSION['wa_current_user']-&gt;can_access('SA_VOIDTRANSACTION')) {
     submit_center('void', _('Void'));
 }</code></pre>
@@ -503,29 +506,36 @@ end_page();</code></pre>
   <h3><span lang="en">Step 4: install and activate</span><span lang="bn">ধাপ ৪: ইনস্টল ও অ্যাক্টিভেট</span></h3>
   <ol class="steps" lang="en">
     <li>Copy the folder to <code>modules/dailycash</code>.</li>
-    <li>Register it in the root <code>installed_extensions.php</code> (in FA 2.4 a manually copied module is added here; packages from the official repository are added by the Install/Activate Extensions screen). Use the next free index.</li>
-    <li>Open <span class="m">Setup → Install/Activate Extensions</span>, choose the company in the drop-down, tick <em>Active</em> for Daily Cash and update. This runs <code>update.sql</code>.</li>
-    <li>In <span class="m">Setup → Access Setup</span>, tick the new <em>Daily cash</em> area for each role that should see the screen. New areas are not granted to any role automatically.</li>
+    <li>Open <span class="m">Setup → Install/Activate Extensions</span>. With <em>Available and/or installed</em> selected, the folder is listed as <em>dailycash</em>, version <em>Unknown</em>. Click its <strong>Install</strong> icon. FA adds it to <code>installed_extensions.php</code> and to every company's copy in <code>company/N/</code>.</li>
+    <li>Choose <em>Activated for '…'</em> (your company) in the drop-down, tick <em>Active</em> and click <strong>Update</strong>. This calls <code>activate_extension()</code>, which runs <code>update.sql</code>.</li>
+    <li>In <span class="m">Setup → Access Setup</span>, pick each role that should see the screen, tick the new <em>Daily cash</em> section and its <em>View daily cash summary</em> area, and save. New areas are not granted to any role automatically.</li>
     <li>Log out and in again. The link appears under <span class="m">Banking and General Ledger → Inquiries and Reports</span>.</li>
   </ol>
   <ol class="steps" lang="bn">
     <li>ফোল্ডারটি <code>modules/dailycash</code>-এ কপি করুন।</li>
-    <li>রুটের <code>installed_extensions.php</code>-এ নিবন্ধন করুন (FA 2.4-এ হাতে কপি করা মডিউল এখানে যোগ করতে হয়; অফিশিয়াল রিপোজিটরির প্যাকেজ Install/Activate Extensions স্ক্রিন নিজেই যোগ করে)। পরের খালি ইনডেক্স ব্যবহার করুন।</li>
-    <li><span class="m">Setup → Install/Activate Extensions</span> খুলে ড্রপডাউন থেকে কোম্পানি বেছে নিন, Daily Cash-এর <em>Active</em> টিক দিয়ে আপডেট করুন। এতে <code>update.sql</code> চলবে।</li>
-    <li><span class="m">Setup → Access Setup</span>-এ যেসব রোল স্ক্রিনটি দেখবে, তাদের জন্য নতুন <em>Daily cash</em> এরিয়া টিক দিন। নতুন এরিয়া কোনো রোলকে স্বয়ংক্রিয়ভাবে দেওয়া হয় না।</li>
+    <li><span class="m">Setup → Install/Activate Extensions</span> খুলুন। <em>Available and/or installed</em> নির্বাচিত থাকলে ফোল্ডারটি <em>dailycash</em> নামে, ভার্সন <em>Unknown</em> হিসেবে দেখাবে। এর <strong>Install</strong> আইকনে ক্লিক করুন। FA এটিকে <code>installed_extensions.php</code>-এ এবং <code>company/N/</code>-এ প্রতিটি কোম্পানির কপিতে যোগ করবে।</li>
+    <li>ড্রপডাউন থেকে <em>Activated for '…'</em> (আপনার কোম্পানি) বেছে নিন, <em>Active</em> টিক দিয়ে <strong>Update</strong> চাপুন। এতে <code>activate_extension()</code> চলে, যা <code>update.sql</code> চালায়।</li>
+    <li><span class="m">Setup → Access Setup</span>-এ যেসব রোল স্ক্রিনটি দেখবে তাদের প্রত্যেকটি বেছে নিয়ে নতুন <em>Daily cash</em> সেকশন ও তার <em>View daily cash summary</em> এরিয়া টিক দিন, তারপর সেভ করুন। নতুন এরিয়া কোনো রোলকে স্বয়ংক্রিয়ভাবে দেওয়া হয় না।</li>
     <li>লগআউট করে আবার লগইন করুন। লিংকটি <span class="m">Banking and General Ledger → Inquiries and Reports</span>-এ দেখা যাবে।</li>
   </ol>
+  <div class="warn"><b><span lang="en">Don't add it to installed_extensions.php by hand</span><span lang="bn">installed_extensions.php হাতে এডিট করবেন না</span></b><p lang="en">In 2.4.20, an entry typed into the root file is not copied to <code>company/N/installed_extensions.php</code>. The company list then has no entry to switch on, so ticking <em>Active</em> reports “saved” but changes nothing and <code>update.sql</code> never runs. Use the <strong>Install</strong> button. It writes this entry for you:</p><p lang="bn">2.4.20-এ রুট ফাইলে হাতে লেখা এন্ট্রি <code>company/N/installed_extensions.php</code>-এ কপি হয় না। ফলে কোম্পানির তালিকায় চালু করার মতো কোনো এন্ট্রি থাকে না; <em>Active</em> টিক দিলে “saved” দেখায়, কিন্তু কিছুই বদলায় না এবং <code>update.sql</code> চলে না। <strong>Install</strong> বাটন ব্যবহার করুন। এটি নিজেই নিচের এন্ট্রিটি লিখে দেয়:</p></div>
   <pre data-fn="installed_extensions.php"><code>$installed_extensions = array (
-  <span class="c">// ... existing entries ...</span>
-  5 =&gt; array (
-    'name'    =&gt; 'Daily Cash Summary',
-    'package' =&gt; 'dailycash',
-    'version' =&gt; '1.0.0',
-    'type'    =&gt; 'extension',
-    'active'  =&gt; false,
-    'path'    =&gt; 'modules/dailycash',
+  1 =&gt;
+  array (
+    'package'   =&gt; 'dailycash',
+    'name'      =&gt; 'dailycash',
+    'version'   =&gt; '-',          <span class="c">// '-' marks a local, non-repository module</span>
+    'available' =&gt; '',
+    'type'      =&gt; 'extension',
+    'path'      =&gt; 'modules/dailycash',
+    'active'    =&gt; false,        <span class="c">// per company, in company/N/installed_extensions.php</span>
   ),
 );</code></pre>
+  <figure class="shot"><a href="assets/screens/dev-ext-available.png" target="_blank" rel="noopener"><img src="assets/screens/dev-ext-available.png" alt="Install/Activate extensions list with the local dailycash folder shown, version Unknown, with an install icon" width="1200" height="263" loading="lazy"></a><figcaption><span lang="en">Step 2: the copied folder appears as <em>dailycash</em>, Available <em>Unknown</em>. The other rows are packages from the official repository.</span><span lang="bn">ধাপ ২: কপি করা ফোল্ডারটি <em>dailycash</em> নামে দেখায়, Available <em>Unknown</em>। বাকি সারিগুলো অফিশিয়াল রিপোজিটরির প্যাকেজ।</span></figcaption></figure>
+  <figure class="shot"><a href="assets/screens/dev-extensions.png" target="_blank" rel="noopener"><img src="assets/screens/dev-extensions.png" alt="Extensions activated for Training Co., with Daily Cash Summary ticked Active and a saved message" width="1200" height="408" loading="lazy"></a><figcaption><span lang="en">Step 3: activated for the company. Saving runs <code>activate_extension()</code>, which creates <code>0_dailycash_notes</code>.</span><span lang="bn">ধাপ ৩: কোম্পানির জন্য অ্যাক্টিভেট। সেভ করলে <code>activate_extension()</code> চলে, যা <code>0_dailycash_notes</code> টেবিল তৈরি করে।</span></figcaption></figure>
+  <figure class="shot"><a href="assets/screens/dev-access-area.png" target="_blank" rel="noopener"><img src="assets/screens/dev-access-area.png" alt="Access Setup with the new Daily cash section and View daily cash summary area ticked" width="1200" height="260" loading="lazy"></a><figcaption><span lang="en">Step 4: the section and area declared in <code>install_access()</code>, granted to the System Administrator role.</span><span lang="bn">ধাপ ৪: <code>install_access()</code>-এ ঘোষিত সেকশন ও এরিয়া, System Administrator রোলকে দেওয়া হয়েছে।</span></figcaption></figure>
+  <figure class="shot"><a href="assets/screens/dev-menu-gl.png" target="_blank" rel="noopener"><img src="assets/screens/dev-menu-gl.png" alt="Banking and General Ledger tab with a Daily Cash Summary link in the right column of Inquiries and Reports" width="1200" height="597" loading="lazy"></a><figcaption><span lang="en">Step 5: <code>add_rapp_function(1, …)</code> put the link in the right column of <em>Inquiries and Reports</em>.</span><span lang="bn">ধাপ ৫: <code>add_rapp_function(1, …)</code> লিংকটি <em>Inquiries and Reports</em>-এর ডান কলামে বসিয়েছে।</span></figcaption></figure>
+  <figure class="shot"><a href="assets/screens/dev-daily-cash.png" target="_blank" rel="noopener"><img src="assets/screens/dev-daily-cash.png" alt="The finished Daily Cash Summary screen with bank balances and a saved closing note" width="1200" height="524" loading="lazy"></a><figcaption><span lang="en">The finished screen, running the code above unchanged on FrontAccounting 2.4.20: balances per bank account, and a note saved to the module's own table.</span><span lang="bn">তৈরি স্ক্রিন, ওপরের কোড কোনো পরিবর্তন ছাড়াই FrontAccounting 2.4.20-এ চলছে: প্রতিটি ব্যাংক হিসাবের জের, আর মডিউলের নিজস্ব টেবিলে সেভ করা নোট।</span></figcaption></figure>
 </section>
 
 <!-- ============ HOOKS ============ -->
@@ -654,6 +664,7 @@ function print_simple_tb()
       <li>ব্যবহারকারীরা <em>Preferences</em> থেকে এটি বেছে নেবেন।</li>
     </ol>
   </div>
+  <figure class="shot"><a href="assets/screens/dev-languages.png" target="_blank" rel="noopener"><img src="assets/screens/dev-languages.png" alt="Install/Update Languages list showing language codes, encoding, right-to-left flag and installed versions" width="1200" height="415" loading="lazy"></a><figcaption><span lang="en"><span class="m">Setup → Install/Update Languages</span>. Packages from the repository install with the icon on the right; your own <code>bn_BD</code> pack goes in with <em>Add new language manually</em> at the bottom of the list.</span><span lang="bn"><span class="m">Setup → Install/Update Languages</span>। রিপোজিটরির প্যাকেজ ডান পাশের আইকন দিয়ে ইনস্টল হয়; নিজের <code>bn_BD</code> প্যাক যোগ করুন তালিকার নিচের <em>Add new language manually</em> দিয়ে।</span></figcaption></figure>
   <pre data-fn="bn_BD.po"><code>msgid "Sales Order Entry"
 msgstr "বিক্রয় আদেশ এন্ট্রি"
 
@@ -672,6 +683,8 @@ msgstr "ইনভয়েস %s সেভ হয়েছে"</code></pre>
     <ol><li>Copy <code>themes/default</code> to <code>themes/mybrand</code>.</li><li>Change colours and fonts in <code>default.css</code>; replace images.</li><li>Edit <code>renderer.php</code> only if you need different HTML structure.</li><li>Choose the theme in <em>Preferences</em> or <span class="m">Setup → Display Setup</span>.</li></ol></div>
   <div lang="bn"><p>থিম হলো <code>themes/</code>-এর ভেতরে একটি ফোল্ডার, যাতে থাকে একটি স্টাইলশিট (<code>default.css</code>), ছবি এবং <code>renderer.php</code>, যা <code>renderer</code> ক্লাস সংজ্ঞায়িত করে। এর মেথডগুলো পেজের কাঠামো আঁকে: <code>wa_header()</code>, <code>menu_header()</code>, <code>display_applications()</code>, <code>menu_footer()</code> ও <code>wa_footer()</code>।</p>
     <ol><li><code>themes/default</code> কপি করে <code>themes/mybrand</code> নাম দিন।</li><li><code>default.css</code>-এ রং ও ফন্ট বদলান; ছবি পাল্টান।</li><li>HTML কাঠামো বদলাতে হলে তবেই <code>renderer.php</code> এডিট করুন।</li><li><em>Preferences</em> বা <span class="m">Setup → Display Setup</span> থেকে থিম বেছে নিন।</li></ol></div>
+  <figure class="shot"><a href="assets/screens/dev-themes.png" target="_blank" rel="noopener"><img src="assets/screens/dev-themes.png" alt="Install Themes list of theme packages from the FrontAccounting repository" width="1200" height="415" loading="lazy"></a><figcaption><span lang="en"><span class="m">Setup → Install/Activate Themes</span> lists ready-made themes from the repository. Study one before writing your own.</span><span lang="bn"><span class="m">Setup → Install/Activate Themes</span> রিপোজিটরির তৈরি থিমগুলো দেখায়। নিজের থিম লেখার আগে একটি দেখে নিন।</span></figcaption></figure>
+  <figure class="shot"><a href="assets/screens/dev-display.png" target="_blank" rel="noopener"><img src="assets/screens/dev-display.png" alt="Display Setup screen with decimal places, date format, theme, page size and language options" width="1200" height="679" loading="lazy"></a><figcaption><span lang="en"><span class="m">Setup → Display Setup</span>: the <em>Theme</em> drop-down lists every folder in <code>themes/</code>. The same screen sets each user's language and number formats.</span><span lang="bn"><span class="m">Setup → Display Setup</span>: <em>Theme</em> ড্রপডাউনে <code>themes/</code>-এর প্রতিটি ফোল্ডার দেখায়। একই স্ক্রিনে প্রত্যেক ব্যবহারকারীর ভাষা ও সংখ্যার ফরম্যাট ঠিক করা হয়।</span></figcaption></figure>
   <pre data-fn="themes/mybrand/default.css"><code><span class="c">/* Bangla-friendly font for the whole interface */</span>
 body, td, input, select, textarea {
   font-family: "Noto Sans Bengali", "Hind Siliguri", Arial, sans-serif;
@@ -689,6 +702,7 @@ body, td, input, select, textarea {
     <div class="card"><h4><span lang="en">Test on demo data</span><span lang="bn">ডেমো ডেটায় পরীক্ষা</span></h4><p lang="en">After every change run the balance check query from the Database chapter. It must return no rows.</p><p lang="bn">প্রতিটি পরিবর্তনের পর ডেটাবেস অধ্যায়ের ব্যালান্স যাচাই কোয়েরি চালান। কোনো সারি আসা চলবে না।</p></div>
     <div class="card"><h4><span lang="en">Contribute back</span><span lang="bn">অবদান রাখুন</span></h4><p lang="en">Share modules and fixes on the <a href="https://frontaccounting.com/punbb/">forum</a> and in the project's bug tracker, linked from the website.</p><p lang="bn">মডিউল ও সমাধান <a href="https://frontaccounting.com/punbb/">ফোরামে</a> এবং ওয়েবসাইটে লিংক করা প্রজেক্টের বাগ ট্র্যাকারে শেয়ার করুন।</p></div>
   </div>
+  <figure class="shot"><a href="assets/screens/dev-backup.png" target="_blank" rel="noopener"><img src="assets/screens/dev-backup.png" alt="Backup and Restore Database screen with create backup and backup maintenance panels" width="1200" height="509" loading="lazy"></a><figcaption><span lang="en">Before testing a module on real data, take a backup in <span class="m">Setup → Backup and Restore</span>. Backups are kept in <code>company/N/backup/</code>, and the same screen restores them.</span><span lang="bn">আসল ডেটায় মডিউল পরীক্ষার আগে <span class="m">Setup → Backup and Restore</span>-এ ব্যাকআপ নিন। ব্যাকআপ থাকে <code>company/N/backup/</code>-এ, আর একই স্ক্রিন থেকে রিস্টোর করা যায়।</span></figcaption></figure>
   <p><a class="btn" href="user-guide.html"><span lang="en">Back to the User guide</span><span lang="bn">ইউজার গাইডে ফিরে যান</span></a></p>
 </section>
 
