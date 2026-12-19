@@ -265,3 +265,4 @@ figure.shot{margin:22px 0 32px}
 .xall{min-height:40px;padding:0 16px;font-size:15px}
 .xall[hidden]{display:none}
 .xall[aria-expanded="true"] .ex,.xall[aria-expanded="false"] .co{display:none}
+.xall-bar.end{justify-content:flex-end}
