@@ -231,3 +231,17 @@ figure.shot{margin:22px 0 32px}
 .flow li:not(:last-child)::after{content:"";position:absolute;left:11px;top:28px;bottom:6px;width:2px;border-radius:2px;background:var(--line)}
 .flow li b{display:block;color:var(--ink);font-size:16px}
 .flow li>span{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+
+/* Expandable chapter list in the home page path cards */
+.pathx{margin:6px 0 20px}
+.pathx summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--link);padding:4px 0}
+.pathx summary::-webkit-details-marker{display:none}
+.pathx summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.pathx[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.pathx summary:focus-visible{outline:2px solid var(--rose);outline-offset:4px;border-radius:6px}
+.pathx .hide,.pathx[open] .show{display:none}
+.pathx[open] .hide{display:inline}
+.pathx ol{margin:10px 0 0}
+.pathx ol a{color:inherit;text-decoration:none}
+.pathx ol a:hover{color:var(--link);text-decoration:underline}
+.paths:has(.pathx[open]){align-items:start}
