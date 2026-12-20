@@ -82,7 +82,15 @@
         const a = byId.get(e.target.id);
         if (a) {
           a.classList.add('on');
-          if (getComputedStyle(a.parentElement).display === 'flex') a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          // On narrow screens the TOC is a horizontal strip: slide only the strip
+          // so the active link is visible. Never use scrollIntoView here, as it
+          // also scrolls the page itself back up to the strip.
+          const bar = a.parentElement;
+          if (getComputedStyle(bar).display === 'flex') {
+            const br = bar.getBoundingClientRect(), ar = a.getBoundingClientRect();
+            if (ar.left < br.left) bar.scrollLeft += ar.left - br.left - 8;
+            else if (ar.right > br.right) bar.scrollLeft += ar.right - br.right + 8;
+          }
         }
       });
     }, { rootMargin: '-15% 0px -75% 0px' });
